@@ -1,0 +1,8 @@
+{
+  "name": "Ashraf Jewellers",
+  "description": "Ashraf Jewellers — A Legacy of Elegance. A Symbol of Excellence. 55 Main Shadman Market, Lahore, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

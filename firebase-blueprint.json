@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront configuration, admin-managed gold rates, making charge defaults, payment method toggles, and editorial homepage content.",
+      "type": "object",
+      "properties": {
+        "rate24k": { "type": "number", "description": "Admin-managed 24K gold rate per gram in PKR." },
+        "rate22k": { "type": "number", "description": "Admin-managed 22K gold rate per gram in PKR." },
+        "rate21k": { "type": "number", "description": "Admin-managed 21K gold rate per gram in PKR." },
+        "rate18k": { "type": "number", "description": "Admin-managed 18K gold rate per gram in PKR." },
+        "currency": { "type": "string", "maxLength": 6, "pattern": "^[A-Z]{3}$" },
+        "rateSourceNote": { "type": "string", "maxLength": 140 },
+        "defaultMakingPerGram": { "type": "number" },
+        "shippingThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "codEnabled": { "type": "boolean" },
+        "bankTransferEnabled": { "type": "boolean" },
+        "bankAccountDetails": { "type": "string", "maxLength": 240 },
+        "jazzCashEnabled": { "type": "boolean" },
+        "jazzCashAccount": { "type": "string", "maxLength": 120 },
+        "easypaisaEnabled": { "type": "boolean" },
+        "easypaisaAccount": { "type": "string", "maxLength": 120 },
+        "cardGatewayEnabled": { "type": "boolean" },
+        "heroWordmark": { "type": "string", "maxLength": 40 },
+        "heroTagline": { "type": "string", "maxLength": 120 },
+        "heroSubtitle": { "type": "string", "maxLength": 140 },
+        "heroImage": { "type": "string", "maxLength": 350000 },
+        "featureQuote": { "type": "string", "maxLength": 240 },
+        "featureCraftImage": { "type": "string", "maxLength": 350000 },
+        "featureLifestyleImage": { "type": "string", "maxLength": 350000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rate24k",
+        "rate22k",
+        "rate21k",
+        "rate18k",
+        "currency",
+        "rateSourceNote",
+        "defaultMakingPerGram",
+        "shippingThreshold",
+        "standardShippingFee",
+        "codEnabled",
+        "bankTransferEnabled",
+        "bankAccountDetails",
+        "jazzCashEnabled",
+        "jazzCashAccount",
+        "easypaisaEnabled",
+        "easypaisaAccount",
+        "cardGatewayEnabled",
+        "heroWordmark",
+        "heroTagline",
+        "heroSubtitle",
+        "heroImage",
+        "featureQuote",
+        "featureCraftImage",
+        "featureLifestyleImage",
+        "updatedAt"
+      ]
+    },
+    "CollectionItem": {
+      "title": "CollectionItem",
+      "description": "Curated jewellery collection displayed on the storefront.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "startingPriceLabel": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 350000 },
+        "displayOrder": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "name",
+        "subtitle",
+        "description",
+        "startingPriceLabel",
+        "imageUrl",
+        "displayOrder",
+        "isFeatured",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Jewellery piece with purity, weight, making charges, stone charges, and stock.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "collectionSlug": { "type": "string", "maxLength": 32, "enum": ["gold", "bridal", "diamond"] },
+        "category": { "type": "string", "maxLength": 32, "enum": ["rings", "necklaces", "bracelets", "bangles", "earrings", "bridal-sets"] },
+        "description": { "type": "string", "maxLength": 1200 },
+        "purity": { "type": "string", "maxLength": 24, "enum": ["24K", "22K", "21K", "18K", "Diamond-18K"] },
+        "weightGrams": { "type": "number" },
+        "makingChargeType": { "type": "string", "maxLength": 16, "enum": ["per_gram", "fixed"] },
+        "makingChargeValue": { "type": "number" },
+        "stoneCharge": { "type": "number" },
+        "priceOnRequest": { "type": "boolean" },
+        "fixedPriceOverride": { "type": "number" },
+        "stockCount": { "type": "number" },
+        "availability": { "type": "string", "maxLength": 24, "enum": ["in_stock", "made_to_order", "out_of_stock"] },
+        "images": { "type": "array" },
+        "craftsmanship": { "type": "string", "maxLength": 80 },
+        "finish": { "type": "string", "maxLength": 80 },
+        "hallmark": { "type": "string", "maxLength": 80 },
+        "isFeatured": { "type": "boolean" },
+        "reviews": { "type": "array", "description": "Bounded list (max 50) of customer star ratings and comments." },
+        "ratingAverage": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sku",
+        "name",
+        "slug",
+        "collectionSlug",
+        "category",
+        "description",
+        "purity",
+        "weightGrams",
+        "makingChargeType",
+        "makingChargeValue",
+        "stoneCharge",
+        "priceOnRequest",
+        "fixedPriceOverride",
+        "stockCount",
+        "availability",
+        "images",
+        "craftsmanship",
+        "finish",
+        "hallmark",
+        "isFeatured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon verified during checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9_-]+$" },
+        "discountType": { "type": "string", "maxLength": 16, "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderAmount", "active", "updatedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-sensitive customer account anchor.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated customer PII document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "address", "city", "postalCode", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved jewellery item in a customer's wishlist.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "addedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer jewellery order with server-verified payment signature.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 32, "pattern": "^AJ-[0-9]{6}$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "shippingAddress": { "type": "string", "maxLength": 320 },
+        "shippingCity": { "type": "string", "maxLength": 80 },
+        "shippingPostalCode": { "type": "string", "maxLength": 24 },
+        "paymentMethod": { "type": "string", "maxLength": 24, "enum": ["cod", "bank_transfer", "jazzcash", "easypaisa", "card", "custom"] },
+        "paymentStatus": { "type": "string", "maxLength": 24, "enum": ["pending", "verified", "failed", "refunded"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "paymentSignature": { "type": "string", "maxLength": 128 },
+        "orderStatus": { "type": "string", "maxLength": 24, "enum": ["placed", "confirmed", "crafting", "dispatched", "delivered", "cancelled"] },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "itemsSummary": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentReference",
+        "paymentSignature",
+        "orderStatus",
+        "couponCode",
+        "subtotal",
+        "discountAmount",
+        "shippingFee",
+        "totalAmount",
+        "itemCount",
+        "itemsSummary",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item stored under an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "sku": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 120 },
+        "purity": { "type": "string", "maxLength": 24 },
+        "weightGrams": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 350000 }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "productId",
+        "sku",
+        "name",
+        "purity",
+        "weightGrams",
+        "quantity",
+        "unitPrice",
+        "lineTotal",
+        "imageUrl"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized store administrator registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedAt"]
+    },
+    "CustomPaymentMethod": {
+      "title": "CustomPaymentMethod",
+      "description": "Admin-defined store payment method (e.g. SadaPay, NayaPay, Raast).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "methodType": { "type": "string", "maxLength": 24, "enum": ["wallet", "bank", "cash", "other"] },
+        "accountDetails": { "type": "string", "maxLength": 240 },
+        "instructions": { "type": "string", "maxLength": 240 },
+        "requiresReference": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "methodType", "accountDetails", "instructions", "requiresReference", "active", "updatedAt"]
+    },
+    "CustomerSavedPayment": {
+      "title": "CustomerSavedPayment",
+      "description": "Non-sensitive customer checkout payment preference.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "maxLength": 64 },
+        "methodType": { "type": "string", "maxLength": 24, "enum": ["cod", "bank_transfer", "jazzcash", "easypaisa", "custom"] },
+        "accountHint": { "type": "string", "maxLength": 64 },
+        "isDefault": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "methodType", "accountHint", "isDefault", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global storefront configuration and admin-managed gold rates."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/CollectionItem" },
+      "description": "Storefront jewellery collections."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Jewellery product catalog."
+    },
+    "/coupons/{couponCode}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Checkout promo codes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Customer public account anchor (no PII or role fields)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated customer PII (email, phone, shipping address)."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer saved wishlist products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer jewellery orders."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Atomic line items belonging to a parent order."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator role registry."
+    },
+    "/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/CustomPaymentMethod" },
+      "description": "Admin-managed additional store payment methods."
+    },
+    "/users/{userId}/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/CustomerSavedPayment" },
+      "description": "Customer non-sensitive saved payment preferences."
+    }
+  }
+}

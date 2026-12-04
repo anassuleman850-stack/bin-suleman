@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F5F5F3;
+  --color-pure: #FFFFFF;
+  --color-obsidian: #171717;
+  --color-champagne: #C5A15A;
+  --color-stone: #E8E8E5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F5F3;
+    color: #171717;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle scrollbars for horizontal mobile shelves & drawers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -469,3 +469,28 @@ change, which is documented rather than assumed. Buyers are told the fit is conf
 
 Everything else reuses the existing code paths: `addToCart`, `onBuyNow`, wishlist toggle, review
 `runTransaction`, admin review deletion and `calculateProductPrice`. No new Firestore writes.
+
+## Appendix E — Stage 4 delivery notes (cart drawer & checkout)
+
+**Cart drawer** (`components/CartDrawer.tsx`)
+
+- Always mounted in `AnimatePresence`: 250 ms scrim fade + 380 ms 480 px slide-in, ivory panel with square edges and a serif header.
+- Complimentary-delivery progress bar driven by `settings.shippingThreshold`, line items on hairline
+  separators (image, SKU/purity/weight, square quantity stepper, remove), coupon field and totals
+  ledger unchanged, `Proceed to checkout` + WhatsApp fallback.
+- `Escape` closes, background scroll locks, focus moves to the close button and Tab is trapped
+  inside the panel. Product thumbnails resolve through `resolveImage()` (fixes legacy paths).
+- Empty state now routes to `/jewellery` through a new `onBrowse` prop.
+
+**Checkout** (`pages/CheckoutPage.tsx`)
+
+- Numbered 01 → 02 → 03 layout: contact/delivery (labelled fields), payment radio cards with custom
+  indicators and keyboard focus rings, sticky summary with line items, ledger, error slot and submit.
+- Success screen: order number in a framed tracking block, three "what happens next" steps, and
+  Track order / WhatsApp / Continue shopping actions.
+- **Zero change to the order path:** same `/api/payments/verify` payload, same `writeBatch` order and
+  item documents, same `saveCustomerProfile`, `clearCart`, coupon state and saved-payment
+  auto-apply effects. Only presentation, labels and layout moved.
+
+Build gate: `tsc --noEmit` clean, production build ~0.9 s, `/checkout` and drawer modules transform
+cleanly on the dev server. Orders were not placed against the live database during verification.

@@ -163,6 +163,7 @@ function StorefrontApp() {
             setCartOpen(false);
             navigate('/checkout');
           }}
+          onBrowse={() => navigate('/jewellery')}
         />
       </div>
     </MotionConfig>

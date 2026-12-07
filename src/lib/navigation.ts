@@ -31,14 +31,15 @@ export interface MegaContent {
 }
 
 /**
- * Phase-3 navigation. Paths point at routes that exist today; Stage 2 repoints
- * `Jewellery` and `Collections` at the new editorial collection routes.
+ * Navigation. `Jewellery` points at the shop-by-form catalogue (`/jewellery`),
+ * `Collections` at the editorial chapters (`/collections/:slug`) and
+ * `Custom Design` at the bespoke chapter (`/bespoke`).
  */
 export const PRIMARY_NAV: NavItem[] = [
-  {id: 'jewellery', label: 'Jewellery', path: '/collections', mega: 'jewellery'},
+  {id: 'jewellery', label: 'Jewellery', path: '/jewellery', mega: 'jewellery'},
   {id: 'collections', label: 'Collections', path: '/collections', mega: 'collections'},
   {id: 'bridal', label: 'Bridal', path: '/collections/bridal', mega: 'bridal'},
-  {id: 'custom', label: 'Custom Design', path: '/services'},
+  {id: 'custom', label: 'Custom Design', path: '/bespoke'},
   {id: 'services', label: 'Our Services', path: '/services', mega: 'services'},
   {id: 'about', label: 'About Us', path: '/about'},
   {id: 'contact', label: 'Contact', path: '/contact'},
@@ -54,12 +55,12 @@ export const MEGA_CONTENT: Record<MegaKey, MegaContent> = {
       {
         title: 'By category',
         links: [
-          {label: 'Gold rings', path: '/collections/gold?category=rings'},
-          {label: 'Gold bangles', path: '/collections/gold?category=bangles'},
-          {label: 'Necklaces', path: '/collections/gold?category=necklaces'},
-          {label: 'Bracelets', path: '/collections/gold?category=bracelets'},
-          {label: 'Earrings', path: '/collections/diamond?category=earrings'},
-          {label: 'Bridal sets', path: '/collections/bridal?category=bridal-sets'},
+          {label: 'Gold rings', path: '/jewellery/rings', note: 'Bands & signets'},
+          {label: 'Gold bangles', path: '/jewellery/bangles', note: 'Kadas & pairs'},
+          {label: 'Necklaces', path: '/jewellery/necklaces', note: 'Collars & chains'},
+          {label: 'Bracelets', path: '/jewellery/bracelets', note: 'Cuffs & tennis lines'},
+          {label: 'Earrings', path: '/jewellery/earrings', note: 'Jhumkas & studs'},
+          {label: 'Bridal sets', path: '/jewellery/bridal-sets', note: 'Complete suites'},
         ],
       },
       {
@@ -68,13 +69,14 @@ export const MEGA_CONTENT: Record<MegaKey, MegaContent> = {
           {label: '22K gold', path: '/collections/gold'},
           {label: 'Bridal gold', path: '/collections/bridal'},
           {label: '18K diamond', path: '/collections/diamond'},
+          {label: 'Everyday elegance', path: '/collections/everyday'},
           {label: 'All collections', path: '/collections'},
         ],
       },
     ],
     tiles: ['gold', 'diamond'],
     ctaLabel: 'View all jewellery',
-    ctaPath: '/collections',
+    ctaPath: '/jewellery',
   },
   collections: {
     eyebrow: 'The maison',
@@ -85,16 +87,18 @@ export const MEGA_CONTENT: Record<MegaKey, MegaContent> = {
       {
         title: 'Chapters',
         links: [
-          {label: 'Gold jewellery', path: '/collections/gold', note: '22K everyday & occasion'},
-          {label: 'Bridal jewellery', path: '/collections/bridal', note: 'Heirloom sets'},
-          {label: 'Diamond jewellery', path: '/collections/diamond', note: 'Certified 18K'},
+          {label: 'Signature', path: '/collections/signature', note: 'The edit we keep'},
+          {label: 'Bridal', path: '/collections/bridal', note: 'Heirloom sets'},
+          {label: 'Diamond', path: '/collections/diamond', note: 'Certified 18K'},
+          {label: 'Heritage', path: '/collections/heritage', note: 'Kundan & jadau'},
+          {label: 'Everyday', path: '/collections/everyday', note: 'Light 22K'},
           {label: 'All collections', path: '/collections'},
         ],
       },
       {
         title: 'Services',
         links: [
-          {label: 'Custom design', path: '/services'},
+          {label: 'Custom design', path: '/bespoke'},
           {label: 'Gold buying & selling', path: '/services'},
           {label: 'Jewellery repair', path: '/services'},
           {label: 'Book an appointment', path: '/contact'},
@@ -124,8 +128,8 @@ export const MEGA_CONTENT: Record<MegaKey, MegaContent> = {
         title: 'The bridal journey',
         links: [
           {label: 'Private appointment', path: '/contact'},
-          {label: 'Custom bridal design', path: '/services'},
-          {label: 'Heirloom redesign', path: '/services'},
+          {label: 'Custom bridal design', path: '/bespoke'},
+          {label: 'Heirloom redesign', path: '/bespoke'},
           {label: 'Care & repair', path: '/services'},
         ],
       },
@@ -145,7 +149,7 @@ export const MEGA_CONTENT: Record<MegaKey, MegaContent> = {
         title: 'What we do',
         links: [
           {label: 'Jewellery sales', path: '/services', note: 'Gold, bridal & diamond'},
-          {label: 'Custom jewellery design', path: '/services', note: 'From sketch to setting'},
+          {label: 'Custom jewellery design', path: '/bespoke', note: 'From sketch to setting'},
           {label: 'Gold buying & selling', path: '/services', note: 'Transparent day rates'},
           {label: 'Jewellery repair', path: '/services', note: 'Polishing, sizing, restoration'},
         ],
@@ -171,11 +175,11 @@ export const FOOTER_COLUMNS = [
   {
     title: 'Collections',
     links: [
-      {label: 'Gold jewellery', path: '/collections/gold'},
+      {label: 'Signature collection', path: '/collections/signature'},
       {label: 'Bridal jewellery', path: '/collections/bridal'},
       {label: 'Diamond jewellery', path: '/collections/diamond'},
-      {label: 'Gold rings', path: '/collections/gold?category=rings'},
-      {label: 'Gold bangles', path: '/collections/gold?category=bangles'},
+      {label: 'Gold rings', path: '/jewellery/rings'},
+      {label: 'Gold bangles', path: '/jewellery/bangles'},
       {label: 'All collections', path: '/collections'},
     ],
   },
@@ -195,7 +199,7 @@ export const FOOTER_COLUMNS = [
     links: [
       {label: 'Our story', path: '/about'},
       {label: 'Our services', path: '/services'},
-      {label: 'Custom design', path: '/services'},
+      {label: 'Custom design', path: '/bespoke'},
       {label: 'Showroom & map', path: '/contact'},
       {label: 'Admin dashboard', path: '/admin'},
     ],

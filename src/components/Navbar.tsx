@@ -102,8 +102,9 @@ export function Navbar({currentPage, currentSlug, onNavigate, onOpenCart}: Navba
     if (id === 'services') return currentPage === 'features';
     if (id === 'about') return currentPage === 'about';
     if (id === 'contact') return currentPage === 'contact';
-    if (id === 'collections') return currentPage === 'collections' && !currentSlug;
-    if (id === 'jewellery') return currentPage === 'collections' && Boolean(currentSlug);
+    if (id === 'collections') return currentPage === 'collections';
+    if (id === 'jewellery') return currentPage === 'jewellery';
+    if (id === 'custom') return currentSlug === 'bespoke';
     return false;
   };
 

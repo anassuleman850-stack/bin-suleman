@@ -82,6 +82,7 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
   const [savedPayments, setSavedPayments] = useState<CustomerSavedPayment[]>([]);
   const [hasRemoteSettings, setHasRemoteSettings] = useState(false);
   const [hasRemoteProducts, setHasRemoteProducts] = useState(false);
+  const [hasRemoteCollections, setHasRemoteCollections] = useState(false);
   const [isLoadingCatalog, setIsLoadingCatalog] = useState(true);
 
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
@@ -182,6 +183,9 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
           setCollections(
             snap.docs.map((d) => ({id: d.id, ...(d.data() as Omit<CollectionItem, 'id'>)}))
           );
+          setHasRemoteCollections(true);
+        } else {
+          setHasRemoteCollections(false);
         }
       },
       (error) => {
@@ -245,7 +249,10 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
         writes++;
       }
 
-      if (!hasRemoteProducts) {
+      // Collections are presentation chapters, so they are seeded independently
+      // of the product catalogue — an existing catalogue still gets the new
+      // editorial chapters (signature, heritage, everyday, bespoke).
+      if (!hasRemoteCollections) {
         for (const col of DEFAULT_COLLECTIONS) {
           const {id, ...colData} = col;
           batch.set(doc(db, 'collections', id), {
@@ -254,6 +261,9 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
           });
           writes++;
         }
+      }
+
+      if (!hasRemoteProducts) {
         for (const prod of DEFAULT_PRODUCTS) {
           const {id, ...prodData} = prod;
           batch.set(doc(db, 'products', id), {
@@ -278,13 +288,13 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, 'seed_catalog');
     }
-  }, [hasRemoteProducts, hasRemoteSettings, isAdmin]);
+  }, [hasRemoteCollections, hasRemoteProducts, hasRemoteSettings, isAdmin]);
 
   useEffect(() => {
-    if (authReady && isAdmin && (!hasRemoteSettings || !hasRemoteProducts)) {
+    if (authReady && isAdmin && (!hasRemoteSettings || !hasRemoteProducts || !hasRemoteCollections)) {
       void seedInitialCatalogIfEmpty();
     }
-  }, [authReady, isAdmin, hasRemoteSettings, hasRemoteProducts, seedInitialCatalogIfEmpty]);
+  }, [authReady, hasRemoteCollections, isAdmin, hasRemoteProducts, hasRemoteSettings, seedInitialCatalogIfEmpty]);
 
   // Subscribe to user-scoped PII, Wishlist, and Orders ONLY when authReady && verified
   useEffect(() => {

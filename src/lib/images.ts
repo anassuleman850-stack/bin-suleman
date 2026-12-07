@@ -22,6 +22,15 @@ import craftMacro from '../assets/images/editorial/craft-macro.jpg';
 import storeInterior from '../assets/images/editorial/store-interior.jpg';
 import storeDetail from '../assets/images/editorial/store-detail.jpg';
 
+import productRings from '../assets/images/editorial/product-rings-gold.jpg';
+import productBangles from '../assets/images/editorial/product-bangles-gold.jpg';
+import productJhumkas from '../assets/images/editorial/product-jhumkas.jpg';
+import productNecklaceBust from '../assets/images/editorial/product-necklace-bust.jpg';
+import productDiamondRing from '../assets/images/editorial/product-diamond-ring.jpg';
+import productBridalFlatlay from '../assets/images/editorial/product-bridal-flatlay.jpg';
+import socialThree from '../assets/images/editorial/social-03.jpg';
+import socialFour from '../assets/images/editorial/social-04.jpg';
+
 export const EDITORIAL = {
   hero: heroCampaign,
   bridal: bridalCampaign,
@@ -33,15 +42,27 @@ export const EDITORIAL = {
   craft: craftMacro,
   storeInterior,
   storeDetail,
+  rings: productRings,
+  bangles: productBangles,
+  jhumkas: productJhumkas,
+  necklaceBust: productNecklaceBust,
+  diamondRing: productDiamondRing,
+  bridalFlatlay: productBridalFlatlay,
+  socialThree,
+  socialFour,
+  lifestyle: legacyLifestyle,
+  legacyGold,
+  legacyBridal,
+  legacyDiamond,
 } as const;
 
 export const SOCIAL_TILES = [
-  {src: collectionSignature, alt: 'Signature gold collar necklace on a model'},
-  {src: craftMacro, alt: 'Macro detail of hand-pierced gold filigree'},
+  {src: socialThree, alt: 'A twisted 22K gold hoop worn close'},
   {src: collectionEveryday, alt: 'Everyday gold chains and hoops in daylight'},
-  {src: collectionHeritage, alt: 'Heritage kundan choker with pearl drops'},
+  {src: socialFour, alt: 'Layered gold chains resting on cream silk'},
+  {src: productJhumkas, alt: 'Filigree gold jhumkas in studio light'},
+  {src: craftMacro, alt: 'Macro detail of hand-pierced gold filigree'},
   {src: storeDetail, alt: 'Gold bangles resting on cream velvet trays'},
-  {src: collectionDiamond, alt: 'Diamond rivière necklace and studs'},
 ] as const;
 
 const LEGACY_MAP: Record<string, string> = {

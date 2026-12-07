@@ -6,6 +6,7 @@ export interface RouteMatch {
   page:
     | 'home'
     | 'collections'
+    | 'jewellery'
     | 'product'
     | 'features'
     | 'about'
@@ -27,6 +28,13 @@ export function parseRoute(pathname: string, search = ''): RouteMatch {
       page: 'collections',
       slug: clean.slice('/collections/'.length),
     };
+  }
+  if (clean === '/jewellery') return {pathname: clean, search, page: 'jewellery'};
+  if (clean.startsWith('/jewellery/')) {
+    return {pathname: clean, search, page: 'jewellery', slug: clean.slice('/jewellery/'.length)};
+  }
+  if (clean === '/bespoke' || clean === '/custom-design') {
+    return {pathname: clean, search, page: 'collections', slug: 'bespoke'};
   }
   if (clean.startsWith('/product/')) {
     return {pathname: clean, search, page: 'product', slug: clean.slice('/product/'.length)};

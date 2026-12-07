@@ -13,14 +13,14 @@ import {CheckoutPage} from './pages/CheckoutPage';
 import {CollectionsPage} from './pages/CollectionsPage';
 import {FeaturesPage} from './pages/FeaturesPage';
 import {HomePage} from './pages/HomePage';
+import {JewelleryPage} from './pages/JewelleryPage';
 import {ProductDetailPage} from './pages/ProductDetailPage';
 import type {Coupon, Product} from './types/jewellery';
 
 function StorefrontApp() {
-  const {addToCart} = useStore();
+  const {addToCart, isAdmin} = useStore();
   const {route, navigate} = useRouter();
 
-  const [searchQuery, setSearchQuery] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
 
@@ -99,11 +99,16 @@ function StorefrontApp() {
                 <CollectionsPage
                   collectionSlug={route.slug}
                   searchParams={route.search}
-                  searchQuery={searchQuery}
-                  onSearchQueryChange={setSearchQuery}
                   onNavigate={navigate}
-                  onEditProduct={handleEditProduct}
-                  onEditCollection={handleEditCollection}
+                  onEditCollection={isAdmin ? handleEditCollection : undefined}
+                />
+              )}
+
+              {route.page === 'jewellery' && (
+                <JewelleryPage
+                  category={route.slug}
+                  searchParams={route.search}
+                  onNavigate={navigate}
                 />
               )}
 

@@ -388,3 +388,51 @@ Usage rules applied in code (`src/components/brand/BrandMark.tsx`):
 - **monogram** as the seal closing, the brand-introduction signature and the favicon.
 
 Swapping tone or colour is a single-file change in `src/lib/brand.ts`.
+
+## Appendix C — Stage 2 delivery notes (collections, demo catalogue, shop-by-form)
+
+**Routes added / repointed**
+
+| Route | Page | Notes |
+|---|---|---|
+| `/collections` | Chapter index | Seven editorial chapters, Firestore overrides merged over the defaults |
+| `/collections/:slug` | Campaign page | Hero → story → lookbook → filtered grid → appointment band → other chapters |
+| `/jewellery` | Shop by form | Six category tiles, purity shortcuts, full catalogue with filters |
+| `/jewellery/:category` | Category listing | `rings · bangles · necklaces · earrings · bracelets · bridal-sets` |
+| `/bespoke` | Alias | Renders the bespoke chapter (consultation-led, no grid) |
+
+`/collections/gold` and `/collections/bridal?category=…` links from earlier stages still resolve.
+
+**Chapters vs. collections (no rules change).** Products keep their canonical
+`collectionSlug` of `gold | bridal | diamond`. Editorial chapters are *derived* in
+`src/lib/collections.ts` from attributes the admin already edits:
+
+| Chapter | Membership rule |
+|---|---|
+| Signature | `isFeatured && collectionSlug !== 'bridal'` |
+| Bridal / Gold / Diamond | `collectionSlug` match |
+| Heritage | `bridal` with `weightGrams ≥ 25` |
+| Everyday | `gold` with `weightGrams ≤ 12` |
+| Bespoke | appointment-only, no product grid |
+
+`DEFAULT_COLLECTIONS` now seeds seven chapter documents (`signature, bridal, diamond, gold,
+heritage, everyday, bespoke`) so the header, mega menu and footer can render them. Seeding of
+collections was split from product seeding (`hasRemoteCollections`) so an existing catalogue still
+receives the new chapter documents; nothing in `firestore.rules` was modified.
+
+**Demo catalogue.** `DEFAULT_PRODUCTS` grew from 8 to **27 pieces** (11 gold, 8 bridal, 8 diamond;
+7 featured, 3 price-on-request, 1 sold out) using eight new original studio images in
+`src/assets/images/editorial/`. SKUs continue the `AJ-{GLD|BRD|DMD}-1xx` pattern and every field was
+validated against the deployed `isValidProduct` / `isValidCollection` predicates (length limits,
+SKU/slug regexes, enum values, image counts).
+
+**Listing system** (`src/components/plp/`)
+
+- `ProductListing` — filter state, sort (`curated · price asc/desc · weight`), 12-per-page “load
+  more”, deep links via `?category&purity&price&availability&q`, live result counts;
+- `FilterPanel` — chapter, category, purity (24K/22K/21K/18K/Diamond-18K), four price bands,
+  availability; identical panel in the mobile bottom sheet;
+- `ProductGrid` — skeleton loading, editorial empty state with WhatsApp fallback, quick view.
+
+Price filtering uses the same `calculateProductPrice()` as the PDP, so bands stay true to the live
+gold rate; price-on-request pieces remain visible in every band by design.

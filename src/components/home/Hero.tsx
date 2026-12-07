@@ -29,15 +29,15 @@ export function Hero({onNavigate}: HeroProps) {
       {/* Directional scrims keep type legible without flattening the photograph */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-charcoal/32"
+        className="absolute inset-0 bg-charcoal/18"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-charcoal/92 via-charcoal/45 to-charcoal/15"
+        className="absolute inset-0 bg-gradient-to-t from-charcoal/88 via-charcoal/34 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-charcoal/55 via-charcoal/10 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-charcoal/8 to-transparent"
       />
 
       <div className="container-editorial relative z-10 flex min-h-[100svh] flex-col justify-end pb-10 pt-[132px] sm:pb-14 lg:min-h-[94svh]">

@@ -18,6 +18,24 @@ export interface RouteMatch {
   slug?: string;
 }
 
+// A single-file build (or a page opened straight from disk) has no origin to
+// push paths against, so fall back to fragment routing in that case.
+function hashRouting(): boolean {
+  if (typeof window === 'undefined') return false;
+  const protocol = window.location.protocol;
+  return protocol === 'file:' || protocol === 'blob:' || protocol === 'null:';
+}
+
+function currentLocation(): {pathname: string; search: string} {
+  if (typeof window === 'undefined') return {pathname: '/', search: ''};
+  if (hashRouting()) {
+    const raw = window.location.hash.replace(/^#/, '');
+    const [pathname, search = ''] = raw.split('?');
+    return {pathname: pathname || '/', search: search ? `?${search}` : ''};
+  }
+  return {pathname: window.location.pathname, search: window.location.search};
+}
+
 export function parseRoute(pathname: string, search = ''): RouteMatch {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return {pathname: '/', search, page: 'home'};
@@ -55,9 +73,16 @@ export function parseRoute(pathname: string, search = ''): RouteMatch {
 }
 
 export function navigateTo(path: string): void {
-  const currentFull = window.location.pathname + window.location.search;
+  const current = currentLocation();
+  const currentFull = current.pathname + current.search;
   if (currentFull === path) {
     window.scrollTo({top: 0, behavior: 'smooth'});
+    return;
+  }
+  if (hashRouting()) {
+    window.location.hash = path;
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
     return;
   }
   window.history.pushState({}, '', path);
@@ -66,19 +91,22 @@ export function navigateTo(path: string): void {
 }
 
 export function useRouter() {
-  const [route, setRoute] = useState<RouteMatch>(() =>
-    parseRoute(
-      typeof window !== 'undefined' ? window.location.pathname : '/',
-      typeof window !== 'undefined' ? window.location.search : ''
-    )
-  );
+  const [route, setRoute] = useState<RouteMatch>(() => {
+    const current = currentLocation();
+    return parseRoute(current.pathname, current.search);
+  });
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(parseRoute(window.location.pathname, window.location.search));
+      const current = currentLocation();
+      setRoute(parseRoute(current.pathname, current.search));
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onPopState);
+    };
   }, []);
 
   const navigate = useCallback((path: string) => {

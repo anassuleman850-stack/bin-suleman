@@ -9,3 +9,7 @@ coverage/
 
 # Local append-only logs (newsletter subscriptions)
 data/
+
+# Throwaway single-file previews (regenerate with: npx vite build --config vite.standalone.config.ts)
+dist-standalone/
+docs/site-preview.html

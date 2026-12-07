@@ -30,11 +30,11 @@ export function BridalCampaign({onNavigate}: BridalCampaignProps) {
         whileInView={{scale: 1}}
         viewport={{once: true, margin: '-100px'}}
         transition={{duration: 1.6, ease: EASE}}
-        className="absolute inset-0 h-full w-full object-cover object-[58%_center]"
+        className="absolute inset-0 h-full w-full object-cover object-[62%_center]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-charcoal/10"
+        className="absolute inset-0 bg-gradient-to-r from-charcoal/88 via-charcoal/42 to-charcoal/5"
       />
 
       <div className="container-editorial relative z-10 flex min-h-[540px] flex-col justify-center py-20 sm:min-h-[620px] lg:min-h-[660px]">

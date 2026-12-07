@@ -72,6 +72,37 @@ const ADMIN_TABS = [
   {id: 'payments', label: 'Payments & coupons', icon: CreditCard},
 ] as const;
 
+const TAB_INTRO: Record<AdminTab, {title: string; note: string}> = {
+  products: {
+    title: 'Products & stock',
+    note: 'Add a piece, adjust weight, making charges and stock, or import the demo catalogue into an existing store.',
+  },
+  rates: {
+    title: 'Gold rates & shipping',
+    note: 'The atelier rate drives every price on the storefront. Update it daily; changes publish immediately.',
+  },
+  collections: {
+    title: 'Collections',
+    note: 'Chapter names, subtitles, imagery and order of appearance on the homepage and collection index.',
+  },
+  editorial: {
+    title: 'Homepage & images',
+    note: 'Hero copy, editorial imagery and the two brand features that frame the homepage.',
+  },
+  orders: {
+    title: 'Orders',
+    note: 'Every order with its signed payment record. Status changes are logged for the client timeline.',
+  },
+  customers: {
+    title: 'Customers',
+    note: 'Verified clients, their contact details and order history. Treat this as private data.',
+  },
+  payments: {
+    title: 'Payments & coupons',
+    note: 'Store payment methods and coupon codes. Card numbers are never stored anywhere in this system.',
+  },
+};
+
 interface AdminPageProps {
   initialTab?: AdminTab;
   editProductId?: string | null;
@@ -794,6 +825,21 @@ export function AdminPage({
               {statusNotice}
             </p>
           )}
+
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
+            <div>
+              <p className="text-[9px] tracking-[0.2em] uppercase text-antique">Studio</p>
+              <h1 className="mt-1 font-serif text-2xl leading-tight text-charcoal">
+                {TAB_INTRO[tab].title}
+              </h1>
+              <p className="mt-1.5 max-w-[68ch] text-[11.5px] leading-relaxed text-softgrey">
+                {TAB_INTRO[tab].note}
+              </p>
+            </div>
+            <p className="font-mono text-[10px] tabular-nums tracking-[0.1em] uppercase text-softgrey">
+              {products.length} pieces · {collections.length} chapters
+            </p>
+          </div>
         {/* TAB: PRODUCTS & STOCK */}
         {tab === 'products' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

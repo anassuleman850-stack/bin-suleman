@@ -1,21 +1,59 @@
 import {AnimatePresence, MotionConfig, motion} from 'motion/react';
-import {useCallback, useState} from 'react';
+import {Suspense, lazy, useCallback, useState} from 'react';
 import {CartDrawer} from './components/CartDrawer';
 import {ErrorBoundary} from './components/ErrorBoundary';
 import {Footer} from './components/Footer';
 import {Navbar} from './components/Navbar';
 import {StoreProvider, useStore} from './context/StoreContext';
 import {useRouter} from './lib/router';
-import {AboutPage} from './pages/AboutPage';
-import {AccountPage} from './pages/AccountPage';
-import {AdminPage, type AdminTab} from './pages/AdminPage';
-import {CheckoutPage} from './pages/CheckoutPage';
-import {CollectionsPage} from './pages/CollectionsPage';
-import {FeaturesPage} from './pages/FeaturesPage';
 import {HomePage} from './pages/HomePage';
-import {JewelleryPage} from './pages/JewelleryPage';
-import {ProductDetailPage} from './pages/ProductDetailPage';
-import {WishlistPage} from './pages/WishlistPage';
+import type {AdminTab} from './pages/AdminPage';
+
+/**
+ * Route-level code splitting: the homepage ships with the shell, everything
+ * else is fetched on first visit. Keeps the initial payload small on mobile
+ * data.
+ */
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({default: m.AboutPage})));
+const AccountPage = lazy(() =>
+  import('./pages/AccountPage').then((m) => ({default: m.AccountPage}))
+);
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({default: m.AdminPage})));
+const CheckoutPage = lazy(() =>
+  import('./pages/CheckoutPage').then((m) => ({default: m.CheckoutPage}))
+);
+const CollectionsPage = lazy(() =>
+  import('./pages/CollectionsPage').then((m) => ({default: m.CollectionsPage}))
+);
+const FeaturesPage = lazy(() =>
+  import('./pages/FeaturesPage').then((m) => ({default: m.FeaturesPage}))
+);
+const JewelleryPage = lazy(() =>
+  import('./pages/JewelleryPage').then((m) => ({default: m.JewelleryPage}))
+);
+const ProductDetailPage = lazy(() =>
+  import('./pages/ProductDetailPage').then((m) => ({default: m.ProductDetailPage}))
+);
+const WishlistPage = lazy(() =>
+  import('./pages/WishlistPage').then((m) => ({default: m.WishlistPage}))
+);
+
+/** Quiet editorial placeholder while a route chunk loads. */
+function RouteFallback() {
+  return (
+    <div className="container-editorial pb-20 pt-32" aria-busy="true" aria-live="polite">
+      <span className="sr-only">Loading page</span>
+      <div className="skeleton h-2.5 w-24" />
+      <div className="skeleton mt-4 h-9 w-[70%] max-w-xl" />
+      <div className="skeleton mt-3 h-3 w-[52%] max-w-md" />
+      <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {Array.from({length: 4}).map((_, index) => (
+          <div key={index} className="skeleton aspect-[4/5] w-full" />
+        ))}
+      </div>
+    </div>
+  );
+}
 import type {Coupon, Product} from './types/jewellery';
 
 function StorefrontApp() {
@@ -93,6 +131,7 @@ function StorefrontApp() {
               exit={{opacity: 0, y: route.page === 'home' ? 0 : -8}}
               transition={{duration: 0.32, ease: [0.22, 1, 0.36, 1]}}
             >
+              <Suspense fallback={<RouteFallback />}>
               {route.page === 'home' && (
                 <HomePage
                   onNavigate={navigate}
@@ -157,6 +196,7 @@ function StorefrontApp() {
                   onNavigate={navigate}
                 />
               )}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

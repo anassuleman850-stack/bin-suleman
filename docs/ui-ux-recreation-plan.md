@@ -599,3 +599,22 @@ patched:
 Build gate: `tsc --noEmit` clean, production build ~0.9 s, and an eleven-route sweep
 (`/ /about /contact /services /jewellery /collections/bridal /product/:slug /wishlist /account
 /checkout /admin`) all return 200.
+
+## Appendix I — Stage 8 delivery notes (QA & performance)
+
+Full results live in **`docs/qa-report.md`**. Summary:
+
+- **Code splitting**: route-level `React.lazy` plus vendor chunking. Entry chunk fell from
+  1.21 MB / 351 kB gzip to **110 kB / 29 kB gzip**, with `vendor-react`, `vendor-firebase`,
+  `vendor-motion` and `vendor` cached separately, and per-route chunks (Admin 53 kB, PDP 38 kB,
+  Account 24 kB, Checkout 22 kB) fetched only on visit.
+- **Images**: six legacy photographs re-encoded 4.3 MB → 626 kB with no dimension change; every
+  image now has an alt, lazy loading and async decoding.
+- **Contrast**: `softgrey` darkened to `#6E6961` (≈5.1:1 on ivory) and footer fine print raised from
+  40 % to 55 % ivory.
+- **Audits run**: 0 missing alts, 0 unlabelled icon buttons, one `h1` per rendered page, dialogs with
+  role/`aria-modal`/Escape/scroll lock, reduced-motion and touch guards in place.
+- **Dead code**: removed the three unused pre-Stage-1 components.
+
+The report states plainly which flows were verified by code trace (orders, account, wishlist, admin
+writes, coupons) and which need the owner in a signed-in browser.

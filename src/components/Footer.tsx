@@ -52,14 +52,14 @@ export function Footer({onNavigate}: FooterProps) {
               </p>
             </div>
 
-            <p className="mt-4 text-[10px] leading-relaxed tracking-[0.12em] uppercase text-ivory/40">
+            <p className="mt-4 text-[10px] leading-relaxed tracking-[0.12em] uppercase text-ivory/55">
               {BRAND.hours}
             </p>
           </div>
 
           {FOOTER_COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title} className="lg:col-span-2">
-              <p className="text-[9.5px] font-medium tracking-[0.24em] uppercase text-ivory/40">
+              <p className="text-[9.5px] font-medium tracking-[0.24em] uppercase text-ivory/55">
                 {column.title}
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -79,7 +79,7 @@ export function Footer({onNavigate}: FooterProps) {
           ))}
 
           <div className="lg:col-span-2">
-            <p className="text-[9.5px] font-medium tracking-[0.24em] uppercase text-ivory/40">
+            <p className="text-[9.5px] font-medium tracking-[0.24em] uppercase text-ivory/55">
               Follow
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -119,14 +119,14 @@ export function Footer({onNavigate}: FooterProps) {
         </div>
 
         <div className="flex flex-col gap-5 pt-7 lg:flex-row lg:items-center lg:justify-between">
-          <p className="text-[10.5px] tracking-[0.06em] text-ivory/45">
+          <p className="text-[10.5px] tracking-[0.06em] text-ivory/60">
             © {new Date().getFullYear()} {BUSINESS_PROFILE.brandName} · {BUSINESS_PROFILE.cityLabel}
           </p>
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {PAYMENT_MARKS.map((mark) => (
               <li
                 key={mark}
-                className="border border-ivory/15 px-2.5 py-1 text-[9px] tracking-[0.12em] uppercase text-ivory/50"
+                className="border border-ivory/15 px-2.5 py-1 text-[9px] tracking-[0.12em] uppercase text-ivory/60"
               >
                 {mark}
               </li>

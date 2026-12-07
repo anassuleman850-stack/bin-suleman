@@ -11,7 +11,7 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import {
-  ArrowLeft,
+  ArrowUpRight,
   Coins,
   CreditCard,
   Layers,
@@ -29,6 +29,7 @@ import {
   X,
 } from 'lucide-react';
 import {useEffect, useState} from 'react';
+import {cx} from '../lib/cx';
 import {useStore} from '../context/StoreContext';
 import {ADMIN_EMAIL, OperationType, db, handleFirestoreError} from '../lib/firebase';
 import {calculateProductPrice, formatCurrency} from '../lib/pricing';
@@ -60,6 +61,16 @@ export type AdminTab =
   | 'orders'
   | 'customers'
   | 'payments';
+
+const ADMIN_TABS = [
+  {id: 'products', label: 'Products & stock', icon: Package},
+  {id: 'rates', label: 'Gold rates & shipping', icon: Coins},
+  {id: 'collections', label: 'Collections', icon: Layers},
+  {id: 'editorial', label: 'Homepage & images', icon: Sparkles},
+  {id: 'orders', label: 'Orders', icon: ShoppingBag},
+  {id: 'customers', label: 'Customers', icon: Users},
+  {id: 'payments', label: 'Payments & coupons', icon: CreditCard},
+] as const;
 
 interface AdminPageProps {
   initialTab?: AdminTab;
@@ -300,40 +311,32 @@ export function AdminPage({
 
   if (!user || !isAdmin) {
     return (
-      <div className="pt-28 pb-16 px-4 sm:px-8 max-w-lg mx-auto">
-        <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-8 sm:p-10 text-center space-y-5 shadow-[0_12px_36px_rgba(0,0,0,0.04)]">
-          <div className="w-12 h-12 rounded-full bg-[#F8F6F1] border border-[#E4E0D8] flex items-center justify-center mx-auto text-[#C6A15B]">
-            <Lock className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B]">
-              Admin Authentication
-            </p>
-            <h1 className="font-serif text-3xl text-[#25231F] mt-1.5">
-              Admin Login — Product &amp; Store Control
-            </h1>
-          </div>
-
-          <p className="text-xs text-[#25231F]/70 leading-relaxed">
+      <div className="admin-shell flex min-h-screen items-center justify-center bg-ivory px-5 py-16">
+        <div className="w-full max-w-md border border-hairline bg-pure p-8 sm:p-10">
+          <p className="text-[9px] tracking-[0.22em] uppercase text-antique">Owner access</p>
+          <h1 className="mt-2 font-serif text-3xl leading-tight text-charcoal">
+            The studio is private.
+          </h1>
+          <p className="mt-3 text-[12px] leading-relaxed text-softgrey">
             {user
-              ? `Signed in as ${user.email}, which does not have owner permissions. Switch to the authorized admin account (${ADMIN_EMAIL}) to add, edit, or remove products.`
-              : `Sign in with the verified store owner Google account (${ADMIN_EMAIL}) to add, edit, or remove products, upload photography, and manage gold rates & orders.`}
+              ? `Signed in as ${user.email}, which does not have owner permissions. Switch to ${ADMIN_EMAIL}.`
+              : `Sign in with the verified store owner account (${ADMIN_EMAIL}) to manage pieces, rates, orders and editorial.`}
           </p>
 
           {(loginError || authError) && (
-            <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">
+            <p className="mt-4 border border-red-200 bg-red-50 p-3 text-[11.5px] text-red-700">
               {loginError || authError}
             </p>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <div className="mt-6 flex flex-col gap-2.5">
             {!user ? (
               <button
                 type="button"
                 onClick={() => void handleAdminGoogleLogin()}
-                className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
+                className="btn btn-primary btn-block"
               >
-                Admin Login with Google
+                Admin login with Google
               </button>
             ) : (
               <>
@@ -343,19 +346,34 @@ export function AdminPage({
                     await logout();
                     await handleAdminGoogleLogin();
                   }}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
+                  className="btn btn-primary btn-block"
                 >
-                  Switch to Admin Account
+                  Switch to owner account
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/')}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full border border-[#E4E0D8] text-[#25231F] text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#25231F] transition-colors cursor-pointer"
+                  className="btn btn-outline btn-block"
                 >
-                  Return Home
+                  Return to storefront
                 </button>
               </>
             )}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+            <p className="flex items-center gap-2 text-[10px] tracking-[0.12em] uppercase text-softgrey">
+              <Lock className="h-3 w-3 text-antique" strokeWidth={1.6} />
+              Google-verified · Firestore rules enforced
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('/')}
+              className="link-line text-charcoal"
+            >
+              Storefront
+              <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} />
+            </button>
           </div>
         </div>
       </div>
@@ -661,77 +679,121 @@ export function AdminPage({
   };
 
   return (
-    <div className="pt-24 pb-16 px-4 sm:px-8">
-      <div className="max-w-[1360px] mx-auto space-y-6">
-        {/* Top Admin Header */}
-        <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/')}
-              className="inline-flex items-center gap-1.5 text-xs text-[#25231F]/60 hover:text-[#25231F] mb-2 cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Back to Storefront
-            </button>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#25231F]">
-              Owner Atelier Console
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {statusNotice && (
-              <span className="text-xs text-[#C6A15B] bg-[#F8F6F1] px-4 py-2 rounded-full border border-[#E4E0D8]">
-                {statusNotice}
-              </span>
-            )}
-            <span className="hidden sm:inline text-xs text-[#25231F]/60">{user.email}</span>
-            <button
-              type="button"
-              onClick={async () => {
-                await logout();
-                onNavigate('/');
-              }}
-              className="px-4 py-2 rounded-full border border-[#E4E0D8] text-xs text-[#25231F]/75 hover:border-[#25231F] inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Sign Out
-            </button>
-          </div>
+    <div className="admin-shell min-h-screen bg-ivory">
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-hairline bg-pure lg:flex">
+        <div className="border-b border-hairline px-6 py-6">
+          <p className="text-[9px] tracking-[0.22em] uppercase text-antique">Ashraf Jewellers</p>
+          <p className="mt-1.5 font-serif text-xl leading-none text-charcoal">Studio</p>
+          <p className="mt-2 text-[10px] text-softgrey">Owner console</p>
         </div>
 
-        {/* Navigation Pills */}
-        <div className="flex flex-wrap gap-2">
-          {(
-            [
-              {id: 'products', label: 'Edit Products & Stock', icon: Package},
-              {id: 'rates', label: 'Gold Rates & Shipping', icon: Coins},
-              {id: 'collections', label: 'Edit Collections', icon: Layers},
-              {id: 'editorial', label: 'Edit Homepage & Images', icon: Sparkles},
-              {id: 'orders', label: 'Manage Orders', icon: ShoppingBag},
-              {id: 'customers', label: 'Customers', icon: Users},
-              {id: 'payments', label: 'Payments & Coupons', icon: CreditCard},
-            ] as const
-          ).map((item) => {
-            const Icon = item.icon;
-            return (
+        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Admin sections">
+          {ADMIN_TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              aria-current={tab === item.id ? 'page' : undefined}
+              className={cx(
+                'mb-0.5 flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-[12px] transition-colors',
+                tab === item.id
+                  ? 'bg-charcoal text-ivory'
+                  : 'text-charcoal/70 hover:bg-ivory hover:text-charcoal'
+              )}
+            >
+              <item.icon className="h-3.5 w-3.5" strokeWidth={1.5} />
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="border-t border-hairline px-4 py-4">
+          <p className="truncate text-[10px] text-softgrey">{user.email}</p>
+          <button
+            type="button"
+            onClick={async () => {
+              await logout();
+              onNavigate('/');
+            }}
+            className="mt-2 flex w-full items-center justify-between gap-2 border border-hairline px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-charcoal transition-colors hover:bg-charcoal hover:text-ivory"
+          >
+            Sign out
+            <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="mt-1.5 flex w-full items-center justify-between gap-2 px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-softgrey transition-colors hover:text-charcoal"
+          >
+            View storefront
+            <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+          </button>
+        </div>
+      </aside>
+
+      <div className="lg:pl-[248px]">
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 border-b border-hairline bg-ivory/95 backdrop-blur">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
+            <div>
+              <p className="text-[9px] tracking-[0.2em] uppercase text-softgrey">
+                Studio · {ADMIN_TABS.find((item) => item.id === tab)?.label}
+              </p>
+              <p className="mt-1 font-serif text-lg leading-none text-charcoal">Owner console</p>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span className="hidden items-center gap-2 border border-hairline px-3 py-1.5 font-mono text-[10px] tabular-nums text-charcoal sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3F6B4A]" aria-hidden="true" />
+                22K · {formatCurrency(settings.rate22k, settings.currency)}/g
+              </span>
+              {statusNotice && (
+                <span className="hidden max-w-[240px] truncate text-[10px] text-antique md:inline">
+                  {statusNotice}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  onNavigate('/');
+                }}
+                aria-label="Sign out"
+                className="flex h-9 w-9 items-center justify-center border border-hairline text-charcoal transition-colors hover:bg-charcoal hover:text-ivory lg:hidden"
+              >
+                <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile section nav */}
+          <div className="no-scrollbar flex gap-2 overflow-x-auto border-t border-hairline px-4 py-2.5 sm:px-8 lg:hidden">
+            {ADMIN_TABS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`px-4 py-2.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                aria-pressed={tab === item.id}
+                className={cx(
+                  'shrink-0 border px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase transition-colors',
                   tab === item.id
-                    ? 'bg-[#25231F] text-white'
-                    : 'bg-white border border-[#E4E0D8] text-[#25231F]/75 hover:border-[#25231F]'
-                }`}
+                    ? 'border-charcoal bg-charcoal text-ivory'
+                    : 'border-hairline text-charcoal/70'
+                )}
               >
-                <Icon className="w-3.5 h-3.5" />
                 {item.label}
               </button>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        </header>
 
+        <div className="space-y-6 px-4 py-6 pb-16 sm:px-8">
+          {statusNotice && (
+            <p className="border border-hairline bg-pure px-4 py-2.5 text-[11px] text-antique md:hidden">
+              {statusNotice}
+            </p>
+          )}
         {/* TAB: PRODUCTS & STOCK */}
         {tab === 'products' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -2000,6 +2062,7 @@ export function AdminPage({
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

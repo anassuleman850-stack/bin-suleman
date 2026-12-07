@@ -71,14 +71,20 @@ function StorefrontApp() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-ivory text-charcoal">
-        <Navbar
-          currentPage={route.page}
-          currentSlug={route.slug}
-          onNavigate={navigate}
-          onOpenCart={() => setCartOpen(true)}
-        />
+        {route.page !== 'admin' && (
+          <Navbar
+            currentPage={route.page}
+            currentSlug={route.slug}
+            onNavigate={navigate}
+            onOpenCart={() => setCartOpen(true)}
+          />
+        )}
 
-        <main className={route.page === 'home' ? 'flex-1' : 'flex-1 pt-0 lg:pt-6'}>
+        <main
+          className={
+            route.page === 'home' || route.page === 'admin' ? 'flex-1' : 'flex-1 pt-0 lg:pt-6'
+          }
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={`${route.pathname}${route.search}`}
@@ -155,7 +161,7 @@ function StorefrontApp() {
           </AnimatePresence>
         </main>
 
-        <Footer onNavigate={navigate} />
+        {route.page !== 'admin' && <Footer onNavigate={navigate} />}
 
         <CartDrawer
           open={cartOpen}

@@ -430,3 +430,30 @@ details[open] .when-closed {
 details:not([open]) .when-open {
   display: none;
 }
+
+
+/* Admin studio ------------------------------------------------------- */
+
+.admin-shell [class*='rounded-'] {
+  border-radius: 2px;
+}
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.admin-shell table {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-shell ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.admin-shell ::-webkit-scrollbar-thumb {
+  background: #e4e0d8;
+}

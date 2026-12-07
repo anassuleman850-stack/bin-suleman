@@ -524,3 +524,34 @@ cleanly on the dev server. Orders were not placed against the live database duri
 
 No Firestore writes, rules or handlers were added — every mutation goes through the existing
 `saveCustomerProfile`, `updateDoc`, `writeBatch` and `deleteDoc` paths.
+
+## Appendix G — Stage 6 delivery notes (admin studio)
+
+**Shell** (`pages/AdminPage.tsx`)
+
+- The storefront header and footer are no longer rendered on `/admin` (`App.tsx`), so the console is
+  a full-height workspace instead of a page inside the shop.
+- Fixed 248 px ivory sidebar: wordmark block, seven section links with charcoal active state, owner
+  email, Sign out, View storefront. Below `lg` the sections become a horizontally scrolling chip row
+  under a slim top bar.
+- Top bar carries the current section, a live **22K gold-rate chip**, the last status notice and a
+  mobile sign-out.
+- Login gate rebuilt: private-studio panel with owner-email guidance, Google sign-in / account
+  switch, error slot, sign-out truthfulness and a storefront link.
+
+**Content harmonisation without rewriting handlers.** All seven tab bodies, forms and write paths are
+untouched. A scoped layer in `index.css` (`.admin-shell`) squares every `rounded-*` surface, input,
+select and textarea, and normalises scrollbars, so the legacy cards read as editorial panels instead
+of 24 px-rounded SaaS tiles. Typography, hairlines and the champagne accent already matched the
+palette.
+
+**Tabs preserved:** Products & stock (including the demo-catalogue importer), Gold rates & shipping,
+Collections, Homepage & images, Orders, Customers, Payments & coupons.
+
+**Not added, by design:** *Design Requests* and *Homepage Banners* would need collections and rules
+that do not exist in the deployed ruleset, so they are specified in
+`docs/firestore-rules-addendum.md` instead of being faked. The same document covers persisting ring
+size on order items.
+
+Build gate: `tsc --noEmit` clean, production build ~0.9 s, `/admin` module transforms cleanly.
+Admin write paths were not exercised against the live database.

@@ -1,26 +1,36 @@
+import lockup from '../assets/brand/logo-lockup.svg?url';
+import lockupChampagne from '../assets/brand/logo-lockup-champagne.svg?url';
+import wordmark from '../assets/brand/logo-wordmark.svg?url';
+import wordmarkChampagne from '../assets/brand/logo-wordmark-champagne.svg?url';
+import monogram from '../assets/brand/logo-monogram.svg?url';
+import monogramChampagne from '../assets/brand/logo-monogram-champagne.svg?url';
 import {BUSINESS_PROFILE} from './businessProfile';
 
+export type LogoVariant = 'lockup' | 'wordmark' | 'monogram';
+export type LogoTone = 'dark' | 'light';
+
 /**
- * Brand identity contract.
+ * Official Ashraf Jewellers identity, vector-extracted from the supplied
+ * "AJ LOGO" artwork and trimmed to its ink bounds.
  *
- * The official Ashraf Jewellers logo is a drop-in asset: place the supplied file
- * inside `src/assets/brand/` (svg, png or webp) and it is picked up automatically
- * everywhere BrandMark is rendered (header, footer, drawers, checkout, admin).
- * Until the file exists, an original typographic lockup is used instead — it is
- * never a copy of any other brand's mark.
+ *   dark   → antique gold (#A9823F) for ivory / white surfaces
+ *   light  → champagne gold (#C6A15B) for charcoal surfaces
+ *
+ * Geometry is untouched from the original mark: only whitespace trimming,
+ * colour normalisation and outline extraction were applied.
  */
-const logoModules = import.meta.glob('../assets/brand/*.{svg,png,jpg,jpeg,webp}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-}) as Record<string, string>;
+export const LOGOS: Record<LogoVariant, Record<LogoTone, string>> = {
+  lockup: {dark: lockup, light: lockupChampagne},
+  wordmark: {dark: wordmark, light: wordmarkChampagne},
+  monogram: {dark: monogram, light: monogramChampagne},
+};
 
-const logoEntry = Object.entries(logoModules).sort(([a], [b]) => {
-  const score = (path: string) => (path.toLowerCase().includes('logo') ? 0 : 1);
-  return score(a) - score(b) || a.localeCompare(b);
-})[0];
-
-export const LOGO_SRC: string | null = logoEntry ? logoEntry[1] : null;
+/** Intrinsic aspect ratios (width ÷ height) used to reserve layout space. */
+export const LOGO_RATIO: Record<LogoVariant, number> = {
+  lockup: 266.64 / 187.9,
+  wordmark: 263.64 / 30.75,
+  monogram: 151.44 / 145.41,
+};
 
 export const BRAND = {
   name: BUSINESS_PROFILE.brandName,

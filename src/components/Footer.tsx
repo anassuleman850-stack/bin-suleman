@@ -20,7 +20,7 @@ export function Footer({onNavigate}: FooterProps) {
               aria-label="Ashraf Jewellers — home"
               className="block text-ivory"
             >
-              <BrandMark tone="light" size="lg" />
+              <BrandMark variant="lockup" tone="light" className="h-[64px] sm:h-[84px]" />
             </button>
 
             <p className="eyebrow mt-6 text-champagne">{BRAND.tagline}</p>

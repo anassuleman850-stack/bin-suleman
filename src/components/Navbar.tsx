@@ -142,7 +142,11 @@ export function Navbar({currentPage, currentSlug, onNavigate, onOpenCart}: Navba
                   aria-label="Ashraf Jewellers — home"
                   className={cx('shrink-0 transition-colors', tone)}
                 >
-                  <BrandMark tone={overHero ? 'light' : 'dark'} size={scrolled ? 'sm' : 'md'} />
+                  <BrandMark
+                    variant="wordmark"
+                    tone={overHero ? 'light' : 'dark'}
+                    className={scrolled ? 'h-[13px] lg:h-[15px]' : 'h-[14px] lg:h-[17px]'}
+                  />
                 </button>
               </div>
 

@@ -1,4 +1,5 @@
 import {useStore} from '../../context/StoreContext';
+import {BrandMark} from '../brand/BrandMark';
 import {Reveal} from '../ui/Reveal';
 
 export function BrandIntro() {
@@ -40,10 +41,13 @@ export function BrandIntro() {
         </Reveal>
 
         <Reveal delay={0.32}>
-          <p className="mt-9 font-serif text-2xl italic text-charcoal/70">{settings.heroWordmark}</p>
-          <p className="mt-1 text-[9.5px] tracking-[0.28em] uppercase text-softgrey">
-            Ashraf Jewellers · Shadman Market
-          </p>
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <BrandMark variant="monogram" className="h-14 sm:h-16" />
+            <p className="font-serif text-xl italic text-charcoal/60">{settings.heroWordmark}</p>
+            <p className="text-[9.5px] tracking-[0.28em] uppercase text-softgrey">
+              Shadman Market · Lahore
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -47,7 +47,7 @@ export function MobileMenu({onClose, onNavigate, onOpenSearch, onOpenCart}: Mobi
       aria-label="Menu"
     >
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-hairline px-5">
-        <BrandMark size="sm" />
+        <BrandMark variant="wordmark" className="h-[13px]" />
         <button type="button" onClick={onClose} aria-label="Close menu" className="icon-btn text-charcoal">
           <X className="h-4 w-4" strokeWidth={1.5} />
         </button>

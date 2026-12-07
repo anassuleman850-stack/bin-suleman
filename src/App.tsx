@@ -1,5 +1,5 @@
 import {AnimatePresence, MotionConfig, motion} from 'motion/react';
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useState} from 'react';
 import {CartDrawer} from './components/CartDrawer';
 import {ErrorBoundary} from './components/ErrorBoundary';
 import {Footer} from './components/Footer';
@@ -9,7 +9,6 @@ import {useRouter} from './lib/router';
 import {AboutPage} from './pages/AboutPage';
 import {AccountPage} from './pages/AccountPage';
 import {AdminPage, type AdminTab} from './pages/AdminPage';
-import {LOGO_SRC} from './lib/brand';
 import {CheckoutPage} from './pages/CheckoutPage';
 import {CollectionsPage} from './pages/CollectionsPage';
 import {FeaturesPage} from './pages/FeaturesPage';
@@ -46,17 +45,6 @@ function StorefrontApp() {
     },
     [navigate]
   );
-
-  useEffect(() => {
-    if (!LOGO_SRC) return;
-    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (!link) {
-      link = document.createElement('link');
-      link.rel = 'icon';
-      document.head.appendChild(link);
-    }
-    link.href = LOGO_SRC;
-  }, []);
 
   const handleEditSection = useCallback(
     (tab: 'rates' | 'collections' | 'editorial') => {

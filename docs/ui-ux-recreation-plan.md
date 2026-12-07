@@ -365,3 +365,26 @@ Each stage ends with: `npx tsc --noEmit` · `npm run build` · route sweep on th
 - Stage 3: PDP gallery/lightbox, size selector + chart, sticky mobile CTA.
 - Stage 4–6: cart/checkout/account/admin shells.
 - Social tiles currently reuse the editorial set (image-generation limit reached this turn).
+
+---
+
+## Appendix B — Official logo integration
+
+The supplied `AJ LOGO.pdf` is a pure-vector single-colour artwork (18 filled paths, gold `#e8b66d`, A4). It was processed into a reusable brand system with **no change to the mark's geometry**:
+
+| Step | Detail |
+|---|---|
+| Vector extraction | Path commands (752 cubic + 44 line segments) rebuilt from the PDF drawings and re-verified by replaying them into a fresh PDF and rasterising at 150 dpi against the source render — identical output |
+| Trimming | Whitespace cropped to ink bounds per lockup (`266.64 × 187.9`), wordmark (`263.64 × 30.75`), monogram (`151.44 × 145.41`) |
+| Colour | Normalised from the PDF's `#e8b66d` to the brand palette: **antique `#A9823F`** on ivory/white, **champagne `#C6A15B`** on charcoal |
+| Outputs | `src/assets/brand/logo-{lockup,wordmark,monogram}{,-champagne}.svg` (single path each, 1.5–32 KB) |
+| Icons | `public/favicon.svg` (charcoal tile + champagne monogram), `public/favicon-32.png`, `public/apple-touch-icon.png` |
+| Social card | `public/og-image.png` (1200 × 630) — lockup, tagline and showroom line, wired into `og:image` / `twitter:image` |
+
+Usage rules applied in code (`src/components/brand/BrandMark.tsx`):
+
+- **wordmark** in the header and mobile drawer (`h-13 → h-17`, 8.58:1) so the name always reads at small sizes;
+- **lockup** in the footer (`h-64 → h-84`) where the monogram earns its space;
+- **monogram** as the seal closing, the brand-introduction signature and the favicon.
+
+Swapping tone or colour is a single-file change in `src/lib/brand.ts`.

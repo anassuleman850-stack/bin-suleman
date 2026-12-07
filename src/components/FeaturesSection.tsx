@@ -48,7 +48,7 @@ export function FeaturesSection({onShopNow, onViewMore}: FeaturesSectionProps) {
             </div>
 
             <div className="rounded-[24px] overflow-hidden bg-white border border-[#E4E0D8] aspect-[4/3] lg:aspect-[4/4.3]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={IMG_GOLD}
                 alt="Signature 22K gold rings, chain necklace, and brushed cuff"
                 referrerPolicy="no-referrer"
@@ -99,7 +99,7 @@ export function FeaturesSection({onShopNow, onViewMore}: FeaturesSectionProps) {
             </div>
 
             <div className="rounded-[24px] overflow-hidden bg-white border border-[#E4E0D8] aspect-[4/3] lg:-mt-2 lg:ml-4 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={settings.featureCraftImage}
                 alt="Close-up intricate 22K gold filigree craftsmanship"
                 referrerPolicy="no-referrer"
@@ -117,7 +117,7 @@ export function FeaturesSection({onShopNow, onViewMore}: FeaturesSectionProps) {
             className="lg:col-span-4 flex flex-col justify-between gap-6"
           >
             <div className="rounded-[24px] overflow-hidden bg-white border border-[#E4E0D8] aspect-[3/4] flex-1">
-              <img
+              <img loading="lazy" decoding="async"
                 src={settings.featureLifestyleImage}
                 alt="Editorial portrait featuring layered 22K gold necklaces and bangles"
                 referrerPolicy="no-referrer"

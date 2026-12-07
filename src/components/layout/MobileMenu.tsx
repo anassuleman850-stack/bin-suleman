@@ -10,7 +10,7 @@ import {
   User,
   X,
 } from 'lucide-react';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useStore} from '../../context/StoreContext';
 import {BrandMark} from '../brand/BrandMark';
 import {cx} from '../../lib/cx';
@@ -29,6 +29,20 @@ interface MobileMenuProps {
 export function MobileMenu({onClose, onNavigate, onOpenSearch, onOpenCart}: MobileMenuProps) {
   const {collections, cartCount, wishlistIds} = useStore();
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  // Lock the storefront behind the drawer and close on Escape.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [onClose]);
 
   const go = (path: string) => {
     onClose();

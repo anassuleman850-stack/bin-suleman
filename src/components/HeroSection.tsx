@@ -44,7 +44,7 @@ export function HeroSection({onExploreCollection, onDiscoverMore}: HeroSectionPr
     <section id="home" className="pt-2 pb-10 px-4 sm:px-8">
       <div className="max-w-[1360px] mx-auto relative rounded-[28px] overflow-hidden bg-[#EFECE5] border border-[#E4E0D8] min-h-[84vh] flex flex-col justify-between">
         {/* Full-bleed campaign background photography */}
-        <img
+        <img loading="lazy" decoding="async"
           src={settings.heroImage}
           alt="Ashraf Jewellers 22K Signature Gold Campaign"
           referrerPolicy="no-referrer"

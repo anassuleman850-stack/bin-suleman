@@ -34,6 +34,8 @@
 
   body {
     overflow-x: hidden;
+    /* Keep horizontal scroll impossible even if a child miscalculates width. */
+    max-width: 100vw;
   }
 
   h1,
@@ -456,4 +458,21 @@ details:not([open]) .when-open {
 
 .admin-shell ::-webkit-scrollbar-thumb {
   background: #e4e0d8;
+}
+
+
+/* Touch & viewport polish ------------------------------------------- */
+
+@media (max-width: 640px) {
+  /* Comfortable tap targets without changing the desktop rhythm. */
+  .chip {
+    height: 38px;
+  }
+}
+
+@media (hover: none) {
+  /* Touch devices should never get a stuck hover zoom. */
+  .zoom-mask:hover img {
+    transform: none;
+  }
 }

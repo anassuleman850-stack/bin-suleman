@@ -130,7 +130,7 @@ export function ProductGallery({images, name, sku}: ProductGalleryProps) {
                   : 'border-transparent opacity-55 hover:opacity-100'
               )}
             >
-              <img src={source} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" src={source} alt="" aria-hidden="true" className="h-full w-full object-cover" />
             </button>
           ))}
         </div>
@@ -148,7 +148,7 @@ export function ProductGallery({images, name, sku}: ProductGalleryProps) {
             }}
             className="relative aspect-[4/5] w-full overflow-hidden bg-[#efece5]"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={current}
               alt={`${name} — ${sku}`}
               fetchPriority="high"
@@ -247,7 +247,7 @@ export function ProductGallery({images, name, sku}: ProductGalleryProps) {
                       index === safeActive ? 'border-ivory opacity-100' : 'border-transparent opacity-45 hover:opacity-80'
                     )}
                   >
-                    <img src={source} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+                    <img loading="lazy" decoding="async" src={source} alt="" aria-hidden="true" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>

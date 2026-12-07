@@ -784,7 +784,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                   return (
                     <li key={item.product.id} className="flex items-center gap-3.5 py-3.5">
                       <div className="h-14 w-11 shrink-0 overflow-hidden bg-[#efece5]">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={resolveImage(item.product.images[0])}
                           alt={item.product.name}
                           className="h-full w-full object-cover"

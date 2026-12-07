@@ -63,7 +63,7 @@ export function QuickViewModal({product, onClose, onNavigate}: QuickViewModalPro
         </button>
 
         <div className="relative bg-[#efece5] sm:w-1/2">
-          <img
+          <img loading="lazy" decoding="async"
             src={resolveImage(product.images[0])}
             alt={product.name}
             className="h-64 w-full object-cover sm:h-full sm:min-h-[480px]"

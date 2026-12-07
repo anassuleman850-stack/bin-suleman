@@ -55,7 +55,7 @@ export function CollectionsSection({
                 >
                   {/* Large jewellery photography with hover zoom + center dark circular VIEW button */}
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#EFECE5]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={item.imageUrl}
                       alt={item.name}
                       referrerPolicy="no-referrer"

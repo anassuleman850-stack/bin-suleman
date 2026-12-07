@@ -254,7 +254,7 @@ export function CartDrawer({
                     return (
                       <li key={item.product.id} className="flex gap-4 py-5">
                         <div className="relative h-[92px] w-[74px] shrink-0 overflow-hidden bg-[#efece5]">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={resolveImage(item.product.images[0])}
                             alt={item.product.name}
                             className="h-full w-full object-cover"
@@ -317,7 +317,10 @@ export function CartDrawer({
             </div>
 
             {cart.length > 0 && (
-              <footer className="border-t border-hairline px-5 py-5 sm:px-6">
+              <footer
+                className="border-t border-hairline px-5 pt-5 sm:px-6"
+                style={{paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'}}
+              >
                 <div>
                   <label
                     htmlFor="cart-coupon"

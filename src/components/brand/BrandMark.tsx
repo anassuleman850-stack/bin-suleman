@@ -21,7 +21,7 @@ export function BrandMark({variant = 'lockup', tone = 'dark', height, className}
   const ratio = LOGO_RATIO[variant];
 
   return (
-    <img
+    <img loading="eager" decoding="async"
       src={src}
       alt="Ashraf Jewellers"
       width={height ? Math.round(height * ratio) : undefined}

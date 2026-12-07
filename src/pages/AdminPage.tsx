@@ -1112,7 +1112,7 @@ export function AdminPage({
                 <div className="flex gap-2.5 overflow-x-auto pb-1">
                   {pImages.map((img, i) => (
                     <div key={`${img.slice(0, 24)}-${i}`} className="relative shrink-0 group">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={img}
                         alt="Product preview"
                         className={`w-14 h-14 rounded-xl object-cover border ${
@@ -1178,7 +1178,7 @@ export function AdminPage({
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={p.images[0]}
                         alt={p.name}
                         className="w-14 h-14 rounded-xl object-cover bg-[#EFECE5] shrink-0"
@@ -1389,7 +1389,7 @@ export function AdminPage({
                 className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-3.5"
               >
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFECE5]">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={col.imageUrl}
                     alt={col.name}
                     className="w-full h-full object-cover"
@@ -1564,7 +1564,7 @@ export function AdminPage({
                     {imgField.label}
                   </label>
                   <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFECE5] border border-[#E4E0D8]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={draftSettings[imgField.key]}
                       alt={imgField.label}
                       className="w-full h-full object-cover"

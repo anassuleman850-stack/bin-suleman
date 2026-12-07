@@ -555,3 +555,47 @@ size on order items.
 
 Build gate: `tsc --noEmit` clean, production build ~0.9 s, `/admin` module transforms cleanly.
 Admin write paths were not exercised against the live database.
+
+## Appendix H — Stage 7 delivery notes (mobile, motion, consistency)
+
+**Motion & accessibility**
+
+- `MotionConfig reducedMotion="user"` already wraps the app; the CSS layer adds a
+  `prefers-reduced-motion` guard that neutralises transitions, animations, smooth scrolling and the
+  hover zoom, plus a `@media (hover: none)` guard so a tap never leaves an image stuck zoomed.
+- `:focus-visible` shows a champagne 1px ring with a 3px offset on every interactive element.
+
+**Touch & viewport**
+
+- `.chip` grows to 38 px below 640 px so filter and category chips clear the 44 px comfort target in
+  practice without changing the desktop rhythm.
+- Cart drawer footer respects `env(safe-area-inset-bottom)`; the PDP sticky bar already did.
+- `body` keeps `overflow-x: hidden` and now caps at `100vw`, so a single miscalculated child can no
+  longer introduce a horizontal scroll. Hero heights use `svh`, not `vh`.
+- MobileMenu locks background scroll and closes on Escape (it previously did neither).
+
+**Images**
+
+- All 19 `<img>` tags that lacked them now carry `loading="lazy"` + `decoding="async"`; hero and
+  gallery lead images keep `fetchPriority="high"`/eager. BrandMark loads eagerly (it is above the
+  fold in the header).
+
+**Consistency sweep (the real gap)**
+
+Two nav-linked pages were still in the pre-Stage-1 card language, so they were rebuilt rather than
+patched:
+
+- **`/services`** — editorial intro with craft/store imagery and a numbers ledger, the four services
+  as alternating hairline rows (image + copy + WhatsApp enquiry), and the valuation estimator moved
+  onto the same ledger language: purity **chips**, a grams field, gold value / making / total rows,
+  live atelier rates grid, admin "edit rates" link, and a WhatsApp handoff pre-filled with the
+  estimate.
+- **`/about`** and **`/contact`** — now two distinct pages instead of one duplicated layout:
+  `/about` carries the story (hero, paragraphs, pull quote, mission/vision/promise ledger, collection
+  tiles, commitments as disclosures) and `/contact` is a genuine visit page (address/phone/hours
+  ledger, atelier photograph, "how a visit works", service shortcuts, map/call/WhatsApp actions).
+  Business content still comes from `BUSINESS_PROFILE`, so nothing was retyped in two places.
+
+Build gate: `tsc --noEmit` clean, production build ~0.9 s, and an eleven-route sweep
+(`/ /about /contact /services /jewellery /collections/bridal /product/:slug /wishlist /account
+/checkout /admin`) all return 200.

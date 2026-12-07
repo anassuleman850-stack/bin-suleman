@@ -1,8 +1,10 @@
-import {MessageCircle, Pencil} from 'lucide-react';
+import {ArrowUpRight, MessageCircle, Pencil} from 'lucide-react';
 import {useState} from 'react';
-import {FeaturesSection} from '../components/FeaturesSection';
+import {Reveal} from '../components/ui/Reveal';
 import {useStore} from '../context/StoreContext';
+import {BRAND} from '../lib/brand';
 import {BUSINESS_PROFILE} from '../lib/businessProfile';
+import {EDITORIAL, resolveImage} from '../lib/images';
 import {formatCurrency, getRateForPurity} from '../lib/pricing';
 import type {GoldPurity} from '../types/jewellery';
 
@@ -10,6 +12,8 @@ interface FeaturesPageProps {
   onNavigate: (path: string) => void;
   onEditSection: (tab: 'rates' | 'editorial') => void;
 }
+
+const PURITIES: GoldPurity[] = ['24K', '22K', '21K', '18K'];
 
 export function FeaturesPage({onNavigate, onEditSection}: FeaturesPageProps) {
   const {settings, isAdmin} = useStore();
@@ -19,179 +23,301 @@ export function FeaturesPage({onNavigate, onEditSection}: FeaturesPageProps) {
   const rate = getRateForPurity(calcPurity, settings);
   const goldVal = Math.round(rate * calcGrams);
   const estMaking = Math.round(settings.defaultMakingPerGram * calcGrams);
+  const estimate = goldVal + estMaking;
+
+  const estimateWhatsApp = `https://wa.me/${BUSINESS_PROFILE.whatsappDigits}?text=${encodeURIComponent(
+    `Assalam-o-Alaikum Ashraf Jewellers, I used your valuation tool: ${calcGrams}g of ${calcPurity} gold, estimated at ${formatCurrency(
+      estimate,
+      settings.currency
+    )}. Could you advise on a commission?`
+  )}`;
 
   return (
-    <div className="pt-24 pb-16">
-      {/* Official Services Section */}
-      <section className="py-8 px-4 sm:px-8">
-        <div className="max-w-[1360px] mx-auto space-y-8">
-          <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#C6A15B]">
-                ASHRAF JEWELLERS · SERVICES
-              </p>
-              <h1 className="font-serif text-4xl sm:text-5xl text-[#25231F] mt-2">
-                Our Services
-              </h1>
-              <p className="text-sm text-[#25231F]/70 mt-3 leading-relaxed">
-                Beyond fine gold, bridal, and diamond jewellery, Ashraf Jewellers provides a
-                complete jewellery experience at 55 Main Shadman Market, Lahore.
-              </p>
+    <div className="pb-16">
+      {/* Intro ---------------------------------------------------------- */}
+      <section className="container-editorial pt-28 sm:pt-32">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-antique">Our services</p>
+            <h1 className="display-lg mt-3 max-w-[18ch]">Four generations of craft, kept in-house.</h1>
+            <p className="lede mt-5 max-w-[56ch]">
+              We sell, commission, buy and repair gold from the same bench at 55 Main Shadman
+              Market. Nothing is outsourced, and every piece leaves with its weight and rate on the
+              invoice.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              <a
+                href={BUSINESS_PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-sm"
+              >
+                <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Talk to the atelier
+              </a>
+              <a href="#valuation" className="btn btn-outline btn-sm">
+                Estimate a piece
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </a>
             </div>
 
-            <a
-              href={BUSINESS_PROFILE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors inline-flex items-center gap-2 shrink-0"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-[#C6A15B]" />
-              Consult on WhatsApp · {BUSINESS_PROFILE.phoneDisplay}
-            </a>
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-hairline pt-5">
+              {[
+                {label: 'Atelier', value: 'Since 1962'},
+                {label: 'Bench', value: 'In-house'},
+                {label: 'Repairs', value: 'Lifetime care'},
+              ].map((item) => (
+                <div key={item.label}>
+                  <dt className="text-[9px] tracking-[0.2em] uppercase text-softgrey">{item.label}</dt>
+                  <dd className="mt-1 font-serif text-lg text-charcoal">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {BUSINESS_PROFILE.services.map((service) => (
-              <div
-                key={service.id}
-                className="bg-white rounded-[24px] border border-[#E4E0D8] overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch"
-              >
-                <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-[#EFECE5] overflow-hidden">
-                  <img
-                    src={service.imageUrl}
-                    alt={service.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
-                  <div>
-                    <h2 className="font-serif text-2xl text-[#25231F]">{service.title}</h2>
-                    <p className="text-xs text-[#25231F]/70 mt-2 leading-relaxed">
-                      {service.description}
-                    </p>
+          <div className="lg:col-span-5">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="zoom-mask aspect-[3/4] overflow-hidden bg-[#efece5]">
+                <img
+                  src={EDITORIAL.craft}
+                  alt="Hand-piercing gold filigree at the bench"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="zoom-mask mt-6 aspect-[3/4] overflow-hidden bg-[#efece5]">
+                <img
+                  src={EDITORIAL.storeInterior}
+                  alt="The Shadman atelier, lit in daylight"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services ------------------------------------------------------- */}
+      <section className="container-editorial mt-16">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
+          <div>
+            <p className="eyebrow text-antique">What we do</p>
+            <h2 className="display-md mt-2">Sales, commissions, gold and repair.</h2>
+          </div>
+          <p className="font-mono text-[10px] tabular-nums tracking-[0.12em] uppercase text-softgrey">
+            {BUSINESS_PROFILE.services.length} services
+          </p>
+        </div>
+
+        <ul className="divide-y divide-hairline">
+          {BUSINESS_PROFILE.services.map((service, index) => (
+            <li key={service.id}>
+              <Reveal>
+                <div className="grid gap-6 py-8 sm:grid-cols-12 sm:gap-8">
+                  <div className="sm:col-span-4">
+                    <div className="zoom-mask aspect-[4/3] overflow-hidden bg-[#efece5]">
+                      <img
+                        src={resolveImage(service.imageUrl, EDITORIAL.craft)}
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                   </div>
-                  <div className="pt-2">
+
+                  <div className="flex flex-col justify-between sm:col-span-8">
+                    <div>
+                      <p className="font-mono text-[10px] tabular-nums text-antique">
+                        {String(index + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-2xl leading-snug text-charcoal">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2.5 max-w-[62ch] text-[12.5px] leading-[1.85] text-charcoal/75">
+                        {service.description}
+                      </p>
+                    </div>
+
                     <a
                       href={`${BUSINESS_PROFILE.whatsappUrl}?text=${encodeURIComponent(
                         `Assalam-o-Alaikum Ashraf Jewellers, I would like to inquire about ${service.title}.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#25231F] underline underline-offset-4 hover:text-[#C6A15B]"
+                      className="link-line mt-5 self-start text-charcoal"
                     >
-                      Inquire About This Service
+                      Enquire about this service
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </a>
                   </div>
                 </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Valuation ------------------------------------------------------ */}
+      <section id="valuation" className="container-editorial mt-16 scroll-mt-[130px]">
+        <div className="grid gap-10 border-y border-hairline py-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-antique">Transparent valuation</p>
+            <h2 className="display-md mt-2 max-w-[20ch]">Estimate the gold value of a commission.</h2>
+            <p className="mt-4 max-w-[50ch] text-[12.5px] leading-[1.85] text-softgrey">
+              Every piece is priced from three numbers: the day&rsquo;s rate for its purity, its net
+              weight and the making charge agreed in writing. Use this to sanity-check a budget — the
+              atelier confirms the final figure before any gold is cut.
+            </p>
+
+            <dl className="mt-6 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4">
+              {(
+                [
+                  {label: '24K', value: settings.rate24k},
+                  {label: '22K', value: settings.rate22k},
+                  {label: '21K', value: settings.rate21k},
+                  {label: '18K', value: settings.rate18k},
+                ] as const
+              ).map((item) => (
+                <div key={item.label} className="bg-pure px-3 py-3">
+                  <dt className="text-[8.5px] tracking-[0.16em] uppercase text-softgrey">
+                    {item.label} rate
+                  </dt>
+                  <dd className="mt-1 font-mono text-[11px] tabular-nums text-charcoal">
+                    {formatCurrency(item.value, settings.currency)}
+                    <span className="text-softgrey">/g</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => onEditSection('rates')}
+                className="link-line mt-5 text-antique"
+              >
+                <Pencil className="h-3 w-3" strokeWidth={1.6} />
+                Edit today&rsquo;s rates
+              </button>
+            )}
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="border border-hairline bg-pure p-6 sm:p-8">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <p className="text-[9px] tracking-[0.18em] uppercase text-softgrey">Purity</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {PURITIES.map((purity) => (
+                      <button
+                        key={purity}
+                        type="button"
+                        onClick={() => setCalcPurity(purity)}
+                        aria-pressed={calcPurity === purity}
+                        className="chip"
+                      >
+                        {purity}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <label className="block">
+                  <span className="text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                    Weight in grams
+                  </span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={500}
+                    step={0.5}
+                    value={calcGrams}
+                    onChange={(e) => setCalcGrams(Math.max(1, Number(e.target.value) || 1))}
+                    className="field mt-2 font-mono"
+                  />
+                </label>
               </div>
-            ))}
+
+              <dl className="mt-6 divide-y divide-hairline border-y border-hairline">
+                <div className="flex items-baseline justify-between py-2.5">
+                  <dt className="text-[11.5px] text-softgrey">
+                    Gold value · {calcGrams}g at {formatCurrency(rate, settings.currency)}/g
+                  </dt>
+                  <dd className="font-mono text-[11.5px] tabular-nums text-charcoal">
+                    {formatCurrency(goldVal, settings.currency)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-2.5">
+                  <dt className="text-[11.5px] text-softgrey">Making charges</dt>
+                  <dd className="font-mono text-[11.5px] tabular-nums text-charcoal">
+                    {formatCurrency(estMaking, settings.currency)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-3">
+                  <dt className="text-[10.5px] font-medium tracking-[0.16em] uppercase text-charcoal">
+                    Estimated piece value
+                  </dt>
+                  <dd className="font-mono text-[15px] tabular-nums text-charcoal">
+                    {formatCurrency(estimate, settings.currency)}
+                  </dd>
+                </div>
+              </dl>
+
+              <p className="mt-3 text-[10px] leading-relaxed text-softgrey">
+                {settings.rateSourceNote}. Stones, engraving and bespoke settings are quoted
+                separately.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <a
+                  href={estimateWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  Send this estimate
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/jewellery')}
+                  className="btn btn-outline btn-sm"
+                >
+                  See priced pieces
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <FeaturesSection
-        onShopNow={() => onNavigate('/collections/gold')}
-        onViewMore={() => onNavigate('/collections')}
-      />
-
-      {/* Interactive Atelier Gold Rate & Bespoke Valuation Breakdown */}
-      <section className="py-10 px-4 sm:px-8">
-        <div className="max-w-[1360px] mx-auto bg-white rounded-[28px] border border-[#E4E0D8] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#C6A15B]">
-                TRANSPARENT VALUATION
-              </p>
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => onEditSection('rates')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#C6A15B]/50 text-[#C6A15B] text-[11px] font-medium uppercase tracking-wider hover:bg-[#C6A15B] hover:text-white transition-colors cursor-pointer"
-                >
-                  <Pencil className="w-3 h-3" />
-                  Edit Gold Rates
-                </button>
-              )}
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#25231F]">
-              Atelier Gold Rate &amp; Custom Weight Estimator
-            </h2>
-            <p className="text-sm text-[#25231F]/70 leading-relaxed">
-              Every Ashraf Jewellers piece is priced transparently from our atelier purity rate, net
-              gold weight, and artisanal making charge. {settings.rateSourceNote}.
+      {/* Visit ---------------------------------------------------------- */}
+      <section className="container-editorial mt-14">
+        <div className="flex flex-col items-start justify-between gap-5 border border-hairline bg-pure p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <p className="eyebrow text-antique">Visit the atelier</p>
+            <p className="mt-2 max-w-[46ch] font-serif text-2xl leading-snug text-charcoal">
+              {BUSINESS_PROFILE.address}
             </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              {(
-                [
-                  {label: '24K Rate', val: settings.rate24k},
-                  {label: '22K Rate', val: settings.rate22k},
-                  {label: '21K Rate', val: settings.rate21k},
-                  {label: '18K Rate', val: settings.rate18k},
-                ] as const
-              ).map((r) => (
-                <div key={r.label} className="bg-[#F8F6F1] rounded-2xl p-3.5">
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#25231F]/55 block">
-                    {r.label}
-                  </span>
-                  <span className="font-mono tabular-nums text-xs font-medium mt-1 block">
-                    {formatCurrency(r.val, settings.currency)}/g
-                  </span>
-                </div>
-              ))}
-            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-softgrey">{BRAND.hours}</p>
           </div>
-
-          <div className="lg:col-span-6 bg-[#F8F6F1] rounded-[24px] p-6 sm:p-8 space-y-5">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#25231F]/60 block mb-1.5">
-                  Select Purity
-                </label>
-                <select
-                  value={calcPurity}
-                  onChange={(e) => setCalcPurity(e.target.value as GoldPurity)}
-                  className="w-full h-10 px-3 rounded-xl bg-white border border-[#E4E0D8] text-xs"
-                >
-                  <option value="24K">24K Pure Gold</option>
-                  <option value="22K">22K Signature Gold</option>
-                  <option value="21K">21K Heritage Gold</option>
-                  <option value="18K">18K Fine Gold</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#25231F]/60 block mb-1.5">
-                  Weight (grams)
-                </label>
-                <input
-                  type="number"
-                  min={1}
-                  max={500}
-                  step={0.5}
-                  value={calcGrams}
-                  onChange={(e) => setCalcGrams(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full h-10 px-3 rounded-xl bg-white border border-[#E4E0D8] font-mono text-xs"
-                />
-              </div>
-            </div>
-
-            <dl className="space-y-2 text-xs pt-2 border-t border-[#E4E0D8]">
-              <div className="flex justify-between">
-                <dt className="text-[#25231F]/60">Gold Value ({calcGrams}g)</dt>
-                <dd className="font-mono tabular-nums">{formatCurrency(goldVal, settings.currency)}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-[#25231F]/60">Standard Making Charges</dt>
-                <dd className="font-mono tabular-nums">{formatCurrency(estMaking, settings.currency)}</dd>
-              </div>
-              <div className="flex justify-between text-sm font-medium pt-2 border-t border-[#E4E0D8]">
-                <dt>Estimated Piece Value</dt>
-                <dd className="font-mono tabular-nums text-[#C6A15B]">
-                  {formatCurrency(goldVal + estMaking, settings.currency)}
-                </dd>
-              </div>
-            </dl>
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={BUSINESS_PROFILE.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm"
+            >
+              Get directions
+            </a>
+            <a href={`tel:${BUSINESS_PROFILE.phoneTel}`} className="btn btn-outline btn-sm">
+              {BUSINESS_PROFILE.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>

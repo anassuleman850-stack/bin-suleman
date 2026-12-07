@@ -9,7 +9,7 @@ import type {Product} from '../../types/jewellery';
 interface ProductCardProps {
   product: Product;
   onNavigate: (path: string) => void;
-  onQuickView: (product: Product) => void;
+  onQuickView?: (product: Product) => void;
   priority?: boolean;
 }
 
@@ -91,20 +91,25 @@ export function ProductCard({product, onNavigate, onQuickView, priority = false}
         </div>
 
         <div className="absolute inset-x-0 bottom-0 z-20 flex translate-y-0 items-stretch lg:translate-y-full lg:opacity-0 lg:transition-all lg:duration-500 lg:ease-editorial lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              onQuickView(product);
-            }}
-            className="h-11 flex-1 bg-ivory/95 text-[10px] font-medium tracking-[0.18em] uppercase text-charcoal backdrop-blur-sm transition-colors hover:bg-pure"
-          >
-            Quick view
-          </button>
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onQuickView(product);
+              }}
+              className="h-11 flex-1 bg-ivory/95 text-[10px] font-medium tracking-[0.18em] uppercase text-charcoal backdrop-blur-sm transition-colors hover:bg-pure"
+            >
+              Quick view
+            </button>
+          )}
           <button
             type="button"
             onClick={handleAdd}
-            className="flex h-11 flex-1 items-center justify-center gap-1.5 bg-charcoal text-[10px] font-medium tracking-[0.18em] uppercase text-ivory transition-colors hover:bg-antique"
+            className={cx(
+              'flex h-11 items-center justify-center gap-1.5 bg-charcoal text-[10px] font-medium tracking-[0.18em] uppercase text-ivory transition-colors hover:bg-antique',
+              onQuickView ? 'flex-1' : 'w-full'
+            )}
           >
             {added ? 'Added' : soldOut ? 'Enquire' : 'Add to bag'}
             {!added && !soldOut && <Plus className="h-3 w-3" strokeWidth={2} />}

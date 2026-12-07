@@ -421,3 +421,12 @@
     transform: none;
   }
 }
+
+/* Disclosure (PDP accordions): swaps + / − without JS */
+details[open] .when-closed {
+  display: none;
+}
+
+details:not([open]) .when-open {
+  display: none;
+}

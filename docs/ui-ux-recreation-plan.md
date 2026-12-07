@@ -442,3 +442,30 @@ current build (`/assets/…`), so replacing them with uploaded photography is a 
 
 Price filtering uses the same `calculateProductPrice()` as the PDP, so bands stay true to the live
 gold rate; price-on-request pieces remain visible in every band by design.
+
+## Appendix D — Stage 3 delivery notes (product detail page)
+
+**Structure** (`src/components/pdp/`)
+
+| Component | Responsibility |
+|---|---|
+| `ProductGallery` | Desktop thumb rail + hover magnifier (1.85×, pointer-tracked) + full-screen lightbox; mobile native snap carousel with dots and counter |
+| `PriceBreakdown` | Ledger of net weight, atelier rate, gold value, making charges, stone setting, total (fixed-price and on-request paths included) |
+| `RingSizeSelector` + `RingSizeChartModal` | Sizes 10–24, indicative chart (inside Ø, circumference, UK equivalent), shown only for `category === 'rings'` |
+| `Disclosure` | Native `<details>` accordions (keyboard-free a11y) with a CSS `+ / −` swap |
+| `TrustStrip` | Hallmark · insured delivery · 7-day exchange · Shadman atelier |
+| `RecentlyViewed` | Four-up rail from `localStorage` (`ashraf_jewellers_recently_viewed_v1`), silently disabled when storage is unavailable |
+| `StickyBuyBar` | Mobile-only bar that slides in once the main CTA leaves the viewport (IntersectionObserver) — price, WhatsApp, Add to bag |
+
+**Page composition** — breadcrumb + admin edit → sticky gallery / purchase rail (chapter eyebrow, name,
+rating anchor, availability dot, price, description, spec grid, ring size, delivery + shipping, CTAs,
+trust strip, four accordions) → reviews (form + published quotes, unchanged Firestore transaction
+logic) → companion pieces (reuses `ProductCard`) → recently viewed.
+
+**Honest caveat — ring size.** The size choice is stored in component state and appended to the
+WhatsApp enquiry, but it is **not** written into the cart or order: `CartItem` / `OrderItem` have no
+size field and the deployed rules validate their exact keys. Persisting size needs a schema + rules
+change, which is documented rather than assumed. Buyers are told the fit is confirmed at the atelier.
+
+Everything else reuses the existing code paths: `addToCart`, `onBuyNow`, wishlist toggle, review
+`runTransaction`, admin review deletion and `calculateProductPrice`. No new Firestore writes.

@@ -63,6 +63,8 @@ interface StoreContextValue {
   clearCart: () => void;
   toggleWishlist: (productId: string) => Promise<void>;
   seedInitialCatalogIfEmpty: () => Promise<void>;
+  /** Admin-only: add any demo pieces/chapters missing from the live catalogue. */
+  importDemoCatalogue: () => Promise<{products: number; collections: number}>;
   saveCustomerProfile: (info: Omit<UserPrivateInfo, 'uid' | 'updatedAt'> & {displayName: string}) => Promise<void>;
 }
 
@@ -295,6 +297,52 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
       void seedInitialCatalogIfEmpty();
     }
   }, [authReady, hasRemoteCollections, isAdmin, hasRemoteProducts, hasRemoteSettings, seedInitialCatalogIfEmpty]);
+
+  // One-click demo catalogue import for an existing store. Only writes the
+  // documents that are missing, so a hand-built catalogue is never overwritten.
+  const importDemoCatalogue = useCallback(async () => {
+    if (!isAdmin) {
+      throw new Error('Sign in as an administrator to import the demo catalogue.');
+    }
+
+    const existingProductIds = hasRemoteProducts
+      ? new Set(products.map((product) => product.id))
+      : new Set<string>();
+    const existingCollectionIds = hasRemoteCollections
+      ? new Set(collections.map((item) => item.id))
+      : new Set<string>();
+
+    const batch = writeBatch(db);
+    let addedProducts = 0;
+    let addedCollections = 0;
+
+    for (const col of DEFAULT_COLLECTIONS) {
+      if (existingCollectionIds.has(col.id)) continue;
+      const {id, ...colData} = col;
+      batch.set(doc(db, 'collections', id), {
+        ...colData,
+        updatedAt: serverTimestamp(),
+      });
+      addedCollections++;
+    }
+
+    for (const prod of DEFAULT_PRODUCTS) {
+      if (existingProductIds.has(prod.id)) continue;
+      const {id, ...prodData} = prod;
+      batch.set(doc(db, 'products', id), {
+        ...prodData,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      addedProducts++;
+    }
+
+    if (addedProducts + addedCollections > 0) {
+      await batch.commit();
+    }
+
+    return {products: addedProducts, collections: addedCollections};
+  }, [collections, hasRemoteCollections, hasRemoteProducts, isAdmin, products]);
 
   // Subscribe to user-scoped PII, Wishlist, and Orders ONLY when authReady && verified
   useEffect(() => {
@@ -544,6 +592,7 @@ export function StoreProvider({children}: {children: React.ReactNode}) {
     clearCart,
     toggleWishlist,
     seedInitialCatalogIfEmpty,
+    importDemoCatalogue,
     saveCustomerProfile,
   };
 

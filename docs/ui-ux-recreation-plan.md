@@ -426,6 +426,12 @@ receives the new chapter documents; nothing in `firestore.rules` was modified.
 validated against the deployed `isValidProduct` / `isValidCollection` predicates (length limits,
 SKU/slug regexes, enum values, image counts).
 
+**Populating an existing store.** An empty Firestore still seeds automatically on admin sign-in.
+For a store that already holds a catalogue, the admin **Products** tab now carries a *Demo catalogue*
+card that imports only the missing demo documents (never overwrites existing pieces) and reports how
+many pieces/chapters were added. Note that imported demo rows reference the imagery bundled with the
+current build (`/assets/…`), so replacing them with uploaded photography is a Stage 6 task.
+
 **Listing system** (`src/components/plp/`)
 
 - `ProductListing` — filter state, sort (`curated · price asc/desc · weight`), 12-per-page “load

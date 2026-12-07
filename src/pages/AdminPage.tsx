@@ -113,15 +113,36 @@ export function AdminPage({
     authError,
     signInWithGoogle,
     logout,
+    importDemoCatalogue,
   } = useStore();
   const [tab, setTab] = useState<AdminTab>(initialTab);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoNotice, setDemoNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialTab) setTab(initialTab);
   }, [initialTab]);
+
+  const handleImportDemoCatalogue = async () => {
+    setDemoBusy(true);
+    setDemoNotice(null);
+    try {
+      const result = await importDemoCatalogue();
+      const total = result.products + result.collections;
+      setDemoNotice(
+        total === 0
+          ? 'Demo catalogue already imported — nothing to add.'
+          : `Added ${result.products} pieces and ${result.collections} chapters.`
+      );
+    } catch (error) {
+      setDemoNotice(error instanceof Error ? error.message : 'Import failed.');
+    } finally {
+      setDemoBusy(false);
+    }
+  };
 
   const [draftSettings, setDraftSettings] = useState<StoreSettings>(settings);
   useEffect(() => {
@@ -1016,6 +1037,29 @@ export function AdminPage({
 
             {/* Product List with Quick Edit & Stock Controls */}
             <div className="lg:col-span-7 space-y-3">
+              <div className="rounded-[20px] border border-dashed border-[#C6A15B]/70 bg-[#FBF8F1] p-4">
+                <p className="text-[10px] uppercase tracking-wider text-[#25231F]/55">
+                  Demo catalogue
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#25231F]/70">
+                  Adds any of the 27 demo pieces and 7 chapter documents that are missing from the
+                  live catalogue. Existing pieces are never overwritten.
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => void handleImportDemoCatalogue()}
+                    disabled={demoBusy}
+                    className="h-9 px-4 rounded-full bg-[#25231F] text-white text-[10px] font-medium tracking-wider uppercase hover:bg-[#C6A15B] transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    {demoBusy ? 'Importing…' : 'Import demo pieces'}
+                  </button>
+                  {demoNotice && (
+                    <span className="text-[11px] text-[#25231F]/65">{demoNotice}</span>
+                  )}
+                </div>
+              </div>
+
               {products.map((p) => {
                 const val = calculateProductPrice(p, settings).finalPrice;
                 return (

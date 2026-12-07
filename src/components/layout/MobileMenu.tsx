@@ -174,7 +174,7 @@ export function MobileMenu({onClose, onNavigate, onOpenSearch, onOpenCart}: Mobi
           </button>
           <button
             type="button"
-            onClick={() => go('/account')}
+            onClick={() => go('/wishlist')}
             className="relative flex flex-col items-center gap-1.5 py-2 text-charcoal/80"
           >
             <Heart className="h-4 w-4" strokeWidth={1.5} />

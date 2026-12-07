@@ -187,7 +187,7 @@ export const FOOTER_COLUMNS = [
     title: 'Client care',
     links: [
       {label: 'Order tracking', path: '/account'},
-      {label: 'Wishlist', path: '/account'},
+      {label: 'Wishlist', path: '/wishlist'},
       {label: 'Shipping & delivery', path: '/services'},
       {label: 'Jewellery care', path: '/services'},
       {label: 'Repairs & resizing', path: '/services'},

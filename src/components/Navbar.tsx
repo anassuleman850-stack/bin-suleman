@@ -204,7 +204,7 @@ export function Navbar({currentPage, currentSlug, onNavigate, onOpenCart}: Navba
                 </button>
                 <button
                   type="button"
-                  onClick={() => go('/account')}
+                  onClick={() => go('/wishlist')}
                   aria-label={`Wishlist${wishlistIds.length > 0 ? `, ${wishlistIds.length} saved` : ''}`}
                   className="icon-btn relative hidden sm:inline-flex"
                 >

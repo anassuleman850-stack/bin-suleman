@@ -7,6 +7,7 @@ export interface RouteMatch {
     | 'home'
     | 'collections'
     | 'jewellery'
+    | 'wishlist'
     | 'product'
     | 'features'
     | 'about'
@@ -32,6 +33,9 @@ export function parseRoute(pathname: string, search = ''): RouteMatch {
   if (clean === '/jewellery') return {pathname: clean, search, page: 'jewellery'};
   if (clean.startsWith('/jewellery/')) {
     return {pathname: clean, search, page: 'jewellery', slug: clean.slice('/jewellery/'.length)};
+  }
+  if (clean === '/wishlist' || clean === '/saved') {
+    return {pathname: clean, search, page: 'wishlist'};
   }
   if (clean === '/bespoke' || clean === '/custom-design') {
     return {pathname: clean, search, page: 'collections', slug: 'bespoke'};

@@ -494,3 +494,33 @@ Everything else reuses the existing code paths: `addToCart`, `onBuyNow`, wishlis
 
 Build gate: `tsc --noEmit` clean, production build ~0.9 s, `/checkout` and drawer modules transform
 cleanly on the dev server. Orders were not placed against the live database during verification.
+
+## Appendix F — Stage 5 delivery notes (account & wishlist)
+
+**Account shell** (`pages/AccountPage.tsx`)
+
+- Editorial header (eyebrow, serif name, email) with Owner console and Sign out actions.
+- Sticky left rail on desktop (orders, wishlist, delivery addresses, payment methods, profile with
+  live counts) and horizontally scrolling chips on mobile.
+- **Orders**: search by number, bordered order cards with a vertical five-step tracking timeline
+  (placed → confirmed → crafting → dispatched → delivered), payment/status line, receipt expansion
+  that still lazy-loads `orders/{id}/items`, and cancel for placed/confirmed orders.
+- **Address book**: labelled recipient/phone/city/address/postal form bound to the existing
+  `saveCustomerProfile` call — no schema change.
+- **Payment preferences**: restyled form, saved list with default badge, set-default/edit/delete,
+  and the store's accepted methods read from settings.
+- **Profile**: display name + read-only Google email, save, and a default-delivery summary that
+  jumps to the address book.
+
+**Wishlist route** (`/wishlist`, new `pages/WishlistPage.tsx`)
+
+- Reads the existing `users/{uid}/wishlist` subscription through `wishlistIds`; guests get a
+  sign-in panel (matching `toggleWishlist`'s behaviour), signed-in users with nothing saved get an
+  empty state.
+- Grid uses the shared `ProductCard` (hover second image, wishlist toggle, add to bag) with a
+  "ask about these pieces" WhatsApp handoff that lists names and SKUs.
+- Header heart (desktop) and the mobile drawer's wishlist tab now point here; footer wishlist link
+  updated; `/saved` aliases to `/wishlist`.
+
+No Firestore writes, rules or handlers were added — every mutation goes through the existing
+`saveCustomerProfile`, `updateDoc`, `writeBatch` and `deleteDoc` paths.

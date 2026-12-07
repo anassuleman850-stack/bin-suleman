@@ -15,6 +15,7 @@ import {FeaturesPage} from './pages/FeaturesPage';
 import {HomePage} from './pages/HomePage';
 import {JewelleryPage} from './pages/JewelleryPage';
 import {ProductDetailPage} from './pages/ProductDetailPage';
+import {WishlistPage} from './pages/WishlistPage';
 import type {Coupon, Product} from './types/jewellery';
 
 function StorefrontApp() {
@@ -128,6 +129,8 @@ function StorefrontApp() {
               {(route.page === 'about' || route.page === 'contact') && (
                 <AboutPage focusContact={route.page === 'contact'} onNavigate={navigate} />
               )}
+
+              {route.page === 'wishlist' && <WishlistPage onNavigate={navigate} />}
 
               {route.page === 'account' && <AccountPage onNavigate={navigate} />}
 

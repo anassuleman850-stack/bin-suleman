@@ -8,21 +8,26 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import {
+  ArrowUpRight,
   Check,
   CreditCard,
   Heart,
   LogOut,
+  MapPin,
+  MessageCircle,
   Package,
   Pencil,
   Plus,
   Search,
   Shield,
-  ShieldCheck,
   Trash2,
   User as UserIcon,
 } from 'lucide-react';
 import {useEffect, useState} from 'react';
+import {ProductCard} from '../components/product/ProductCard';
 import {useStore} from '../context/StoreContext';
+import {BUSINESS_PROFILE} from '../lib/businessProfile';
+import {cx} from '../lib/cx';
 import {OperationType, db, handleFirestoreError} from '../lib/firebase';
 import {calculateProductPrice, formatCurrency} from '../lib/pricing';
 import type {
@@ -56,7 +61,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
     saveCustomerProfile,
   } = useStore();
 
-  const [tab, setTab] = useState<'orders' | 'wishlist' | 'payments' | 'profile'>('orders');
+  const [tab, setTab] = useState<'orders' | 'wishlist' | 'addresses' | 'payments' | 'profile'>('orders');
   const [trackingQuery, setTrackingQuery] = useState('');
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
   const [orderItemsMap, setOrderItemsMap] = useState<Record<string, OrderItem[]>>({});
@@ -247,323 +252,531 @@ export function AccountPage({onNavigate}: AccountPageProps) {
     }
   };
 
-  return (
-    <div className="pt-24 pb-16 px-4 sm:px-8">
-      <div className="max-w-[1040px] mx-auto space-y-6">
-        <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#C6A15B]">
-              CLIENT ATELIER
-            </p>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#25231F] mt-1">
-              {user ? user.displayName || 'Client Account' : 'Client Account & Tracking'}
-            </h1>
-            {user && <p className="text-xs text-[#25231F]/60 mt-1">{user.email}</p>}
-          </div>
+  const STATUS_LABEL: Record<OrderStatus, string> = {
+    placed: 'Placed',
+    confirmed: 'Confirmed',
+    crafting: 'In the workshop',
+    dispatched: 'Dispatched',
+    delivered: 'Delivered',
+    cancelled: 'Cancelled',
+  };
 
-          {user && (
-            <div className="flex flex-wrap items-center gap-2">
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/admin')}
-                  className="px-4 py-2.5 rounded-full bg-[#C6A15B] text-white text-[11px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 hover:bg-[#25231F] transition-colors cursor-pointer"
-                >
-                  <Shield className="w-3.5 h-3.5" />
-                  Owner Admin Console
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => void logout()}
-                className="px-4 py-2.5 rounded-full border border-[#E4E0D8] text-xs text-[#25231F]/75 hover:border-[#25231F] flex items-center gap-1.5 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign Out
-              </button>
-            </div>
+  const tabItems = [
+    {id: 'orders' as const, label: 'Orders & tracking', icon: Package, count: orders.length},
+    {id: 'wishlist' as const, label: 'Wishlist', icon: Heart, count: wishlistProducts.length},
+    {id: 'addresses' as const, label: 'Delivery addresses', icon: MapPin, count: null},
+    {
+      id: 'payments' as const,
+      label: 'Payment methods',
+      icon: CreditCard,
+      count: savedPayments.length,
+    },
+    {id: 'profile' as const, label: 'Profile', icon: UserIcon, count: null},
+  ];
+
+  return (
+    <div className="container-editorial pb-20 pt-28 sm:pt-32">
+      <div className="flex flex-wrap items-end justify-between gap-5 border-b border-hairline pb-6">
+        <div>
+          <p className="eyebrow text-antique">Client atelier</p>
+          <h1 className="display-md mt-2">
+            {user ? user.displayName || 'Your account' : 'Your account'}
+          </h1>
+          {user ? (
+            <p className="mt-1.5 text-[11.5px] text-softgrey">{user.email}</p>
+          ) : (
+            <p className="mt-1.5 max-w-[46ch] text-[12px] leading-relaxed text-softgrey">
+              Sign in to see saved pieces, order tracking and your delivery details.
+            </p>
           )}
         </div>
 
-        {!user ? (
-          <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-10 text-center max-w-md mx-auto my-8">
-            <h2 className="font-serif text-3xl text-[#25231F]">Sign in to your account</h2>
-            <p className="text-xs text-[#25231F]/65 mt-3 leading-relaxed">
-              Access your saved jewellery wishlist, shipping preferences, and live order crafting
-              &amp; delivery tracking.
-            </p>
-            {authError && (
-              <p className="mt-4 text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 text-left">
-                {authError}
-              </p>
+        {user && (
+          <div className="flex flex-wrap items-center gap-2">
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => onNavigate('/admin')}
+                className="btn btn-outline btn-sm"
+              >
+                <Shield className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Owner console
+              </button>
             )}
-            <button
-              type="button"
-              onClick={() => void signInWithGoogle()}
-              className="mt-6 px-7 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
-            >
-              Continue with Google
+            <button type="button" onClick={() => void logout()} className="btn btn-outline btn-sm">
+              <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Sign out
             </button>
           </div>
-        ) : (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-2">
-              {(
-                [
-                  {id: 'orders', label: `Orders & Tracking (${orders.length})`, icon: Package},
-                  {id: 'wishlist', label: `Wishlist (${wishlistProducts.length})`, icon: Heart},
-                  {
-                    id: 'payments',
-                    label: `Payment Methods (${savedPayments.length})`,
-                    icon: CreditCard,
-                  },
-                  {id: 'profile', label: 'Shipping Profile', icon: UserIcon},
-                ] as const
-              ).map((item) => {
-                const Icon = item.icon;
-                return (
+        )}
+      </div>
+
+      {!user ? (
+        <div className="mx-auto mt-14 max-w-md border border-hairline bg-pure p-8 text-center">
+          <UserIcon className="mx-auto h-6 w-6 text-antique" strokeWidth={1.3} />
+          <h2 className="mt-4 font-serif text-2xl text-charcoal">Sign in to your account</h2>
+          <p className="mx-auto mt-2 max-w-[36ch] text-[12px] leading-relaxed text-softgrey">
+            Saved pieces, live order tracking, delivery addresses and payment preferences all live
+            behind your Google account.
+          </p>
+          {authError && (
+            <p className="mt-4 border border-red-200 bg-red-50 p-3 text-left text-[11.5px] text-red-700">
+              {authError}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => void signInWithGoogle()}
+            className="btn btn-primary btn-sm mt-6"
+          >
+            Continue with Google
+          </button>
+        </div>
+      ) : (
+        <div className="mt-8 grid gap-8 lg:grid-cols-[224px_minmax(0,1fr)] lg:gap-14">
+          {/* Sidebar -------------------------------------------------- */}
+          <aside>
+            <nav aria-label="Account sections" className="lg:hidden">
+              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+                {tabItems.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer ${
-                      tab === item.id
-                        ? 'bg-[#25231F] text-white'
-                        : 'bg-white border border-[#E4E0D8] text-[#25231F]/75 hover:border-[#25231F]'
-                    }`}
+                    aria-pressed={tab === item.id}
+                    className="chip shrink-0"
                   >
-                    <Icon className="w-3.5 h-3.5" />
                     {item.label}
+                    {item.count !== null ? ` (${item.count})` : ''}
                   </button>
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            </nav>
 
+            <div className="hidden lg:block">
+              <p className="text-[9px] tracking-[0.2em] uppercase text-softgrey">Account</p>
+              <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+                {tabItems.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => setTab(item.id)}
+                      aria-current={tab === item.id ? 'page' : undefined}
+                      className={cx(
+                        'flex w-full items-center justify-between gap-3 py-3 text-left text-[12px] transition-colors',
+                        tab === item.id
+                          ? 'text-antique'
+                          : 'text-charcoal/70 hover:text-charcoal'
+                      )}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <item.icon className="h-3.5 w-3.5" strokeWidth={1.4} />
+                        {item.label}
+                      </span>
+                      {item.count !== null && (
+                        <span className="font-mono text-[10px] tabular-nums text-softgrey">
+                          {item.count}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 border border-hairline bg-pure p-4">
+                <p className="text-[9px] tracking-[0.18em] uppercase text-softgrey">At your service</p>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-charcoal/75">
+                  Order questions, sizing or a private viewing — the atelier replies within one
+                  working day.
+                </p>
+                <a
+                  href={`https://wa.me/${BUSINESS_PROFILE.whatsappDigits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-line mt-3 text-charcoal"
+                >
+                  <MessageCircle className="h-3 w-3" strokeWidth={1.6} />
+                  WhatsApp the atelier
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          {/* Panels --------------------------------------------------- */}
+          <div className="min-w-0">
             {tab === 'orders' && (
-              <div className="space-y-4">
-                <div className="relative max-w-xs">
-                  <Search className="w-3.5 h-3.5 text-[#25231F]/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={trackingQuery}
-                    onChange={(e) => setTrackingQuery(e.target.value)}
-                    placeholder="Track by Order ID (e.g. AJ-)"
-                    className="w-full h-10 pl-9 pr-4 rounded-full bg-white border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
-                  />
+              <section>
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
+                  <div>
+                    <p className="eyebrow text-antique">Orders</p>
+                    <h2 className="mt-1.5 font-serif text-2xl text-charcoal">Tracking</h2>
+                  </div>
+                  <div className="relative">
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-softgrey"
+                      strokeWidth={1.5}
+                    />
+                    <input
+                      type="search"
+                      value={trackingQuery}
+                      onChange={(e) => setTrackingQuery(e.target.value)}
+                      placeholder="Find by order number"
+                      aria-label="Find an order by number"
+                      className="h-10 w-full border border-hairline bg-pure pl-9 pr-3 text-[11.5px] text-charcoal placeholder:text-charcoal/30 focus:border-antique focus:outline-none sm:w-64"
+                    />
+                  </div>
                 </div>
 
                 {filteredOrders.length === 0 ? (
-                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-10 text-center">
-                    <p className="font-serif text-2xl text-[#25231F]">No orders yet</p>
-                    <p className="text-xs text-[#25231F]/60 mt-1">
-                      Explore our collections to place your first insured jewellery order.
+                  <div className="mt-8 border border-hairline bg-pure p-10 text-center">
+                    <p className="font-serif text-2xl text-charcoal">
+                      {orders.length === 0 ? 'No orders yet' : 'No order matches that number'}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/collections')}
-                      className="mt-5 px-6 py-2.5 rounded-full bg-[#25231F] text-white text-xs uppercase tracking-wider cursor-pointer"
-                    >
-                      Browse Collections
-                    </button>
-                  </div>
-                ) : (
-                  filteredOrders.map((order) => {
-                    const stepIdx = TRACKING_STEPS.indexOf(order.orderStatus);
-                    const isExpanded = expandedOrderId === order.id;
-                    return (
-                      <div
-                        key={order.id}
-                        className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                          <div>
-                            <p className="font-mono text-sm font-medium text-[#25231F]">
-                              {order.orderNumber}
-                            </p>
-                            <p className="text-xs text-[#25231F]/60 mt-0.5">{order.itemsSummary}</p>
-                          </div>
-                          <div className="text-right">
-                            <p className="font-mono tabular-nums text-sm font-medium text-[#25231F]">
-                              {formatCurrency(order.totalAmount, settings.currency)}
-                            </p>
-                            <p className="text-[11px] uppercase tracking-[0.12em] text-[#C6A15B] mt-0.5">
-                              {order.orderStatus} · {order.paymentMethod.replace('_', ' ')} (
-                              {order.paymentStatus})
-                            </p>
-                          </div>
-                        </div>
-
-                        {order.orderStatus !== 'cancelled' && (
-                          <div className="grid grid-cols-5 gap-2 pt-2">
-                            {TRACKING_STEPS.map((st, idx) => {
-                              const done = stepIdx >= idx;
-                              return (
-                                <div key={st} className="text-center">
-                                  <div
-                                    className={`h-1.5 rounded-full mb-1.5 ${
-                                      done ? 'bg-[#C6A15B]' : 'bg-[#E4E0D8]'
-                                    }`}
-                                  />
-                                  <span
-                                    className={`text-[10px] uppercase tracking-[0.08em] ${
-                                      done ? 'text-[#25231F] font-medium' : 'text-[#25231F]/40'
-                                    }`}
-                                  >
-                                    {st}
-                                  </span>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        )}
-
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E4E0D8]">
-                          <button
-                            type="button"
-                            onClick={() => void handleToggleOrderItems(order)}
-                            className="text-xs font-medium text-[#25231F] underline underline-offset-4 cursor-pointer"
-                          >
-                            {isExpanded ? 'Hide Receipt Details' : 'View Receipt & Items'}
-                          </button>
-
-                          {['placed', 'confirmed'].includes(order.orderStatus) && (
-                            <button
-                              type="button"
-                              onClick={() => void handleCancelOrder(order)}
-                              className="text-xs text-red-700 hover:underline cursor-pointer"
-                            >
-                              Cancel Order
-                            </button>
-                          )}
-                        </div>
-
-                        {isExpanded && (
-                          <div className="bg-[#F8F6F1] rounded-2xl p-4 space-y-2.5 text-xs">
-                            <p className="text-[#25231F]/70">
-                              Ship to: {order.shippingAddress}, {order.shippingCity} · Ref:{' '}
-                              <span className="font-mono">{order.paymentReference}</span>
-                            </p>
-                            {(orderItemsMap[order.id] || []).map((line) => (
-                              <div key={line.id} className="flex justify-between items-center">
-                                <span>
-                                  {line.quantity}x {line.name} ({line.purity})
-                                </span>
-                                <span className="font-mono tabular-nums">
-                                  {formatCurrency(line.lineTotal, settings.currency)}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            )}
-
-            {tab === 'wishlist' && (
-              <div>
-                {wishlistProducts.length === 0 ? (
-                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-10 text-center">
-                    <p className="font-serif text-2xl text-[#25231F]">No saved pieces</p>
-                    <p className="text-xs text-[#25231F]/60 mt-1">
-                      Tap the heart icon on any piece to save it here.
+                    <p className="mx-auto mt-2 max-w-[38ch] text-[12px] leading-relaxed text-softgrey">
+                      {orders.length === 0
+                        ? 'Every order is weighed, hallmarked and insured before dispatch. Your first one will appear here.'
+                        : 'Check the tracking ID from your confirmation, or ask the atelier to look it up.'}
                     </p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {wishlistProducts.map((p) => {
-                      const price = calculateProductPrice(p, settings).finalPrice;
-                      return (
-                        <div
-                          key={p.id}
-                          onClick={() => onNavigate(`/product/${p.slug}`)}
-                          className="bg-white rounded-[24px] border border-[#E4E0D8] p-4 flex items-center gap-4 cursor-pointer hover:border-[#25231F] transition-colors"
-                        >
-                          <img
-                            src={p.images[0]}
-                            alt={p.name}
-                            referrerPolicy="no-referrer"
-                            className="w-16 h-16 rounded-xl object-cover bg-[#EFECE5]"
-                          />
-                          <div className="min-w-0">
-                            <p className="font-serif text-lg text-[#25231F] truncate">{p.name}</p>
-                            <p className="font-mono tabular-nums text-xs text-[#C6A15B] mt-0.5">
-                              {formatCurrency(price, settings.currency)}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {tab === 'payments' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <form
-                  onSubmit={(e) => void handleSavePaymentPreference(e)}
-                  className="lg:col-span-5 bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-serif text-2xl text-[#25231F]">
-                      {editingPaymentId ? 'Edit Payment Preference' : 'Add Payment Method'}
-                    </h2>
-                    {editingPaymentId && (
+                    {orders.length === 0 && (
                       <button
                         type="button"
-                        onClick={resetPaymentForm}
-                        className="text-xs underline cursor-pointer"
+                        onClick={() => onNavigate('/jewellery')}
+                        className="btn btn-primary btn-sm mt-6"
                       >
-                        Cancel
+                        Browse jewellery
                       </button>
                     )}
                   </div>
+                ) : (
+                  <ul className="mt-6 space-y-5">
+                    {filteredOrders.map((order) => {
+                      const stepIdx = TRACKING_STEPS.indexOf(order.orderStatus);
+                      const isExpanded = expandedOrderId === order.id;
+                      const cancelled = order.orderStatus === 'cancelled';
 
-                  <p className="text-[11px] text-[#25231F]/60 leading-relaxed">
-                    Save your preferred mobile wallet, bank alias, or settlement preference for
-                    faster checkout. Card numbers and CVCs are never stored.
+                      return (
+                        <li key={order.id} className="border border-hairline bg-pure">
+                          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline px-5 py-4">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[12.5px] tabular-nums tracking-[0.04em] text-charcoal">
+                                {order.orderNumber}
+                              </p>
+                              <p className="mt-1 truncate text-[10px] tracking-[0.12em] uppercase text-softgrey">
+                                {order.itemsSummary}
+                              </p>
+                            </div>
+                            <div className="text-right">
+                              <p className="font-mono text-[13px] tabular-nums text-charcoal">
+                                {formatCurrency(order.totalAmount, settings.currency)}
+                              </p>
+                              <p
+                                className={cx(
+                                  'mt-1 text-[9.5px] tracking-[0.14em] uppercase',
+                                  cancelled ? 'text-red-700' : 'text-antique'
+                                )}
+                              >
+                                {STATUS_LABEL[order.orderStatus]} ·{' '}
+                                {order.paymentMethod.replace('_', ' ')} ·{' '}
+                                {order.paymentStatus.replace('_', ' ')}
+                              </p>
+                            </div>
+                          </div>
+
+                          {!cancelled && (
+                            <ol className="px-5 py-4">
+                              {TRACKING_STEPS.map((step, index) => {
+                                const done = stepIdx >= index;
+                                const current = stepIdx === index;
+                                return (
+                                  <li key={step} className="flex gap-3">
+                                    <div className="flex flex-col items-center">
+                                      <span
+                                        aria-hidden="true"
+                                        className={cx(
+                                          'mt-1 h-2 w-2 rounded-full',
+                                          done ? 'bg-antique' : 'bg-hairline'
+                                        )}
+                                      />
+                                      {index < TRACKING_STEPS.length - 1 && (
+                                        <span
+                                          aria-hidden="true"
+                                          className={cx(
+                                            'w-px flex-1',
+                                            stepIdx > index ? 'bg-antique/50' : 'bg-hairline'
+                                          )}
+                                        />
+                                      )}
+                                    </div>
+                                    <div className={index < TRACKING_STEPS.length - 1 ? 'pb-3' : ''}>
+                                      <p
+                                        className={cx(
+                                          'text-[11px]',
+                                          done ? 'text-charcoal' : 'text-softgrey',
+                                          current && 'font-medium'
+                                        )}
+                                      >
+                                        {STATUS_LABEL[step]}
+                                      </p>
+                                    </div>
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                          )}
+
+                          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-5 py-3">
+                            <button
+                              type="button"
+                              onClick={() => void handleToggleOrderItems(order)}
+                              aria-expanded={isExpanded}
+                              className="text-[10px] tracking-[0.14em] uppercase text-charcoal underline underline-offset-4 transition-colors hover:text-antique"
+                            >
+                              {isExpanded ? 'Hide receipt' : 'View receipt & items'}
+                            </button>
+
+                            {['placed', 'confirmed'].includes(order.orderStatus) && (
+                              <button
+                                type="button"
+                                onClick={() => void handleCancelOrder(order)}
+                                className="text-[10px] tracking-[0.14em] uppercase text-red-700 transition-colors hover:text-red-900"
+                              >
+                                Cancel order
+                              </button>
+                            )}
+                          </div>
+
+                          {isExpanded && (
+                            <div className="border-t border-hairline bg-ivory px-5 py-4">
+                              <p className="text-[10.5px] leading-relaxed text-softgrey">
+                                Ship to: {order.shippingAddress}, {order.shippingCity} · Payment ref{' '}
+                                <span className="font-mono text-charcoal">
+                                  {order.paymentReference}
+                                </span>
+                              </p>
+                              <ul className="mt-3 divide-y divide-hairline">
+                                {(orderItemsMap[order.id] || []).length === 0 ? (
+                                  <li className="py-2 text-[11px] text-softgrey">Loading receipt…</li>
+                                ) : (
+                                  (orderItemsMap[order.id] || []).map((line) => (
+                                    <li
+                                      key={line.id}
+                                      className="flex items-center justify-between gap-3 py-2 text-[11.5px]"
+                                    >
+                                      <span className="text-charcoal/80">
+                                        {line.quantity}× {line.name} ({line.purity})
+                                      </span>
+                                      <span className="font-mono tabular-nums text-charcoal">
+                                        {formatCurrency(line.lineTotal, settings.currency)}
+                                      </span>
+                                    </li>
+                                  ))
+                                )}
+                              </ul>
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            )}
+
+            {tab === 'wishlist' && (
+              <section>
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
+                  <div>
+                    <p className="eyebrow text-antique">Saved pieces</p>
+                    <h2 className="mt-1.5 font-serif text-2xl text-charcoal">Wishlist</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/wishlist')}
+                    className="link-line text-charcoal"
+                  >
+                    Open wishlist page
+                    <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} />
+                  </button>
+                </div>
+
+                {wishlistProducts.length === 0 ? (
+                  <div className="mt-8 border border-hairline bg-pure p-10 text-center">
+                    <p className="font-serif text-2xl text-charcoal">No saved pieces</p>
+                    <p className="mx-auto mt-2 max-w-[36ch] text-[12px] leading-relaxed text-softgrey">
+                      Tap the heart on any piece to keep it here while you decide.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/jewellery')}
+                      className="btn btn-primary btn-sm mt-6"
+                    >
+                      Browse jewellery
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5">
+                    {wishlistProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} onNavigate={onNavigate} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {tab === 'addresses' && (
+              <section>
+                <div className="border-b border-hairline pb-4">
+                  <p className="eyebrow text-antique">Delivery</p>
+                  <h2 className="mt-1.5 font-serif text-2xl text-charcoal">Address book</h2>
+                  <p className="mt-1.5 max-w-[52ch] text-[11.5px] leading-relaxed text-softgrey">
+                    These details pre-fill checkout. Every parcel is insured and requires a
+                    signature, so a daytime address is best.
                   </p>
+                </div>
 
-                  <div className="space-y-3">
-                    <div>
-                      <label className="text-[10px] uppercase tracking-wider text-[#25231F]/55 block mb-1">
-                        Nickname / Label *
-                      </label>
+                <form onSubmit={(e) => void handleSaveProfile(e)} className="mt-6 space-y-5">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block sm:col-span-2">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Recipient
+                      </span>
+                      <input
+                        type="text"
+                        value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)}
+                        placeholder="Full name as on the CNIC"
+                        className="field"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Phone
+                      </span>
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="03001234567"
+                        className="field"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        City
+                      </span>
+                      <input
+                        type="text"
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                        placeholder="Lahore"
+                        className="field"
+                      />
+                    </label>
+                    <label className="block sm:col-span-2">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Street address
+                      </span>
+                      <input
+                        type="text"
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                        placeholder="House / street / area"
+                        className="field"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Postal code
+                      </span>
+                      <input
+                        type="text"
+                        value={postalCode}
+                        onChange={(e) => setPostalCode(e.target.value)}
+                        placeholder="54000"
+                        className="field"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <button type="submit" disabled={savingProfile} className="btn btn-primary btn-sm">
+                      {savingProfile ? 'Saving…' : 'Save delivery details'}
+                    </button>
+                    {profileSavedMsg && (
+                      <span className="text-[11px] text-antique">Delivery details updated.</span>
+                    )}
+                  </div>
+                </form>
+              </section>
+            )}
+
+            {tab === 'payments' && (
+              <section>
+                <div className="border-b border-hairline pb-4">
+                  <p className="eyebrow text-antique">Payments</p>
+                  <h2 className="mt-1.5 font-serif text-2xl text-charcoal">Payment preferences</h2>
+                  <p className="mt-1.5 max-w-[52ch] text-[11.5px] leading-relaxed text-softgrey">
+                    Save a wallet number or bank alias to pre-fill checkout. Card numbers and CVCs
+                    are never stored.
+                  </p>
+                </div>
+
+                <div className="mt-6 grid gap-8 lg:grid-cols-12">
+                  <form
+                    onSubmit={(e) => void handleSavePaymentPreference(e)}
+                    className="space-y-4 lg:col-span-6"
+                  >
+                    <div className="flex items-baseline justify-between">
+                      <h3 className="text-[10.5px] font-medium tracking-[0.16em] uppercase text-charcoal">
+                        {editingPaymentId ? 'Edit preference' : 'Add a preference'}
+                      </h3>
+                      {editingPaymentId && (
+                        <button
+                          type="button"
+                          onClick={resetPaymentForm}
+                          className="text-[10px] tracking-[0.12em] uppercase text-antique"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+
+                    <label className="block">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Nickname
+                      </span>
                       <input
                         type="text"
                         required
                         maxLength={64}
                         value={payLabel}
                         onChange={(e) => setPayLabel(e.target.value)}
-                        placeholder="e.g. Personal JazzCash / Meezan IBFT"
-                        className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
+                        placeholder="Personal JazzCash / Meezan IBFT"
+                        className="field"
                       />
-                    </div>
+                    </label>
 
-                    <div>
-                      <label className="text-[10px] uppercase tracking-wider text-[#25231F]/55 block mb-1">
-                        Payment Method Type
-                      </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Method
+                      </span>
                       <select
                         value={payMethodType}
                         onChange={(e) => setPayMethodType(e.target.value as SavedPaymentMethodType)}
-                        className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs bg-white"
+                        className="field"
                       >
-                        <option value="jazzcash">JazzCash Mobile Wallet</option>
-                        <option value="easypaisa">Easypaisa Mobile Wallet</option>
-                        <option value="bank_transfer">Bank Transfer (IBFT)</option>
-                        <option value="cod">Cash on Delivery (COD)</option>
-                        <option value="custom">Store Custom Payment Method</option>
+                        <option value="jazzcash">JazzCash mobile wallet</option>
+                        <option value="easypaisa">Easypaisa mobile wallet</option>
+                        <option value="bank_transfer">Bank transfer (IBFT)</option>
+                        <option value="cod">Cash on delivery</option>
+                        <option value="custom">Store custom method</option>
                       </select>
-                    </div>
+                    </label>
 
-                    <div>
-                      <label className="text-[10px] uppercase tracking-wider text-[#25231F]/55 block mb-1">
-                        Wallet Mobile or Bank Reference Hint
-                      </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Wallet number or bank hint
+                      </span>
                       <input
                         type="text"
                         maxLength={64}
@@ -572,225 +785,217 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                         placeholder={
                           payMethodType === 'jazzcash' || payMethodType === 'easypaisa'
                             ? '03001234567'
-                            : 'e.g. Meezan Account ending 4421'
+                            : 'Meezan account ending 4421'
                         }
-                        className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs font-mono"
+                        className="field font-mono"
                       />
-                    </div>
+                    </label>
 
-                    <label className="flex items-center gap-2 text-xs">
+                    <label className="flex items-center gap-2.5 text-[11.5px] text-charcoal/75">
                       <input
                         type="checkbox"
                         checked={payIsDefault}
                         onChange={(e) => setPayIsDefault(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-[#25231f]"
                       />
-                      Set as default checkout method
+                      Set as default at checkout
                     </label>
-                  </div>
 
-                  <div className="flex items-center gap-3 pt-1">
-                    <button
-                      type="submit"
-                      disabled={savingPayment}
-                      className="px-6 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      {savingPayment
-                        ? 'Saving...'
-                        : editingPaymentId
-                          ? 'Update Method'
-                          : 'Save Payment Method'}
-                    </button>
-                    {paymentNotice && (
-                      <span className="text-xs text-[#C6A15B]">{paymentNotice}</span>
-                    )}
-                  </div>
-                </form>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="submit"
+                        disabled={savingPayment}
+                        className="btn btn-primary btn-sm"
+                      >
+                        <Plus className="h-3.5 w-3.5" strokeWidth={1.8} />
+                        {savingPayment
+                          ? 'Saving…'
+                          : editingPaymentId
+                            ? 'Update preference'
+                            : 'Save preference'}
+                      </button>
+                      {paymentNotice && (
+                        <span className="text-[11px] text-antique">{paymentNotice}</span>
+                      )}
+                    </div>
+                  </form>
 
-                <div className="lg:col-span-7 space-y-5">
-                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4">
-                    <h2 className="font-serif text-2xl text-[#25231F]">Saved Payment Preferences</h2>
-                    {savedPayments.length === 0 ? (
-                      <div className="rounded-2xl border border-dashed border-[#E4E0D8] p-8 text-center text-xs text-[#25231F]/55">
-                        No saved payment preferences yet. Add one on the left to pre-fill checkout.
-                      </div>
-                    ) : (
-                      <div className="space-y-2.5">
-                        {savedPayments.map((item) => (
-                          <div
-                            key={item.id}
-                            className="rounded-2xl border border-[#E4E0D8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                          >
-                            <div className="space-y-1 text-xs min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-medium text-sm text-[#25231F]">
+                  <div className="space-y-6 lg:col-span-6">
+                    <div>
+                      <h3 className="text-[10.5px] font-medium tracking-[0.16em] uppercase text-charcoal">
+                        Saved preferences
+                      </h3>
+                      {savedPayments.length === 0 ? (
+                        <p className="mt-3 border border-dashed border-hairline p-6 text-center text-[11.5px] text-softgrey">
+                          Nothing saved yet. Add a preference to pre-fill checkout.
+                        </p>
+                      ) : (
+                        <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+                          {savedPayments.map((item) => (
+                            <li key={item.id} className="flex flex-wrap items-start justify-between gap-3 py-3.5">
+                              <div className="min-w-0">
+                                <p className="flex items-center gap-2 text-[12px] text-charcoal">
                                   {item.label}
-                                </span>
-                                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F8F6F1] text-[#25231F]/70">
+                                  {item.isDefault && (
+                                    <span className="inline-flex items-center gap-1 bg-pure px-1.5 py-0.5 text-[8.5px] tracking-[0.12em] uppercase text-antique">
+                                      <Check className="h-2.5 w-2.5" strokeWidth={2} />
+                                      Default
+                                    </span>
+                                  )}
+                                </p>
+                                <p className="mt-0.5 text-[10px] tracking-[0.1em] uppercase text-softgrey">
                                   {item.methodType.replace('_', ' ')}
-                                </span>
-                                {item.isDefault && (
-                                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C6A15B]/15 text-[#8A6A2B] inline-flex items-center gap-1">
-                                    <Check className="w-3 h-3" />
-                                    Default
-                                  </span>
-                                )}
+                                  {item.accountHint ? ` · ${item.accountHint}` : ''}
+                                </p>
                               </div>
-                              {item.accountHint && (
-                                <p className="font-mono text-[#25231F]/65">{item.accountHint}</p>
-                              )}
-                            </div>
-
-                            <div className="flex items-center gap-2 shrink-0">
-                              {!item.isDefault && (
+                              <div className="flex items-center gap-3">
+                                {!item.isDefault && (
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleSetDefaultPayment(item)}
+                                    className="text-[9.5px] tracking-[0.12em] uppercase text-softgrey transition-colors hover:text-charcoal"
+                                  >
+                                    Set default
+                                  </button>
+                                )}
                                 <button
                                   type="button"
-                                  onClick={() => void handleSetDefaultPayment(item)}
-                                  className="px-3 py-1.5 rounded-full border border-[#E4E0D8] text-[11px] hover:border-[#25231F] cursor-pointer"
+                                  onClick={() => handleLoadSavedPaymentForEdit(item)}
+                                  aria-label={`Edit ${item.label}`}
+                                  className="text-softgrey transition-colors hover:text-charcoal"
                                 >
-                                  Make Default
+                                  <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                                 </button>
-                              )}
-                              <button
-                                type="button"
-                                onClick={() => handleLoadSavedPaymentForEdit(item)}
-                                className="px-3 py-1.5 rounded-full border border-[#E4E0D8] text-[11px] inline-flex items-center gap-1 hover:border-[#25231F] cursor-pointer"
-                              >
-                                <Pencil className="w-3 h-3" />
-                                Edit
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => void handleDeleteSavedPayment(item.id)}
-                                className="px-3 py-1.5 rounded-full border border-red-200 text-[11px] text-red-700 inline-flex items-center gap-1 hover:bg-red-50 cursor-pointer"
-                              >
-                                <Trash2 className="w-3 h-3" />
-                                Remove
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#25231F]/75">
-                      <ShieldCheck className="w-4 h-4 text-[#C6A15B]" />
-                      Accepted Store Payment Methods
+                                <button
+                                  type="button"
+                                  onClick={() => void handleDeleteSavedPayment(item.id)}
+                                  aria-label={`Delete ${item.label}`}
+                                  className="text-softgrey transition-colors hover:text-red-700"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                                </button>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                      {settings.codEnabled && (
-                        <div className="rounded-xl bg-[#F8F6F1] p-3">
-                          <p className="font-medium text-[#25231F]">Cash on Delivery</p>
-                          <p className="text-[#25231F]/55 mt-0.5">Insured courier handover</p>
-                        </div>
-                      )}
-                      {settings.cardGatewayEnabled && (
-                        <div className="rounded-xl bg-[#F8F6F1] p-3">
-                          <p className="font-medium text-[#25231F]">Debit / Credit Cards</p>
-                          <p className="text-[#25231F]/55 mt-0.5">Entered securely at checkout</p>
-                        </div>
-                      )}
-                      {settings.bankTransferEnabled && (
-                        <div className="rounded-xl bg-[#F8F6F1] p-3">
-                          <p className="font-medium text-[#25231F]">Bank Transfer (IBFT)</p>
-                          <p className="text-[#25231F]/55 mt-0.5 truncate">
+
+                    <div className="border border-hairline bg-pure p-4">
+                      <p className="text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Accepted at the atelier
+                      </p>
+                      <div className="mt-2.5 space-y-2 text-[11px]">
+                        {settings.bankTransferEnabled && (
+                          <p className="text-charcoal/75">
+                            <span className="text-charcoal">Bank transfer</span> ·{' '}
                             {settings.bankAccountDetails}
                           </p>
-                        </div>
-                      )}
-                      {settings.jazzCashEnabled && (
-                        <div className="rounded-xl bg-[#F8F6F1] p-3">
-                          <p className="font-medium text-[#25231F]">JazzCash Merchant</p>
-                          <p className="text-[#25231F]/55 mt-0.5 truncate">
+                        )}
+                        {settings.jazzCashEnabled && (
+                          <p className="text-charcoal/75">
+                            <span className="text-charcoal">JazzCash</span> ·{' '}
                             {settings.jazzCashAccount}
                           </p>
-                        </div>
-                      )}
-                      {settings.easypaisaEnabled && (
-                        <div className="rounded-xl bg-[#F8F6F1] p-3">
-                          <p className="font-medium text-[#25231F]">Easypaisa Merchant</p>
-                          <p className="text-[#25231F]/55 mt-0.5 truncate">
+                        )}
+                        {settings.easypaisaEnabled && (
+                          <p className="text-charcoal/75">
+                            <span className="text-charcoal">Easypaisa</span> ·{' '}
                             {settings.easypaisaAccount}
                           </p>
-                        </div>
-                      )}
-                      {customPaymentMethods
-                        .filter((m) => m.active)
-                        .map((m) => (
-                          <div key={m.id} className="rounded-xl bg-[#F8F6F1] p-3">
-                            <p className="font-medium text-[#25231F]">{m.name}</p>
-                            <p className="text-[#25231F]/55 mt-0.5 truncate">
-                              {m.accountDetails || m.instructions || m.methodType}
+                        )}
+                        {customPaymentMethods
+                          .filter((m) => m.active)
+                          .map((method) => (
+                            <p key={method.id} className="text-charcoal/75">
+                              <span className="text-charcoal">{method.name}</span>
+                              {method.accountDetails ? ` · ${method.accountDetails}` : ''}
                             </p>
-                          </div>
-                        ))}
+                          ))}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </section>
             )}
 
             {tab === 'profile' && (
-              <form
-                onSubmit={(e) => void handleSaveProfile(e)}
-                className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 sm:p-8 space-y-4"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Full Name"
-                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
-                  />
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Mobile Number"
-                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
-                  />
-                  <input
-                    type="text"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="Default Delivery Address"
-                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2"
-                  />
-                  <input
-                    type="text"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="City"
-                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
-                  />
-                  <input
-                    type="text"
-                    value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}
-                    placeholder="Postal Code"
-                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
-                  />
+              <section>
+                <div className="border-b border-hairline pb-4">
+                  <p className="eyebrow text-antique">Profile</p>
+                  <h2 className="mt-1.5 font-serif text-2xl text-charcoal">Your details</h2>
                 </div>
-                <div className="flex items-center gap-4">
-                  <button
-                    type="submit"
-                    disabled={savingProfile}
-                    className="px-6 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
-                  >
-                    {savingProfile ? 'Saving...' : 'Save Shipping Profile'}
-                  </button>
-                  {profileSavedMsg && (
-                    <span className="text-xs text-[#C6A15B]">Profile updated.</span>
-                  )}
+
+                <form onSubmit={(e) => void handleSaveProfile(e)} className="mt-6 max-w-lg space-y-4">
+                  <label className="block">
+                    <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                      Display name
+                    </span>
+                    <input
+                      type="text"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="Your name"
+                      className="field"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-1.5 block text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                      Email
+                    </span>
+                    <input
+                      type="email"
+                      value={user.email || ''}
+                      readOnly
+                      aria-readonly="true"
+                      className="field bg-pure text-charcoal/60"
+                    />
+                  </label>
+
+                  <p className="text-[10.5px] leading-relaxed text-softgrey">
+                    Signed in with Google. The email address is managed by your account and cannot
+                    be changed here.
+                  </p>
+
+                  <div className="flex items-center gap-4">
+                    <button type="submit" disabled={savingProfile} className="btn btn-primary btn-sm">
+                      {savingProfile ? 'Saving…' : 'Save profile'}
+                    </button>
+                    {profileSavedMsg && <span className="text-[11px] text-antique">Profile updated.</span>}
+                  </div>
+                </form>
+
+                <div className="mt-8 border border-hairline bg-pure p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[9px] tracking-[0.18em] uppercase text-softgrey">
+                        Default delivery
+                      </p>
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-charcoal">
+                        {address || 'No address saved yet'}
+                        {address && city ? `, ${city}` : ''}
+                        {postalCode ? ` ${postalCode}` : ''}
+                      </p>
+                      {phone && (
+                        <p className="mt-1 font-mono text-[11px] tabular-nums text-softgrey">{phone}</p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setTab('addresses')}
+                      className="link-line text-charcoal"
+                    >
+                      Edit delivery details
+                      <ArrowUpRight className="h-3 w-3" strokeWidth={1.6} />
+                    </button>
+                  </div>
                 </div>
-              </form>
+              </section>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

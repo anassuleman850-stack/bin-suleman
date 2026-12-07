@@ -1,5 +1,5 @@
 import {AnimatePresence, MotionConfig, motion} from 'motion/react';
-import {useCallback, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {CartDrawer} from './components/CartDrawer';
 import {ErrorBoundary} from './components/ErrorBoundary';
 import {Footer} from './components/Footer';
@@ -9,6 +9,7 @@ import {useRouter} from './lib/router';
 import {AboutPage} from './pages/AboutPage';
 import {AccountPage} from './pages/AccountPage';
 import {AdminPage, type AdminTab} from './pages/AdminPage';
+import {LOGO_SRC} from './lib/brand';
 import {CheckoutPage} from './pages/CheckoutPage';
 import {CollectionsPage} from './pages/CollectionsPage';
 import {FeaturesPage} from './pages/FeaturesPage';
@@ -46,6 +47,17 @@ function StorefrontApp() {
     [navigate]
   );
 
+  useEffect(() => {
+    if (!LOGO_SRC) return;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = LOGO_SRC;
+  }, []);
+
   const handleEditSection = useCallback(
     (tab: 'rates' | 'collections' | 'editorial') => {
       setAdminInitialTab(tab);
@@ -69,7 +81,7 @@ function StorefrontApp() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F5F5F3] text-[#171717] flex flex-col">
+      <div className="flex min-h-screen flex-col bg-ivory text-charcoal">
         <Navbar
           currentPage={route.page}
           currentSlug={route.slug}
@@ -77,14 +89,14 @@ function StorefrontApp() {
           onOpenCart={() => setCartOpen(true)}
         />
 
-        <main className="flex-1">
+        <main className={route.page === 'home' ? 'flex-1' : 'flex-1 pt-0 lg:pt-6'}>
           <AnimatePresence mode="wait">
             <motion.div
               key={`${route.pathname}${route.search}`}
-              initial={{opacity: 0, y: 16}}
+              initial={{opacity: 0, y: route.page === 'home' ? 0 : 10}}
               animate={{opacity: 1, y: 0}}
-              exit={{opacity: 0, y: -10}}
-              transition={{duration: 0.34, ease: [0.16, 1, 0.3, 1]}}
+              exit={{opacity: 0, y: route.page === 'home' ? 0 : -8}}
+              transition={{duration: 0.32, ease: [0.22, 1, 0.36, 1]}}
             >
               {route.page === 'home' && (
                 <HomePage

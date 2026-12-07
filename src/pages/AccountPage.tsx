@@ -250,15 +250,15 @@ export function AccountPage({onNavigate}: AccountPageProps) {
   return (
     <div className="pt-24 pb-16 px-4 sm:px-8">
       <div className="max-w-[1040px] mx-auto space-y-6">
-        <div className="bg-white rounded-[28px] border border-[#E8E8E5] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#C5A15A]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#C6A15B]">
               CLIENT ATELIER
             </p>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#25231F] mt-1">
               {user ? user.displayName || 'Client Account' : 'Client Account & Tracking'}
             </h1>
-            {user && <p className="text-xs text-[#171717]/60 mt-1">{user.email}</p>}
+            {user && <p className="text-xs text-[#25231F]/60 mt-1">{user.email}</p>}
           </div>
 
           {user && (
@@ -267,7 +267,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/admin')}
-                  className="px-4 py-2.5 rounded-full bg-[#C5A15A] text-white text-[11px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 hover:bg-[#171717] transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-full bg-[#C6A15B] text-white text-[11px] font-medium tracking-[0.14em] uppercase flex items-center gap-1.5 hover:bg-[#25231F] transition-colors cursor-pointer"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   Owner Admin Console
@@ -276,7 +276,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
               <button
                 type="button"
                 onClick={() => void logout()}
-                className="px-4 py-2.5 rounded-full border border-[#E8E8E5] text-xs text-[#171717]/75 hover:border-[#171717] flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-full border border-[#E4E0D8] text-xs text-[#25231F]/75 hover:border-[#25231F] flex items-center gap-1.5 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign Out
@@ -286,9 +286,9 @@ export function AccountPage({onNavigate}: AccountPageProps) {
         </div>
 
         {!user ? (
-          <div className="bg-white rounded-[28px] border border-[#E8E8E5] p-10 text-center max-w-md mx-auto my-8">
-            <h2 className="font-serif text-3xl text-[#171717]">Sign in to your account</h2>
-            <p className="text-xs text-[#171717]/65 mt-3 leading-relaxed">
+          <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-10 text-center max-w-md mx-auto my-8">
+            <h2 className="font-serif text-3xl text-[#25231F]">Sign in to your account</h2>
+            <p className="text-xs text-[#25231F]/65 mt-3 leading-relaxed">
               Access your saved jewellery wishlist, shipping preferences, and live order crafting
               &amp; delivery tracking.
             </p>
@@ -300,7 +300,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
             <button
               type="button"
               onClick={() => void signInWithGoogle()}
-              className="mt-6 px-7 py-3 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C5A15A] transition-colors cursor-pointer"
+              className="mt-6 px-7 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
             >
               Continue with Google
             </button>
@@ -328,8 +328,8 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     onClick={() => setTab(item.id)}
                     className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer ${
                       tab === item.id
-                        ? 'bg-[#171717] text-white'
-                        : 'bg-white border border-[#E8E8E5] text-[#171717]/75 hover:border-[#171717]'
+                        ? 'bg-[#25231F] text-white'
+                        : 'bg-white border border-[#E4E0D8] text-[#25231F]/75 hover:border-[#25231F]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -342,26 +342,26 @@ export function AccountPage({onNavigate}: AccountPageProps) {
             {tab === 'orders' && (
               <div className="space-y-4">
                 <div className="relative max-w-xs">
-                  <Search className="w-3.5 h-3.5 text-[#171717]/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#25231F]/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={trackingQuery}
                     onChange={(e) => setTrackingQuery(e.target.value)}
                     placeholder="Track by Order ID (e.g. AJ-)"
-                    className="w-full h-10 pl-9 pr-4 rounded-full bg-white border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                    className="w-full h-10 pl-9 pr-4 rounded-full bg-white border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                   />
                 </div>
 
                 {filteredOrders.length === 0 ? (
-                  <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-10 text-center">
-                    <p className="font-serif text-2xl text-[#171717]">No orders yet</p>
-                    <p className="text-xs text-[#171717]/60 mt-1">
+                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-10 text-center">
+                    <p className="font-serif text-2xl text-[#25231F]">No orders yet</p>
+                    <p className="text-xs text-[#25231F]/60 mt-1">
                       Explore our collections to place your first insured jewellery order.
                     </p>
                     <button
                       type="button"
                       onClick={() => onNavigate('/collections')}
-                      className="mt-5 px-6 py-2.5 rounded-full bg-[#171717] text-white text-xs uppercase tracking-wider cursor-pointer"
+                      className="mt-5 px-6 py-2.5 rounded-full bg-[#25231F] text-white text-xs uppercase tracking-wider cursor-pointer"
                     >
                       Browse Collections
                     </button>
@@ -373,20 +373,20 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     return (
                       <div
                         key={order.id}
-                        className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 space-y-4"
+                        className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-4">
                           <div>
-                            <p className="font-mono text-sm font-medium text-[#171717]">
+                            <p className="font-mono text-sm font-medium text-[#25231F]">
                               {order.orderNumber}
                             </p>
-                            <p className="text-xs text-[#171717]/60 mt-0.5">{order.itemsSummary}</p>
+                            <p className="text-xs text-[#25231F]/60 mt-0.5">{order.itemsSummary}</p>
                           </div>
                           <div className="text-right">
-                            <p className="font-mono tabular-nums text-sm font-medium text-[#171717]">
+                            <p className="font-mono tabular-nums text-sm font-medium text-[#25231F]">
                               {formatCurrency(order.totalAmount, settings.currency)}
                             </p>
-                            <p className="text-[11px] uppercase tracking-[0.12em] text-[#C5A15A] mt-0.5">
+                            <p className="text-[11px] uppercase tracking-[0.12em] text-[#C6A15B] mt-0.5">
                               {order.orderStatus} · {order.paymentMethod.replace('_', ' ')} (
                               {order.paymentStatus})
                             </p>
@@ -401,12 +401,12 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                                 <div key={st} className="text-center">
                                   <div
                                     className={`h-1.5 rounded-full mb-1.5 ${
-                                      done ? 'bg-[#C5A15A]' : 'bg-[#E8E8E5]'
+                                      done ? 'bg-[#C6A15B]' : 'bg-[#E4E0D8]'
                                     }`}
                                   />
                                   <span
                                     className={`text-[10px] uppercase tracking-[0.08em] ${
-                                      done ? 'text-[#171717] font-medium' : 'text-[#171717]/40'
+                                      done ? 'text-[#25231F] font-medium' : 'text-[#25231F]/40'
                                     }`}
                                   >
                                     {st}
@@ -417,11 +417,11 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                           </div>
                         )}
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E8E8E5]">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E4E0D8]">
                           <button
                             type="button"
                             onClick={() => void handleToggleOrderItems(order)}
-                            className="text-xs font-medium text-[#171717] underline underline-offset-4 cursor-pointer"
+                            className="text-xs font-medium text-[#25231F] underline underline-offset-4 cursor-pointer"
                           >
                             {isExpanded ? 'Hide Receipt Details' : 'View Receipt & Items'}
                           </button>
@@ -438,8 +438,8 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                         </div>
 
                         {isExpanded && (
-                          <div className="bg-[#F5F5F3] rounded-2xl p-4 space-y-2.5 text-xs">
-                            <p className="text-[#171717]/70">
+                          <div className="bg-[#F8F6F1] rounded-2xl p-4 space-y-2.5 text-xs">
+                            <p className="text-[#25231F]/70">
                               Ship to: {order.shippingAddress}, {order.shippingCity} · Ref:{' '}
                               <span className="font-mono">{order.paymentReference}</span>
                             </p>
@@ -465,9 +465,9 @@ export function AccountPage({onNavigate}: AccountPageProps) {
             {tab === 'wishlist' && (
               <div>
                 {wishlistProducts.length === 0 ? (
-                  <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-10 text-center">
-                    <p className="font-serif text-2xl text-[#171717]">No saved pieces</p>
-                    <p className="text-xs text-[#171717]/60 mt-1">
+                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-10 text-center">
+                    <p className="font-serif text-2xl text-[#25231F]">No saved pieces</p>
+                    <p className="text-xs text-[#25231F]/60 mt-1">
                       Tap the heart icon on any piece to save it here.
                     </p>
                   </div>
@@ -479,17 +479,17 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                         <div
                           key={p.id}
                           onClick={() => onNavigate(`/product/${p.slug}`)}
-                          className="bg-white rounded-[24px] border border-[#E8E8E5] p-4 flex items-center gap-4 cursor-pointer hover:border-[#171717] transition-colors"
+                          className="bg-white rounded-[24px] border border-[#E4E0D8] p-4 flex items-center gap-4 cursor-pointer hover:border-[#25231F] transition-colors"
                         >
                           <img
                             src={p.images[0]}
                             alt={p.name}
                             referrerPolicy="no-referrer"
-                            className="w-16 h-16 rounded-xl object-cover bg-[#EAEAE6]"
+                            className="w-16 h-16 rounded-xl object-cover bg-[#EFECE5]"
                           />
                           <div className="min-w-0">
-                            <p className="font-serif text-lg text-[#171717] truncate">{p.name}</p>
-                            <p className="font-mono tabular-nums text-xs text-[#C5A15A] mt-0.5">
+                            <p className="font-serif text-lg text-[#25231F] truncate">{p.name}</p>
+                            <p className="font-mono tabular-nums text-xs text-[#C6A15B] mt-0.5">
                               {formatCurrency(price, settings.currency)}
                             </p>
                           </div>
@@ -505,10 +505,10 @@ export function AccountPage({onNavigate}: AccountPageProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <form
                   onSubmit={(e) => void handleSavePaymentPreference(e)}
-                  className="lg:col-span-5 bg-white rounded-[24px] border border-[#E8E8E5] p-6 space-y-4"
+                  className="lg:col-span-5 bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <h2 className="font-serif text-2xl text-[#171717]">
+                    <h2 className="font-serif text-2xl text-[#25231F]">
                       {editingPaymentId ? 'Edit Payment Preference' : 'Add Payment Method'}
                     </h2>
                     {editingPaymentId && (
@@ -522,14 +522,14 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     )}
                   </div>
 
-                  <p className="text-[11px] text-[#171717]/60 leading-relaxed">
+                  <p className="text-[11px] text-[#25231F]/60 leading-relaxed">
                     Save your preferred mobile wallet, bank alias, or settlement preference for
                     faster checkout. Card numbers and CVCs are never stored.
                   </p>
 
                   <div className="space-y-3">
                     <div>
-                      <label className="text-[10px] uppercase tracking-wider text-[#171717]/55 block mb-1">
+                      <label className="text-[10px] uppercase tracking-wider text-[#25231F]/55 block mb-1">
                         Nickname / Label *
                       </label>
                       <input
@@ -539,18 +539,18 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                         value={payLabel}
                         onChange={(e) => setPayLabel(e.target.value)}
                         placeholder="e.g. Personal JazzCash / Meezan IBFT"
-                        className="w-full h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs"
+                        className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] uppercase tracking-wider text-[#171717]/55 block mb-1">
+                      <label className="text-[10px] uppercase tracking-wider text-[#25231F]/55 block mb-1">
                         Payment Method Type
                       </label>
                       <select
                         value={payMethodType}
                         onChange={(e) => setPayMethodType(e.target.value as SavedPaymentMethodType)}
-                        className="w-full h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs bg-white"
+                        className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs bg-white"
                       >
                         <option value="jazzcash">JazzCash Mobile Wallet</option>
                         <option value="easypaisa">Easypaisa Mobile Wallet</option>
@@ -561,7 +561,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     </div>
 
                     <div>
-                      <label className="text-[10px] uppercase tracking-wider text-[#171717]/55 block mb-1">
+                      <label className="text-[10px] uppercase tracking-wider text-[#25231F]/55 block mb-1">
                         Wallet Mobile or Bank Reference Hint
                       </label>
                       <input
@@ -574,7 +574,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                             ? '03001234567'
                             : 'e.g. Meezan Account ending 4421'
                         }
-                        className="w-full h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs font-mono"
+                        className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs font-mono"
                       />
                     </div>
 
@@ -592,7 +592,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     <button
                       type="submit"
                       disabled={savingPayment}
-                      className="px-6 py-2.5 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C5A15A] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-6 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       {savingPayment
@@ -602,16 +602,16 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                           : 'Save Payment Method'}
                     </button>
                     {paymentNotice && (
-                      <span className="text-xs text-[#C5A15A]">{paymentNotice}</span>
+                      <span className="text-xs text-[#C6A15B]">{paymentNotice}</span>
                     )}
                   </div>
                 </form>
 
                 <div className="lg:col-span-7 space-y-5">
-                  <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 space-y-4">
-                    <h2 className="font-serif text-2xl text-[#171717]">Saved Payment Preferences</h2>
+                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4">
+                    <h2 className="font-serif text-2xl text-[#25231F]">Saved Payment Preferences</h2>
                     {savedPayments.length === 0 ? (
-                      <div className="rounded-2xl border border-dashed border-[#E8E8E5] p-8 text-center text-xs text-[#171717]/55">
+                      <div className="rounded-2xl border border-dashed border-[#E4E0D8] p-8 text-center text-xs text-[#25231F]/55">
                         No saved payment preferences yet. Add one on the left to pre-fill checkout.
                       </div>
                     ) : (
@@ -619,25 +619,25 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                         {savedPayments.map((item) => (
                           <div
                             key={item.id}
-                            className="rounded-2xl border border-[#E8E8E5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                            className="rounded-2xl border border-[#E4E0D8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                           >
                             <div className="space-y-1 text-xs min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-medium text-sm text-[#171717]">
+                                <span className="font-medium text-sm text-[#25231F]">
                                   {item.label}
                                 </span>
-                                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F5F5F3] text-[#171717]/70">
+                                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F8F6F1] text-[#25231F]/70">
                                   {item.methodType.replace('_', ' ')}
                                 </span>
                                 {item.isDefault && (
-                                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C5A15A]/15 text-[#8A6A2B] inline-flex items-center gap-1">
+                                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C6A15B]/15 text-[#8A6A2B] inline-flex items-center gap-1">
                                     <Check className="w-3 h-3" />
                                     Default
                                   </span>
                                 )}
                               </div>
                               {item.accountHint && (
-                                <p className="font-mono text-[#171717]/65">{item.accountHint}</p>
+                                <p className="font-mono text-[#25231F]/65">{item.accountHint}</p>
                               )}
                             </div>
 
@@ -646,7 +646,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                                 <button
                                   type="button"
                                   onClick={() => void handleSetDefaultPayment(item)}
-                                  className="px-3 py-1.5 rounded-full border border-[#E8E8E5] text-[11px] hover:border-[#171717] cursor-pointer"
+                                  className="px-3 py-1.5 rounded-full border border-[#E4E0D8] text-[11px] hover:border-[#25231F] cursor-pointer"
                                 >
                                   Make Default
                                 </button>
@@ -654,7 +654,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                               <button
                                 type="button"
                                 onClick={() => handleLoadSavedPaymentForEdit(item)}
-                                className="px-3 py-1.5 rounded-full border border-[#E8E8E5] text-[11px] inline-flex items-center gap-1 hover:border-[#171717] cursor-pointer"
+                                className="px-3 py-1.5 rounded-full border border-[#E4E0D8] text-[11px] inline-flex items-center gap-1 hover:border-[#25231F] cursor-pointer"
                               >
                                 <Pencil className="w-3 h-3" />
                                 Edit
@@ -674,44 +674,44 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     )}
                   </div>
 
-                  <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#171717]/75">
-                      <ShieldCheck className="w-4 h-4 text-[#C5A15A]" />
+                  <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#25231F]/75">
+                      <ShieldCheck className="w-4 h-4 text-[#C6A15B]" />
                       Accepted Store Payment Methods
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       {settings.codEnabled && (
-                        <div className="rounded-xl bg-[#F5F5F3] p-3">
-                          <p className="font-medium text-[#171717]">Cash on Delivery</p>
-                          <p className="text-[#171717]/55 mt-0.5">Insured courier handover</p>
+                        <div className="rounded-xl bg-[#F8F6F1] p-3">
+                          <p className="font-medium text-[#25231F]">Cash on Delivery</p>
+                          <p className="text-[#25231F]/55 mt-0.5">Insured courier handover</p>
                         </div>
                       )}
                       {settings.cardGatewayEnabled && (
-                        <div className="rounded-xl bg-[#F5F5F3] p-3">
-                          <p className="font-medium text-[#171717]">Debit / Credit Cards</p>
-                          <p className="text-[#171717]/55 mt-0.5">Entered securely at checkout</p>
+                        <div className="rounded-xl bg-[#F8F6F1] p-3">
+                          <p className="font-medium text-[#25231F]">Debit / Credit Cards</p>
+                          <p className="text-[#25231F]/55 mt-0.5">Entered securely at checkout</p>
                         </div>
                       )}
                       {settings.bankTransferEnabled && (
-                        <div className="rounded-xl bg-[#F5F5F3] p-3">
-                          <p className="font-medium text-[#171717]">Bank Transfer (IBFT)</p>
-                          <p className="text-[#171717]/55 mt-0.5 truncate">
+                        <div className="rounded-xl bg-[#F8F6F1] p-3">
+                          <p className="font-medium text-[#25231F]">Bank Transfer (IBFT)</p>
+                          <p className="text-[#25231F]/55 mt-0.5 truncate">
                             {settings.bankAccountDetails}
                           </p>
                         </div>
                       )}
                       {settings.jazzCashEnabled && (
-                        <div className="rounded-xl bg-[#F5F5F3] p-3">
-                          <p className="font-medium text-[#171717]">JazzCash Merchant</p>
-                          <p className="text-[#171717]/55 mt-0.5 truncate">
+                        <div className="rounded-xl bg-[#F8F6F1] p-3">
+                          <p className="font-medium text-[#25231F]">JazzCash Merchant</p>
+                          <p className="text-[#25231F]/55 mt-0.5 truncate">
                             {settings.jazzCashAccount}
                           </p>
                         </div>
                       )}
                       {settings.easypaisaEnabled && (
-                        <div className="rounded-xl bg-[#F5F5F3] p-3">
-                          <p className="font-medium text-[#171717]">Easypaisa Merchant</p>
-                          <p className="text-[#171717]/55 mt-0.5 truncate">
+                        <div className="rounded-xl bg-[#F8F6F1] p-3">
+                          <p className="font-medium text-[#25231F]">Easypaisa Merchant</p>
+                          <p className="text-[#25231F]/55 mt-0.5 truncate">
                             {settings.easypaisaAccount}
                           </p>
                         </div>
@@ -719,9 +719,9 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                       {customPaymentMethods
                         .filter((m) => m.active)
                         .map((m) => (
-                          <div key={m.id} className="rounded-xl bg-[#F5F5F3] p-3">
-                            <p className="font-medium text-[#171717]">{m.name}</p>
-                            <p className="text-[#171717]/55 mt-0.5 truncate">
+                          <div key={m.id} className="rounded-xl bg-[#F8F6F1] p-3">
+                            <p className="font-medium text-[#25231F]">{m.name}</p>
+                            <p className="text-[#25231F]/55 mt-0.5 truncate">
                               {m.accountDetails || m.instructions || m.methodType}
                             </p>
                           </div>
@@ -735,7 +735,7 @@ export function AccountPage({onNavigate}: AccountPageProps) {
             {tab === 'profile' && (
               <form
                 onSubmit={(e) => void handleSaveProfile(e)}
-                className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 sm:p-8 space-y-4"
+                className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 sm:p-8 space-y-4"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input
@@ -743,47 +743,47 @@ export function AccountPage({onNavigate}: AccountPageProps) {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Full Name"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
                   />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Mobile Number"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
                   />
                   <input
                     type="text"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="Default Delivery Address"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs sm:col-span-2"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2"
                   />
                   <input
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="City"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
                   />
                   <input
                     type="text"
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder="Postal Code"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs"
                   />
                 </div>
                 <div className="flex items-center gap-4">
                   <button
                     type="submit"
                     disabled={savingProfile}
-                    className="px-6 py-2.5 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C5A15A] transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
                   >
                     {savingProfile ? 'Saving...' : 'Save Shipping Profile'}
                   </button>
                   {profileSavedMsg && (
-                    <span className="text-xs text-[#C5A15A]">Profile updated.</span>
+                    <span className="text-xs text-[#C6A15B]">Profile updated.</span>
                   )}
                 </div>
               </form>

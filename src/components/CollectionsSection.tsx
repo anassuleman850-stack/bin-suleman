@@ -19,11 +19,11 @@ export function CollectionsSection({
     <section id="collections" className="py-12 px-4 sm:px-8">
       <div className="max-w-[1360px] mx-auto">
         {/* Thin horizontal divider + small section heading */}
-        <div className="border-t border-[#E8E8E5] pt-6 pb-8 flex items-center justify-between">
-          <h2 className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#171717]/70">
+        <div className="border-t border-[#E4E0D8] pt-6 pb-8 flex items-center justify-between">
+          <h2 className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#25231F]/70">
             OUR COLLECTIONS
           </h2>
-          <span className="text-[11px] tracking-[0.12em] text-[#171717]/50 hidden sm:inline">
+          <span className="text-[11px] tracking-[0.12em] text-[#25231F]/50 hidden sm:inline">
             22K Gold · Bridal Heritage · Fine Diamonds
           </span>
         </div>
@@ -51,10 +51,10 @@ export function CollectionsSection({
                       onSelectCollection(slug);
                     }
                   }}
-                  className="group relative bg-white rounded-[24px] border border-[#E8E8E5] overflow-hidden cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.06)] transition-shadow duration-300"
+                  className="group relative bg-white rounded-[24px] border border-[#E4E0D8] overflow-hidden cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.06)] transition-shadow duration-300"
                 >
                   {/* Large jewellery photography with hover zoom + center dark circular VIEW button */}
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#EAEAE6]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#EFECE5]">
                     <img
                       src={item.imageUrl}
                       alt={item.name}
@@ -62,7 +62,7 @@ export function CollectionsSection({
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-center justify-center">
-                      <span className="w-16 h-16 rounded-full bg-[#171717] text-white text-[10px] font-medium tracking-[0.2em] uppercase flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-lg">
+                      <span className="w-16 h-16 rounded-full bg-[#25231F] text-white text-[10px] font-medium tracking-[0.2em] uppercase flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-lg">
                         VIEW
                       </span>
                     </div>
@@ -74,7 +74,7 @@ export function CollectionsSection({
                           onEditCollection(item.id);
                         }}
                         aria-label={`Edit ${item.name}`}
-                        className="absolute top-3.5 right-3.5 h-8 px-3 rounded-full bg-white/95 text-[#171717] text-[11px] font-medium flex items-center gap-1 shadow-sm hover:bg-[#C5A15A] hover:text-white transition-colors z-10 cursor-pointer"
+                        className="absolute top-3.5 right-3.5 h-8 px-3 rounded-full bg-white/95 text-[#25231F] text-[11px] font-medium flex items-center gap-1 shadow-sm hover:bg-[#C6A15B] hover:text-white transition-colors z-10 cursor-pointer"
                       >
                         <Pencil className="w-3 h-3" />
                         Edit
@@ -85,19 +85,19 @@ export function CollectionsSection({
                   {/* Card body */}
                   <div className="p-6 flex items-end justify-between gap-4">
                     <div>
-                      <h3 className="font-serif text-2xl text-[#171717] leading-tight">
+                      <h3 className="font-serif text-2xl text-[#25231F] leading-tight">
                         {item.name}
                       </h3>
-                      <p className="text-xs text-[#171717]/65 mt-1.5 line-clamp-2">
+                      <p className="text-xs text-[#25231F]/65 mt-1.5 line-clamp-2">
                         {item.description}
                       </p>
-                      <p className="text-xs font-mono tabular-nums text-[#C5A15A] mt-3">
+                      <p className="text-xs font-mono tabular-nums text-[#C6A15B] mt-3">
                         {item.startingPriceLabel}
                       </p>
                     </div>
                     <span
                       aria-hidden="true"
-                      className="w-10 h-10 rounded-full border border-[#E8E8E5] flex items-center justify-center shrink-0 text-[#171717] group-hover:bg-[#171717] group-hover:text-white group-hover:border-[#171717] transition-colors"
+                      className="w-10 h-10 rounded-full border border-[#E4E0D8] flex items-center justify-center shrink-0 text-[#25231F] group-hover:bg-[#25231F] group-hover:text-white group-hover:border-[#25231F] transition-colors"
                     >
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
@@ -109,7 +109,7 @@ export function CollectionsSection({
                   <button
                     type="button"
                     onClick={() => onSelectCollection(slug)}
-                    className="text-xs font-medium tracking-[0.1em] uppercase text-[#171717]/80 hover:text-[#171717] transition-colors cursor-pointer"
+                    className="text-xs font-medium tracking-[0.1em] uppercase text-[#25231F]/80 hover:text-[#25231F] transition-colors cursor-pointer"
                   >
                     {item.name}
                   </button>
@@ -117,7 +117,7 @@ export function CollectionsSection({
                     type="button"
                     onClick={() => onSelectCollection(slug)}
                     aria-label={`Browse ${item.name}`}
-                    className="w-8 h-8 rounded-full border border-[#E8E8E5] bg-white flex items-center justify-center text-[#171717]/75 hover:bg-[#171717] hover:text-white transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#E4E0D8] bg-white flex items-center justify-center text-[#25231F]/75 hover:bg-[#25231F] hover:text-white transition-colors cursor-pointer"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" strokeWidth={1.6} />
                   </button>

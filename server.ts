@@ -68,6 +68,51 @@ async function startServer() {
     res.json({status: 'ok'});
   });
 
+  /**
+   * Newsletter subscriptions.
+   * Append-only JSONL log kept alongside the server (no Firebase schema or rules
+   * change required). Duplicate addresses are ignored.
+   */
+  const newsletterDir = path.join(__dirname, 'data');
+  const newsletterFile = path.join(newsletterDir, 'newsletter.jsonl');
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+  app.post('/api/newsletter', async (req: Request, res: Response) => {
+    const raw = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    if (!EMAIL_PATTERN.test(raw) || raw.length > 160) {
+      res.status(400).json({ok: false, message: 'Please enter a valid email address.'});
+      return;
+    }
+
+    try {
+      await fs.promises.mkdir(newsletterDir, {recursive: true});
+      let alreadySubscribed = false;
+      try {
+        const existing = await fs.promises.readFile(newsletterFile, 'utf8');
+        alreadySubscribed = existing.includes(JSON.stringify({email: raw}).slice(1, -1));
+      } catch {
+        // No log file yet.
+      }
+
+      if (!alreadySubscribed) {
+        await fs.promises.appendFile(
+          newsletterFile,
+          `${JSON.stringify({email: raw, subscribedAt: new Date().toISOString(), source: 'website'})}\n`,
+          'utf8'
+        );
+      }
+
+      res.json({
+        ok: true,
+        message: alreadySubscribed
+          ? 'You are already on the list — the next letter will reach you.'
+          : 'You are on the list. Notes from the atelier arrive once a month.',
+      });
+    } catch {
+      res.status(500).json({ok: false, message: 'We could not save that just now. Please try again.'});
+    }
+  });
+
   interface CachedGoldRates {
     expiresAt: number;
     payload: {
@@ -286,6 +331,9 @@ async function startServer() {
       const vite = await createViteServer({
         server: {
           middlewareMode: true,
+          // The preview environment proxies each port through a dynamic
+          // {port}-{sandbox}.e2b.app host, so Vite's host allowlist is disabled here.
+          allowedHosts: true as const,
           ...(disableHmr ? {hmr: false, ws: false} : {}),
         },
         appType: 'spa',

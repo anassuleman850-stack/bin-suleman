@@ -47,6 +47,10 @@ export function CollectionsPage({
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
+    const query = params.get('q');
+    if (query !== null && query !== searchQuery) {
+      onSearchQueryChange(query);
+    }
     const cat = params.get('category') as ProductCategory | null;
     if (
       cat &&
@@ -56,6 +60,7 @@ export function CollectionsPage({
     } else if (!cat) {
       setSelectedCategory('all');
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, collectionSlug]);
 
   const collectionMeta = collections.find((c) => c.slug === activeCollection);
@@ -97,15 +102,15 @@ export function CollectionsPage({
     <div className="pt-24 pb-16 px-4 sm:px-8">
       <div className="max-w-[1360px] mx-auto space-y-8">
         {/* Editorial Collection Header */}
-        <div className="bg-white rounded-[28px] border border-[#E8E8E5] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#C5A15A]">
+            <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#C6A15B]">
               ASHRAF JEWELLERS · CATALOGUE
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#171717] mt-2">
+            <h1 className="font-serif text-4xl sm:text-5xl text-[#25231F] mt-2">
               {collectionMeta ? collectionMeta.name : 'All Fine Collections'}
             </h1>
-            <p className="text-sm text-[#171717]/70 mt-3 leading-relaxed">
+            <p className="text-sm text-[#25231F]/70 mt-3 leading-relaxed">
               {collectionMeta
                 ? collectionMeta.description
                 : 'Explore architectural 22K gold jewellery, bespoke bridal heritage sets, and certified 18K natural diamond pieces.'}
@@ -113,7 +118,7 @@ export function CollectionsPage({
           </div>
 
           <div className="flex flex-col sm:items-end gap-3">
-            <div className="text-xs font-mono tabular-nums text-[#171717]/65">
+            <div className="text-xs font-mono tabular-nums text-[#25231F]/65">
               24K: {formatCurrency(settings.rate24k, settings.currency)}/g · 22K:{' '}
               {formatCurrency(settings.rate22k, settings.currency)}/g · 18K:{' '}
               {formatCurrency(settings.rate18k, settings.currency)}/g
@@ -122,7 +127,7 @@ export function CollectionsPage({
               <button
                 type="button"
                 onClick={() => onEditCollection(collectionMeta.id)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C5A15A]/50 text-[#C5A15A] text-[11px] font-medium tracking-[0.12em] uppercase hover:bg-[#C5A15A] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C6A15B]/50 text-[#C6A15B] text-[11px] font-medium tracking-[0.12em] uppercase hover:bg-[#C6A15B] hover:text-white transition-colors cursor-pointer"
               >
                 <Pencil className="w-3 h-3" />
                 Edit Collection
@@ -132,7 +137,7 @@ export function CollectionsPage({
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E8E8E5] pb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E4E0D8] pb-6">
           <div className="flex flex-wrap items-center gap-2">
             {(['all', 'gold', 'bridal', 'diamond'] as const).map((col) => (
               <button
@@ -141,8 +146,8 @@ export function CollectionsPage({
                 onClick={() => onNavigate(col === 'all' ? '/collections' : `/collections/${col}`)}
                 className={`px-4 py-2 rounded-full text-[11px] font-medium tracking-[0.14em] uppercase transition-colors cursor-pointer ${
                   activeCollection === col
-                    ? 'bg-[#171717] text-white'
-                    : 'bg-white border border-[#E8E8E5] text-[#171717]/75 hover:border-[#171717]'
+                    ? 'bg-[#25231F] text-white'
+                    : 'bg-white border border-[#E4E0D8] text-[#25231F]/75 hover:border-[#25231F]'
                 }`}
               >
                 {col === 'all' ? 'All Collections' : col}
@@ -152,23 +157,23 @@ export function CollectionsPage({
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#171717]/45 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#25231F]/45 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
                 placeholder="Search piece, SKU, purity..."
-                className="h-10 pl-9 pr-4 rounded-full bg-white border border-[#E8E8E5] text-xs text-[#171717] placeholder:text-[#171717]/40 focus:outline-none focus:border-[#171717] w-56"
+                className="h-10 pl-9 pr-4 rounded-full bg-white border border-[#E4E0D8] text-xs text-[#25231F] placeholder:text-[#25231F]/40 focus:outline-none focus:border-[#25231F] w-56"
               />
             </div>
 
-            <div className="flex items-center gap-2 bg-white border border-[#E8E8E5] rounded-full px-3 h-10">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#171717]/50" />
+            <div className="flex items-center gap-2 bg-white border border-[#E4E0D8] rounded-full px-3 h-10">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#25231F]/50" />
               <select
                 value={availabilityFilter}
                 onChange={(e) => setAvailabilityFilter(e.target.value as AvailabilityStatus | 'all')}
                 aria-label="Availability filter"
-                className="text-xs bg-transparent text-[#171717] focus:outline-none cursor-pointer"
+                className="text-xs bg-transparent text-[#25231F] focus:outline-none cursor-pointer"
               >
                 <option value="all">All Availability</option>
                 <option value="in_stock">In Stock</option>
@@ -180,7 +185,7 @@ export function CollectionsPage({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'featured' | 'price_asc' | 'price_desc')}
               aria-label="Sort products"
-              className="h-10 px-4 rounded-full bg-white border border-[#E8E8E5] text-xs text-[#171717] focus:outline-none cursor-pointer"
+              className="h-10 px-4 rounded-full bg-white border border-[#E4E0D8] text-xs text-[#25231F] focus:outline-none cursor-pointer"
             >
               <option value="featured">Curated Order</option>
               <option value="price_asc">Price: Low to High</option>
@@ -198,8 +203,8 @@ export function CollectionsPage({
               onClick={() => setSelectedCategory(cat.value)}
               className={`px-3.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                 selectedCategory === cat.value
-                  ? 'bg-[#C5A15A] text-white'
-                  : 'bg-white/70 border border-[#E8E8E5] text-[#171717]/70 hover:text-[#171717]'
+                  ? 'bg-[#C6A15B] text-white'
+                  : 'bg-white/70 border border-[#E4E0D8] text-[#25231F]/70 hover:text-[#25231F]'
               }`}
             >
               {cat.label}
@@ -209,9 +214,9 @@ export function CollectionsPage({
 
         {/* Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-12 text-center">
-            <p className="font-serif text-2xl text-[#171717]">No pieces match your selection</p>
-            <p className="text-xs text-[#171717]/60 mt-2">
+          <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-12 text-center">
+            <p className="font-serif text-2xl text-[#25231F]">No pieces match your selection</p>
+            <p className="text-xs text-[#25231F]/60 mt-2">
               Reset filters or browse all collections.
             </p>
             <button
@@ -222,7 +227,7 @@ export function CollectionsPage({
                 setAvailabilityFilter('all');
                 onSearchQueryChange('');
               }}
-              className="mt-5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-xs uppercase tracking-wider cursor-pointer"
+              className="mt-5 px-5 py-2.5 rounded-full bg-[#25231F] text-white text-xs uppercase tracking-wider cursor-pointer"
             >
               Reset Filters
             </button>
@@ -235,11 +240,11 @@ export function CollectionsPage({
               return (
                 <div
                   key={product.id}
-                  className="group bg-white rounded-[24px] border border-[#E8E8E5] overflow-hidden flex flex-col hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-shadow"
+                  className="group bg-white rounded-[24px] border border-[#E4E0D8] overflow-hidden flex flex-col hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-shadow"
                 >
                   <div
                     onClick={() => onNavigate(`/product/${product.slug}`)}
-                    className="relative aspect-[4/3] bg-[#EAEAE6] overflow-hidden cursor-pointer"
+                    className="relative aspect-[4/3] bg-[#EFECE5] overflow-hidden cursor-pointer"
                   >
                     <img
                       src={product.images[0]}
@@ -256,7 +261,7 @@ export function CollectionsPage({
                             onEditProduct(product.id);
                           }}
                           aria-label={`Edit ${product.name}`}
-                          className="h-9 px-3 rounded-full bg-white/95 text-[#171717] text-[11px] font-medium flex items-center gap-1 shadow-sm hover:bg-[#C5A15A] hover:text-white transition-colors cursor-pointer"
+                          className="h-9 px-3 rounded-full bg-white/95 text-[#25231F] text-[11px] font-medium flex items-center gap-1 shadow-sm hover:bg-[#C6A15B] hover:text-white transition-colors cursor-pointer"
                         >
                           <Pencil className="w-3 h-3" />
                           Edit
@@ -271,8 +276,8 @@ export function CollectionsPage({
                         aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
                         className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                           saved
-                            ? 'bg-[#171717] text-[#C5A15A]'
-                            : 'bg-white/90 text-[#171717]/75 hover:bg-[#171717] hover:text-white'
+                            ? 'bg-[#25231F] text-[#C6A15B]'
+                            : 'bg-white/90 text-[#25231F]/75 hover:bg-[#25231F] hover:text-white'
                         }`}
                       >
                         <Heart className="w-4 h-4" fill={saved ? 'currentColor' : 'none'} />
@@ -282,7 +287,7 @@ export function CollectionsPage({
 
                   <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                     <div>
-                      <div className="flex items-center gap-2 text-[11px] text-[#171717]/55 uppercase tracking-[0.12em]">
+                      <div className="flex items-center gap-2 text-[11px] text-[#25231F]/55 uppercase tracking-[0.12em]">
                         <span>{product.purity}</span>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono tabular-nums">
@@ -300,13 +305,13 @@ export function CollectionsPage({
 
                       <h2
                         onClick={() => onNavigate(`/product/${product.slug}`)}
-                        className="font-serif text-xl text-[#171717] mt-2 cursor-pointer hover:text-[#C5A15A] transition-colors"
+                        className="font-serif text-xl text-[#25231F] mt-2 cursor-pointer hover:text-[#C6A15B] transition-colors"
                       >
                         {product.name}
                       </h2>
                       {(product.ratingCount ?? product.reviews?.length ?? 0) > 0 && (
-                        <div className="flex items-center gap-1.5 text-[11px] text-[#171717]/65 mt-1.5">
-                          <Star className="w-3 h-3 text-[#C5A15A]" fill="currentColor" />
+                        <div className="flex items-center gap-1.5 text-[11px] text-[#25231F]/65 mt-1.5">
+                          <Star className="w-3 h-3 text-[#C6A15B]" fill="currentColor" />
                           <span className="font-mono tabular-nums font-medium">
                             {(product.ratingAverage ?? 5).toFixed(1)}
                           </span>
@@ -317,8 +322,8 @@ export function CollectionsPage({
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-[#E8E8E5]">
-                      <span className="font-mono tabular-nums text-sm font-medium text-[#171717]">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#E4E0D8]">
+                      <span className="font-mono tabular-nums text-sm font-medium text-[#25231F]">
                         {formatCurrency(breakdown.finalPrice, settings.currency)}
                       </span>
 
@@ -326,7 +331,7 @@ export function CollectionsPage({
                         <button
                           type="button"
                           onClick={() => onNavigate(`/product/${product.slug}`)}
-                          className="px-4 py-2 rounded-full border border-[#E8E8E5] text-[10px] font-medium tracking-[0.14em] uppercase hover:border-[#171717] transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-full border border-[#E4E0D8] text-[10px] font-medium tracking-[0.14em] uppercase hover:border-[#25231F] transition-colors cursor-pointer"
                         >
                           Inquire
                         </button>
@@ -335,7 +340,7 @@ export function CollectionsPage({
                           type="button"
                           onClick={() => addToCart(product, 1)}
                           aria-label={`Add ${product.name} to bag`}
-                          className="w-9 h-9 rounded-full bg-[#171717] text-white flex items-center justify-center hover:bg-[#C5A15A] transition-colors cursor-pointer"
+                          className="w-9 h-9 rounded-full bg-[#25231F] text-white flex items-center justify-center hover:bg-[#C6A15B] transition-colors cursor-pointer"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                         </button>

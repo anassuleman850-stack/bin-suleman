@@ -74,7 +74,7 @@ export function ProductDetailPage({
         <button
           type="button"
           onClick={() => onNavigate('/collections')}
-          className="mt-4 px-6 py-2.5 rounded-full bg-[#171717] text-white text-xs uppercase tracking-wider cursor-pointer"
+          className="mt-4 px-6 py-2.5 rounded-full bg-[#25231F] text-white text-xs uppercase tracking-wider cursor-pointer"
         >
           Back to Collections
         </button>
@@ -209,7 +209,7 @@ export function ProductDetailPage({
           <button
             type="button"
             onClick={() => onNavigate(`/collections/${product.collectionSlug}`)}
-            className="inline-flex items-center gap-2 text-xs text-[#171717]/75 hover:text-[#171717] cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs text-[#25231F]/75 hover:text-[#25231F] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to {product.collectionSlug} Collection
@@ -219,7 +219,7 @@ export function ProductDetailPage({
             <button
               type="button"
               onClick={() => onEditProduct(product.id)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#C5A15A]/50 text-[#C5A15A] text-[11px] font-medium tracking-[0.12em] uppercase hover:bg-[#C5A15A] hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#C6A15B]/50 text-[#C6A15B] text-[11px] font-medium tracking-[0.12em] uppercase hover:bg-[#C6A15B] hover:text-white transition-colors cursor-pointer"
             >
               <Pencil className="w-3 h-3" />
               Edit Piece in Admin
@@ -230,7 +230,7 @@ export function ProductDetailPage({
         {/* Main 2-Column Product Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Sticky Gallery Left */}
-          <div className="lg:col-span-6 lg:sticky lg:top-24 bg-white rounded-[28px] border border-[#E8E8E5] p-5 sm:p-7 space-y-4">
+          <div className="lg:col-span-6 lg:sticky lg:top-24 bg-white rounded-[28px] border border-[#E4E0D8] p-5 sm:p-7 space-y-4">
             <div
               onClick={() => setIsZoomed((z) => !z)}
               onMouseMove={(e) => {
@@ -240,7 +240,7 @@ export function ProductDetailPage({
                 const y = ((e.clientY - rect.top) / rect.height) * 100;
                 setZoomOrigin({x, y});
               }}
-              className={`relative aspect-[4/3] lg:aspect-square rounded-[20px] overflow-hidden bg-[#EAEAE6] ${
+              className={`relative aspect-[4/3] lg:aspect-square rounded-[20px] overflow-hidden bg-[#EFECE5] ${
                 isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
               }`}
             >
@@ -262,7 +262,7 @@ export function ProductDetailPage({
                   setIsZoomed((z) => !z);
                 }}
                 aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
-                className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-[#171717] flex items-center justify-center shadow-sm cursor-pointer"
+                className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-[#25231F] flex items-center justify-center shadow-sm cursor-pointer"
               >
                 {isZoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
               </button>
@@ -280,8 +280,8 @@ export function ProductDetailPage({
                     }}
                     className={`w-16 h-16 rounded-xl overflow-hidden border transition-all shrink-0 cursor-pointer ${
                       i === activeImageIdx
-                        ? 'border-[#171717] ring-1 ring-[#171717]'
-                        : 'border-[#E8E8E5] opacity-70 hover:opacity-100'
+                        ? 'border-[#25231F] ring-1 ring-[#25231F]'
+                        : 'border-[#E4E0D8] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -299,15 +299,15 @@ export function ProductDetailPage({
           {/* Contiguous Purchase Module Right */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <p className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#171717]/55">
+              <p className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#25231F]/55">
                 {product.sku} · {product.collectionSlug} Collection
               </p>
-              <h1 className="font-serif text-4xl sm:text-5xl text-[#171717] mt-2 leading-tight">
+              <h1 className="font-serif text-4xl sm:text-5xl text-[#25231F] mt-2 leading-tight">
                 {product.name}
               </h1>
               {reviewCount > 0 && (
-                <div className="mt-2.5 flex items-center gap-2 text-xs text-[#171717]/75">
-                  <div className="flex items-center gap-0.5 text-[#C5A15A]">
+                <div className="mt-2.5 flex items-center gap-2 text-xs text-[#25231F]/75">
+                  <div className="flex items-center gap-0.5 text-[#C6A15B]">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <Star
                         key={n}
@@ -319,16 +319,16 @@ export function ProductDetailPage({
                   <span className="font-mono tabular-nums font-medium">
                     {averageRating.toFixed(1)}
                   </span>
-                  <span className="text-[#171717]/50">
+                  <span className="text-[#25231F]/50">
                     ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
                   </span>
                 </div>
               )}
               <div className="mt-4 flex items-baseline justify-between gap-4">
-                <p className="font-mono tabular-nums text-2xl font-medium text-[#171717]">
+                <p className="font-mono tabular-nums text-2xl font-medium text-[#25231F]">
                   {formatCurrency(breakdown.finalPrice, settings.currency)}
                 </p>
-                <span className="text-xs text-[#171717]/65">
+                <span className="text-xs text-[#25231F]/65">
                   {product.availability === 'in_stock'
                     ? `In Stock (${product.stockCount} available)`
                     : product.availability === 'made_to_order'
@@ -336,26 +336,26 @@ export function ProductDetailPage({
                       : 'Currently Unavailable'}
                 </span>
               </div>
-              <p className="text-sm text-[#171717]/75 mt-4 leading-relaxed">
+              <p className="text-sm text-[#25231F]/75 mt-4 leading-relaxed">
                 {product.description}
               </p>
             </div>
 
             {/* Gold Price Breakdown */}
-            <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6">
+            <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#C5A15A]">
+                <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#C6A15B]">
                   Gold &amp; Valuation Breakdown
                 </span>
-                <span className="text-[10px] font-mono text-[#171717]/50">{product.purity}</span>
+                <span className="text-[10px] font-mono text-[#25231F]/50">{product.purity}</span>
               </div>
               <dl className="space-y-2.5 text-xs">
                 <div className="flex justify-between">
-                  <dt className="text-[#171717]/60">Net Weight</dt>
+                  <dt className="text-[#25231F]/60">Net Weight</dt>
                   <dd className="font-mono tabular-nums">{product.weightGrams.toFixed(2)} g</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#171717]/60">Atelier Gold Rate ({product.purity})</dt>
+                  <dt className="text-[#25231F]/60">Atelier Gold Rate ({product.purity})</dt>
                   <dd className="font-mono tabular-nums">
                     {formatCurrency(breakdown.ratePerGram, settings.currency)}/g
                   </dd>
@@ -363,20 +363,20 @@ export function ProductDetailPage({
                 {!breakdown.isPriceOnRequest && product.fixedPriceOverride === 0 && (
                   <>
                     <div className="flex justify-between">
-                      <dt className="text-[#171717]/60">Gold Value</dt>
+                      <dt className="text-[#25231F]/60">Gold Value</dt>
                       <dd className="font-mono tabular-nums">
                         {formatCurrency(breakdown.goldValue, settings.currency)}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-[#171717]/60">Making Charges</dt>
+                      <dt className="text-[#25231F]/60">Making Charges</dt>
                       <dd className="font-mono tabular-nums">
                         {formatCurrency(breakdown.makingCharges, settings.currency)}
                       </dd>
                     </div>
                     {breakdown.stoneCharges > 0 && (
                       <div className="flex justify-between">
-                        <dt className="text-[#171717]/60">Diamond / Stone Charges</dt>
+                        <dt className="text-[#25231F]/60">Diamond / Stone Charges</dt>
                         <dd className="font-mono tabular-nums">
                           {formatCurrency(breakdown.stoneCharges, settings.currency)}
                         </dd>
@@ -385,27 +385,27 @@ export function ProductDetailPage({
                   </>
                 )}
               </dl>
-              <p className="text-[10px] text-[#171717]/45 mt-3 pt-3 border-t border-[#E8E8E5]">
+              <p className="text-[10px] text-[#25231F]/45 mt-3 pt-3 border-t border-[#E4E0D8]">
                 {settings.rateSourceNote}
               </p>
             </div>
 
             {/* Specifications */}
             <div className="grid grid-cols-3 gap-3 text-xs">
-              <div className="bg-white rounded-2xl border border-[#E8E8E5] p-4">
-                <span className="text-[10px] uppercase tracking-[0.12em] text-[#171717]/50 block">
+              <div className="bg-white rounded-2xl border border-[#E4E0D8] p-4">
+                <span className="text-[10px] uppercase tracking-[0.12em] text-[#25231F]/50 block">
                   Craftsmanship
                 </span>
                 <span className="font-medium mt-1 block">{product.craftsmanship}</span>
               </div>
-              <div className="bg-white rounded-2xl border border-[#E8E8E5] p-4">
-                <span className="text-[10px] uppercase tracking-[0.12em] text-[#171717]/50 block">
+              <div className="bg-white rounded-2xl border border-[#E4E0D8] p-4">
+                <span className="text-[10px] uppercase tracking-[0.12em] text-[#25231F]/50 block">
                   Finish
                 </span>
                 <span className="font-medium mt-1 block">{product.finish}</span>
               </div>
-              <div className="bg-white rounded-2xl border border-[#E8E8E5] p-4">
-                <span className="text-[10px] uppercase tracking-[0.12em] text-[#171717]/50 block">
+              <div className="bg-white rounded-2xl border border-[#E4E0D8] p-4">
+                <span className="text-[10px] uppercase tracking-[0.12em] text-[#25231F]/50 block">
                   Hallmark
                 </span>
                 <span className="font-medium mt-1 block">{product.hallmark}</span>
@@ -424,7 +424,7 @@ export function ProductDetailPage({
                         setAddedFeedback(true);
                         setTimeout(() => setAddedFeedback(false), 1800);
                       }}
-                      className="flex-1 min-w-[180px] h-12 px-6 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C5A15A] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="flex-1 min-w-[180px] h-12 px-6 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       {addedFeedback ? 'Added to Bag' : 'Add to Bag'}
@@ -432,7 +432,7 @@ export function ProductDetailPage({
                     <button
                       type="button"
                       onClick={() => onBuyNow(product)}
-                      className="h-12 px-7 rounded-full bg-white border border-[#171717] text-[#171717] text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#171717] hover:text-white transition-colors cursor-pointer"
+                      className="h-12 px-7 rounded-full bg-white border border-[#25231F] text-[#25231F] text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#25231F] hover:text-white transition-colors cursor-pointer"
                     >
                       Buy Now
                     </button>
@@ -442,7 +442,7 @@ export function ProductDetailPage({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 h-12 px-6 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C5A15A] transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 h-12 px-6 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Request Custom Quotation via WhatsApp
@@ -455,8 +455,8 @@ export function ProductDetailPage({
                   aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
                   className={`w-12 h-12 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                     isSaved
-                      ? 'bg-[#171717] border-[#171717] text-[#C5A15A]'
-                      : 'bg-white border-[#E8E8E5] text-[#171717] hover:border-[#171717]'
+                      ? 'bg-[#25231F] border-[#25231F] text-[#C6A15B]'
+                      : 'bg-white border-[#E4E0D8] text-[#25231F] hover:border-[#25231F]'
                   }`}
                 >
                   <Heart className="w-4 h-4" fill={isSaved ? 'currentColor' : 'none'} />
@@ -468,9 +468,9 @@ export function ProductDetailPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-5 rounded-full border border-[#E8E8E5] bg-white text-[#171717]/80 text-xs flex items-center justify-center gap-2 hover:border-[#171717] transition-colors"
+                  className="h-11 px-5 rounded-full border border-[#E4E0D8] bg-white text-[#25231F]/80 text-xs flex items-center justify-center gap-2 hover:border-[#25231F] transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#C5A15A]" />
+                  <MessageCircle className="w-3.5 h-3.5 text-[#C6A15B]" />
                   Order or Customize on WhatsApp
                 </a>
               )}
@@ -479,19 +479,19 @@ export function ProductDetailPage({
         </div>
 
         {/* Customer Reviews & Star Ratings */}
-        <section className="pt-10 border-t border-[#E8E8E5] space-y-6">
+        <section className="pt-10 border-t border-[#E4E0D8] space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#C5A15A]">
+              <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#C6A15B]">
                 CLIENT IMPRESSIONS
               </p>
-              <h2 className="font-serif text-3xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl text-[#25231F] mt-1">
                 Reviews &amp; Ratings
               </h2>
             </div>
 
-            <div className="bg-white rounded-full border border-[#E8E8E5] px-5 py-2.5 flex items-center gap-3 text-xs">
-              <div className="flex items-center gap-0.5 text-[#C5A15A]">
+            <div className="bg-white rounded-full border border-[#E4E0D8] px-5 py-2.5 flex items-center gap-3 text-xs">
+              <div className="flex items-center gap-0.5 text-[#C6A15B]">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <Star
                     key={n}
@@ -500,10 +500,10 @@ export function ProductDetailPage({
                   />
                 ))}
               </div>
-              <span className="font-mono tabular-nums font-medium text-[#171717]">
+              <span className="font-mono tabular-nums font-medium text-[#25231F]">
                 {reviewCount > 0 ? `${averageRating.toFixed(1)} / 5.0` : 'No ratings yet'}
               </span>
-              <span className="text-[#171717]/50">
+              <span className="text-[#25231F]/50">
                 ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
               </span>
             </div>
@@ -511,12 +511,12 @@ export function ProductDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Write a Review Card */}
-            <div className="lg:col-span-5 bg-white rounded-[24px] border border-[#E8E8E5] p-6 space-y-4">
-              <h3 className="font-serif text-2xl text-[#171717]">Share Your Experience</h3>
+            <div className="lg:col-span-5 bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-4">
+              <h3 className="font-serif text-2xl text-[#25231F]">Share Your Experience</h3>
 
               {!user ? (
                 <div className="space-y-4">
-                  <p className="text-xs text-[#171717]/65 leading-relaxed">
+                  <p className="text-xs text-[#25231F]/65 leading-relaxed">
                     Sign in with your Google account to rate this piece and share feedback with
                     fellow Ashraf Jewellers clients.
                   </p>
@@ -528,20 +528,20 @@ export function ProductDetailPage({
                   <button
                     type="button"
                     onClick={() => void signInWithGoogle()}
-                    className="px-6 py-2.5 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C5A15A] transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
                   >
                     Sign in with Google
                   </button>
                 </div>
               ) : hasUserReviewed ? (
-                <p className="text-xs text-[#171717]/70 bg-[#F5F5F3] rounded-2xl p-4 leading-relaxed">
+                <p className="text-xs text-[#25231F]/70 bg-[#F8F6F1] rounded-2xl p-4 leading-relaxed">
                   Thank you, {user.displayName || 'valued client'}. You have already submitted a
                   review for {product.name}.
                 </p>
               ) : (
                 <form onSubmit={(e) => void handleSubmitReview(e)} className="space-y-4">
                   <div>
-                    <label className="text-[10px] uppercase tracking-[0.14em] text-[#171717]/55 block mb-2">
+                    <label className="text-[10px] uppercase tracking-[0.14em] text-[#25231F]/55 block mb-2">
                       Your Star Rating
                     </label>
                     <div className="flex items-center gap-1.5">
@@ -555,20 +555,20 @@ export function ProductDetailPage({
                             onMouseEnter={() => setHoverRating(star)}
                             onMouseLeave={() => setHoverRating(null)}
                             aria-label={`Rate ${star} out of 5 stars`}
-                            className="p-1 text-[#C5A15A] transition-transform hover:scale-110 cursor-pointer"
+                            className="p-1 text-[#C6A15B] transition-transform hover:scale-110 cursor-pointer"
                           >
                             <Star className="w-5 h-5" fill={active ? 'currentColor' : 'none'} />
                           </button>
                         );
                       })}
-                      <span className="ml-2 font-mono text-xs text-[#171717]/65">
+                      <span className="ml-2 font-mono text-xs text-[#25231F]/65">
                         {hoverRating ?? reviewRating} / 5
                       </span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[10px] uppercase tracking-[0.14em] text-[#171717]/55 block mb-1.5">
+                    <label className="text-[10px] uppercase tracking-[0.14em] text-[#25231F]/55 block mb-1.5">
                       Your Comment *
                     </label>
                     <textarea
@@ -578,7 +578,7 @@ export function ProductDetailPage({
                       value={reviewComment}
                       onChange={(e) => setReviewComment(e.target.value)}
                       placeholder="Describe the craftsmanship, finish, weight, or gifting experience..."
-                      className="w-full p-3.5 rounded-2xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                      className="w-full p-3.5 rounded-2xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                     />
                   </div>
 
@@ -586,7 +586,7 @@ export function ProductDetailPage({
                     <p
                       className={`text-xs rounded-xl px-3 py-2 ${
                         reviewMessage.type === 'ok'
-                          ? 'bg-[#F5F5F3] text-[#8A6A2B]'
+                          ? 'bg-[#F8F6F1] text-[#8A6A2B]'
                           : 'bg-red-50 text-red-700 border border-red-200'
                       }`}
                     >
@@ -597,7 +597,7 @@ export function ProductDetailPage({
                   <button
                     type="submit"
                     disabled={submittingReview}
-                    className="px-6 py-2.5 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C5A15A] disabled:opacity-50 transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     {submittingReview ? 'Submitting...' : 'Submit Review'}
                   </button>
@@ -608,7 +608,7 @@ export function ProductDetailPage({
             {/* Published Reviews List */}
             <div className="lg:col-span-7 space-y-3">
               {sortedReviews.length === 0 ? (
-                <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-8 text-center text-xs text-[#171717]/55">
+                <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-8 text-center text-xs text-[#25231F]/55">
                   No client reviews yet for this creation. Be the first to share your rating and
                   impressions.
                 </div>
@@ -616,12 +616,12 @@ export function ProductDetailPage({
                 sortedReviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="bg-white rounded-[22px] border border-[#E8E8E5] p-5 space-y-2.5"
+                    className="bg-white rounded-[22px] border border-[#E4E0D8] p-5 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <span className="font-medium text-xs text-[#171717]">{rev.userName}</span>
-                        <div className="flex items-center gap-0.5 text-[#C5A15A]">
+                        <span className="font-medium text-xs text-[#25231F]">{rev.userName}</span>
+                        <div className="flex items-center gap-0.5 text-[#C6A15B]">
                           {[1, 2, 3, 4, 5].map((n) => (
                             <Star
                               key={n}
@@ -633,7 +633,7 @@ export function ProductDetailPage({
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-[11px] text-[#171717]/45">
+                        <span className="font-mono text-[11px] text-[#25231F]/45">
                           {rev.createdAt.slice(0, 10)}
                         </span>
                         {isAdmin && (
@@ -648,7 +648,7 @@ export function ProductDetailPage({
                         )}
                       </div>
                     </div>
-                    <p className="text-xs text-[#171717]/75 leading-relaxed">{rev.comment}</p>
+                    <p className="text-xs text-[#25231F]/75 leading-relaxed">{rev.comment}</p>
                   </div>
                 ))
               )}
@@ -658,8 +658,8 @@ export function ProductDetailPage({
 
         {/* Related Pieces */}
         {related.length > 0 && (
-          <div className="pt-10 border-t border-[#E8E8E5]">
-            <h2 className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#171717]/70 mb-6">
+          <div className="pt-10 border-t border-[#E4E0D8]">
+            <h2 className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#25231F]/70 mb-6">
               COMPANION PIECES
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -673,9 +673,9 @@ export function ProductDetailPage({
                       setIsZoomed(false);
                       onNavigate(`/product/${item.slug}`);
                     }}
-                    className="bg-white rounded-[24px] border border-[#E8E8E5] overflow-hidden cursor-pointer group"
+                    className="bg-white rounded-[24px] border border-[#E4E0D8] overflow-hidden cursor-pointer group"
                   >
-                    <div className="aspect-[4/3] bg-[#EAEAE6] overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#EFECE5] overflow-hidden">
                       <img
                         src={item.images[0]}
                         alt={item.name}
@@ -684,8 +684,8 @@ export function ProductDetailPage({
                       />
                     </div>
                     <div className="p-5 flex items-center justify-between gap-3">
-                      <p className="font-serif text-lg text-[#171717] truncate">{item.name}</p>
-                      <span className="font-mono text-xs text-[#C5A15A] shrink-0">
+                      <p className="font-serif text-lg text-[#25231F] truncate">{item.name}</p>
+                      <span className="font-mono text-xs text-[#C6A15B] shrink-0">
                         {formatCurrency(p, settings.currency)}
                       </span>
                     </div>

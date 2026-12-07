@@ -1,6 +1,14 @@
-import {Menu, Search, ShoppingBag, User as UserIcon, X} from 'lucide-react';
-import {useState} from 'react';
+import {AnimatePresence} from 'motion/react';
+import {Heart, Menu, Search, ShoppingBag, User} from 'lucide-react';
+import {useEffect, useRef, useState} from 'react';
 import {useStore} from '../context/StoreContext';
+import {BrandMark} from './brand/BrandMark';
+import {AnnouncementBar} from './layout/AnnouncementBar';
+import {MegaMenu} from './layout/MegaMenu';
+import {MobileMenu} from './layout/MobileMenu';
+import {SearchOverlay} from './layout/SearchOverlay';
+import {cx} from '../lib/cx';
+import {MEGA_CONTENT, PRIMARY_NAV, type MegaKey} from '../lib/navigation';
 
 interface NavbarProps {
   currentPage: string;
@@ -9,164 +17,246 @@ interface NavbarProps {
   onOpenCart: () => void;
 }
 
+export const HEADER_OFFSET = {mobile: 96, desktop: 120} as const;
+
 export function Navbar({currentPage, currentSlug, onNavigate, onOpenCart}: NavbarProps) {
-  const {cartCount, isAdmin} = useStore();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const {cartCount, wishlistIds} = useStore();
+  const [scrolled, setScrolled] = useState(false);
+  const [openMega, setOpenMega] = useState<MegaKey | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
-  const navLinks = [
-    {label: 'HOME', path: '/', isActive: () => currentPage === 'home'},
-    {
-      label: 'COLLECTIONS',
-      path: '/collections',
-      isActive: () => currentPage === 'collections' && !currentSlug,
-    },
-    {
-      label: 'GOLD',
-      path: '/collections/gold',
-      isActive: () => currentPage === 'collections' && currentSlug === 'gold',
-    },
-    {
-      label: 'BRIDAL',
-      path: '/collections/bridal',
-      isActive: () => currentPage === 'collections' && currentSlug === 'bridal',
-    },
-    {
-      label: 'DIAMOND',
-      path: '/collections/diamond',
-      isActive: () => currentPage === 'collections' && currentSlug === 'diamond',
-    },
-    {label: 'SERVICES', path: '/services', isActive: () => currentPage === 'features'},
-    {label: 'ABOUT US', path: '/about', isActive: () => currentPage === 'about'},
-    {label: 'CONTACT', path: '/contact', isActive: () => currentPage === 'contact'},
-  ];
+  const openTimer = useRef<number | null>(null);
+  const closeTimer = useRef<number | null>(null);
 
-  const handleLink = (path: string) => {
-    setMobileOpen(false);
+  const isHome = currentPage === 'home';
+  const overHero = isHome && !scrolled && openMega === null;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpenMega(null);
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }, [currentPage, currentSlug]);
+
+  useEffect(() => {
+    const locked = menuOpen || searchOpen;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = locked ? 'hidden' : previous;
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [menuOpen, searchOpen]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+      if (event.key === 'Escape') setOpenMega(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (openTimer.current) window.clearTimeout(openTimer.current);
+      if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  const clearTimers = () => {
+    if (openTimer.current) window.clearTimeout(openTimer.current);
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+  };
+
+  const scheduleOpen = (key: MegaKey) => {
+    clearTimers();
+    openTimer.current = window.setTimeout(() => setOpenMega(key), 140);
+  };
+
+  const scheduleClose = () => {
+    clearTimers();
+    closeTimer.current = window.setTimeout(() => setOpenMega(null), 180);
+  };
+
+  const go = (path: string) => {
+    setOpenMega(null);
+    setMenuOpen(false);
     onNavigate(path);
   };
 
+  const tone = overHero ? 'text-ivory' : 'text-charcoal';
+  const activeMega = openMega ? MEGA_CONTENT[openMega] : null;
+
+  const isActive = (id: string) => {
+    if (id === 'bridal') return currentSlug === 'bridal';
+    if (id === 'services') return currentPage === 'features';
+    if (id === 'about') return currentPage === 'about';
+    if (id === 'contact') return currentPage === 'contact';
+    if (id === 'collections') return currentPage === 'collections' && !currentSlug;
+    if (id === 'jewellery') return currentPage === 'collections' && Boolean(currentSlug);
+    return false;
+  };
+
   return (
-    <header className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-8 pointer-events-none">
-      <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-3 pointer-events-auto">
-        {/* Top-left floating rounded brand pill */}
-        <button
-          type="button"
-          onClick={() => handleLink('/')}
-          className="h-11 px-5 rounded-full bg-white/90 backdrop-blur-md border border-[#E8E8E5] shadow-[0_6px_24px_rgba(0,0,0,0.04)] flex items-center whitespace-nowrap shrink-0 hover:border-[#C5A15A]/60 transition-colors cursor-pointer"
-        >
-          <span className="text-base font-light tracking-[-0.03em] text-[#171717]">
-            ashraf<span className="text-[#C5A15A]">.</span>
-          </span>
-        </button>
+    <>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <AnnouncementBar collapsed={scrolled} onNavigate={go} />
 
-        {/* Top-right floating rounded navigation bar */}
-        <div className="h-11 pl-4 xl:pl-6 pr-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#E8E8E5] shadow-[0_6px_24px_rgba(0,0,0,0.04)] flex items-center gap-4 xl:gap-6">
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-5" aria-label="Primary navigation">
-            {navLinks.map((item) => {
-              const active = item.isActive();
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleLink(item.path)}
-                  className={`text-[10.5px] font-medium tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 relative py-1 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:bg-[#C5A15A] after:transition-all after:duration-200 ${
-                    active
-                      ? 'text-[#171717] after:w-full'
-                      : 'text-[#171717]/75 hover:text-[#171717] after:w-0 hover:after:w-full'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => handleLink('/admin')}
-              className={`text-[10.5px] font-medium tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 relative py-1 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:bg-[#C5A15A] after:transition-all after:duration-200 ${
-                currentPage === 'admin'
-                  ? 'text-[#171717] after:w-full'
-                  : isAdmin
-                    ? 'text-[#C5A15A] hover:text-[#171717] after:w-0 hover:after:w-full'
-                    : 'text-[#171717]/65 hover:text-[#171717] after:w-0 hover:after:w-full'
-              }`}
-            >
-              ADMIN
-            </button>
-          </nav>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleLink('/collections')}
-              aria-label="Search collection"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-[#171717]/75 hover:text-[#171717] hover:bg-[#F5F5F3] transition-colors cursor-pointer"
-            >
-              <Search className="w-3.5 h-3.5" strokeWidth={1.6} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleLink('/account')}
-              aria-label="Customer account and orders"
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                currentPage === 'account'
-                  ? 'bg-[#F5F5F3] text-[#171717]'
-                  : 'text-[#171717]/75 hover:text-[#171717] hover:bg-[#F5F5F3]'
-              }`}
-            >
-              <UserIcon className="w-3.5 h-3.5" strokeWidth={1.6} />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenCart}
-              aria-label="Open shopping bag"
-              className="relative w-8 h-8 rounded-full bg-[#171717] text-white flex items-center justify-center hover:bg-[#C5A15A] transition-colors cursor-pointer"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" strokeWidth={1.6} />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#C5A15A] text-white text-[9px] font-mono tabular-nums flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label="Toggle menu"
-              className="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-[#171717] hover:bg-[#F5F5F3] transition-colors cursor-pointer"
-            >
-              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Compact mobile & tablet floating drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden max-w-[1360px] mx-auto mt-2 p-4 rounded-[20px] bg-white/95 backdrop-blur-md border border-[#E8E8E5] shadow-lg pointer-events-auto grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {navLinks.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => handleLink(item.path)}
-              className={`py-2 px-3 rounded-xl text-left text-xs font-medium tracking-[0.14em] ${
-                item.isActive() ? 'bg-[#F5F5F3] text-[#171717]' : 'text-[#171717]/80'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => handleLink('/admin')}
-            className="py-2 px-3 rounded-xl text-left text-xs font-medium tracking-[0.14em] text-[#C5A15A] hover:bg-[#F5F5F3]"
+        <div className="relative">
+          <div
+            className={cx(
+              'border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-500 ease-editorial',
+              overHero
+                ? 'border-transparent bg-gradient-to-b from-charcoal/45 via-charcoal/12 to-transparent'
+                : 'border-hairline bg-ivory/92 shadow-[0_10px_30px_-24px_rgba(37,35,31,0.45)] backdrop-blur-md'
+            )}
           >
-            {isAdmin ? 'ADMIN DASHBOARD' : 'ADMIN LOGIN'}
-          </button>
+            <div
+              className={cx(
+                'container-editorial grid grid-cols-[auto_1fr_auto] items-center gap-3 transition-all duration-500 ease-editorial',
+                scrolled ? 'h-16' : 'h-16 lg:h-[84px]'
+              )}
+            >
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(true)}
+                  aria-label="Open menu"
+                  className={cx('icon-btn -ml-2 xl:hidden', tone)}
+                >
+                  <Menu className="h-5 w-5" strokeWidth={1.4} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('/')}
+                  aria-label="Ashraf Jewellers — home"
+                  className={cx('shrink-0 transition-colors', tone)}
+                >
+                  <BrandMark tone={overHero ? 'light' : 'dark'} size={scrolled ? 'sm' : 'md'} />
+                </button>
+              </div>
+
+              <nav aria-label="Primary" className={cx('hidden items-center justify-center gap-6 xl:flex', tone)}>
+                {PRIMARY_NAV.map((item) => {
+                  const active = isActive(item.id);
+                  const expanded = openMega !== null && item.mega === openMega;
+                  return (
+                    <div
+                      key={item.id}
+                      onMouseEnter={() => (item.mega ? scheduleOpen(item.mega) : scheduleClose())}
+                      onMouseLeave={() => item.mega && scheduleClose()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => go(item.path)}
+                        aria-haspopup={item.mega ? 'true' : undefined}
+                        aria-expanded={item.mega ? expanded : undefined}
+                        className={cx(
+                          'relative py-2 text-[10.5px] font-medium tracking-[0.18em] uppercase transition-colors duration-300',
+                          active || expanded ? 'text-champagne' : 'hover:text-champagne',
+                          overHero && !active && !expanded && 'text-ivory/90'
+                        )}
+                      >
+                        {item.label}
+                        <span
+                          className={cx(
+                            'absolute -bottom-0.5 left-0 h-px bg-champagne transition-all duration-500 ease-editorial',
+                            active || expanded ? 'w-full' : 'w-0'
+                          )}
+                        />
+                      </button>
+                    </div>
+                  );
+                })}
+              </nav>
+
+              <div className={cx('flex items-center justify-end gap-0.5', tone)}>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label="Search"
+                  className="icon-btn"
+                >
+                  <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('/account')}
+                  aria-label="Account"
+                  className="icon-btn hidden sm:inline-flex"
+                >
+                  <User className="h-[18px] w-[18px]" strokeWidth={1.4} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('/account')}
+                  aria-label={`Wishlist${wishlistIds.length > 0 ? `, ${wishlistIds.length} saved` : ''}`}
+                  className="icon-btn relative hidden sm:inline-flex"
+                >
+                  <Heart className="h-[18px] w-[18px]" strokeWidth={1.4} />
+                  {wishlistIds.length > 0 && (
+                    <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-champagne" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenCart}
+                  aria-label={`Shopping bag${cartCount > 0 ? `, ${cartCount} items` : ''}`}
+                  className="icon-btn relative"
+                >
+                  <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.4} />
+                  {cartCount > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne px-1 font-mono text-[9px] tabular-nums text-white">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {openMega && (
+              <div onMouseEnter={clearTimers} onMouseLeave={scheduleClose}>
+                <MegaMenu mega={openMega} onNavigate={go} onClose={() => setOpenMega(null)} />
+              </div>
+            )}
+          </AnimatePresence>
+
+          {activeMega && (
+            <div className="sr-only" aria-live="polite">
+              {activeMega.title} menu open
+            </div>
+          )}
         </div>
-      )}
-    </header>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <MobileMenu
+            onClose={() => setMenuOpen(false)}
+            onNavigate={go}
+            onOpenSearch={() => setSearchOpen(true)}
+            onOpenCart={onOpenCart}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {searchOpen && (
+          <SearchOverlay onClose={() => setSearchOpen(false)} onNavigate={go} />
+        )}
+      </AnimatePresence>
+    </>
   );
 }

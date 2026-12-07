@@ -326,59 +326,59 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
           <button
             type="button"
             onClick={() => onNavigate('/collections')}
-            className="inline-flex items-center gap-2 text-xs text-[#171717]/75 hover:text-[#171717] cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs text-[#25231F]/75 hover:text-[#25231F] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Continue Shopping
           </button>
-          <div className="flex items-center gap-2 text-xs text-[#171717]/65">
-            <Lock className="w-3.5 h-3.5 text-[#C5A15A]" />
+          <div className="flex items-center gap-2 text-xs text-[#25231F]/65">
+            <Lock className="w-3.5 h-3.5 text-[#C6A15B]" />
             Secure Atelier Checkout
           </div>
         </div>
 
         {confirmedOrderNumber ? (
-          <div className="bg-white rounded-[28px] border border-[#E8E8E5] p-10 sm:p-14 text-center max-w-lg mx-auto my-8">
-            <CheckCircle2 className="w-12 h-12 text-[#C5A15A] mx-auto" />
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#171717]/55 mt-4">
+          <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-10 sm:p-14 text-center max-w-lg mx-auto my-8">
+            <CheckCircle2 className="w-12 h-12 text-[#C6A15B] mx-auto" />
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#25231F]/55 mt-4">
               Order Confirmed
             </p>
-            <h1 className="font-serif text-3xl text-[#171717] mt-2">
+            <h1 className="font-serif text-3xl text-[#25231F] mt-2">
               Thank you for choosing Ashraf Jewellers
             </h1>
-            <p className="font-mono tabular-nums text-sm bg-[#F5F5F3] rounded-full px-4 py-2 inline-block mt-4">
+            <p className="font-mono tabular-nums text-sm bg-[#F8F6F1] rounded-full px-4 py-2 inline-block mt-4">
               Tracking ID: {confirmedOrderNumber}
             </p>
-            <p className="text-xs text-[#171717]/65 mt-4 leading-relaxed">
+            <p className="text-xs text-[#25231F]/65 mt-4 leading-relaxed">
               Your order and signed payment record have been saved to your account.
             </p>
             <div className="flex flex-wrap justify-center gap-3 mt-6">
               <button
                 type="button"
                 onClick={() => onNavigate('/account')}
-                className="px-7 py-3 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C5A15A] transition-colors cursor-pointer"
+                className="px-7 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] transition-colors cursor-pointer"
               >
                 Track Order
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/')}
-                className="px-7 py-3 rounded-full border border-[#E8E8E5] text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#171717] transition-colors cursor-pointer"
+                className="px-7 py-3 rounded-full border border-[#E4E0D8] text-[11px] font-medium tracking-[0.16em] uppercase hover:border-[#25231F] transition-colors cursor-pointer"
               >
                 Home
               </button>
             </div>
           </div>
         ) : cart.length === 0 ? (
-          <div className="bg-white rounded-[28px] border border-[#E8E8E5] p-12 text-center max-w-md mx-auto">
-            <h1 className="font-serif text-3xl text-[#171717]">Your shopping bag is empty</h1>
-            <p className="text-xs text-[#171717]/60 mt-2">
+          <div className="bg-white rounded-[28px] border border-[#E4E0D8] p-12 text-center max-w-md mx-auto">
+            <h1 className="font-serif text-3xl text-[#25231F]">Your shopping bag is empty</h1>
+            <p className="text-xs text-[#25231F]/60 mt-2">
               Add a piece from our collections to proceed with checkout.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/collections')}
-              className="mt-6 px-7 py-3 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.16em] uppercase cursor-pointer"
+              className="mt-6 px-7 py-3 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase cursor-pointer"
             >
               Explore Collections
             </button>
@@ -390,20 +390,20 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
           >
             <div className="lg:col-span-7 space-y-6">
               {!user && (
-                <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 space-y-3">
+                <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 space-y-3">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-medium text-[#171717]">
+                      <p className="text-xs font-medium text-[#25231F]">
                         Verified Google Sign-In Required
                       </p>
-                      <p className="text-[11px] text-[#171717]/60 mt-0.5">
+                      <p className="text-[11px] text-[#25231F]/60 mt-0.5">
                         Sign in to protect your order receipt and enable real-time tracking.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => void signInWithGoogle()}
-                      className="px-5 py-2.5 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C5A15A] transition-colors shrink-0 cursor-pointer"
+                      className="px-5 py-2.5 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.14em] uppercase hover:bg-[#C6A15B] transition-colors shrink-0 cursor-pointer"
                     >
                       Sign in with Google
                     </button>
@@ -416,8 +416,8 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                 </div>
               )}
 
-              <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 sm:p-8 space-y-4">
-                <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[#171717]/75">
+              <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 sm:p-8 space-y-4">
+                <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[#25231F]/75">
                   01. Insured Delivery Details
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -427,7 +427,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Full Name *"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                   />
                   <input
                     type="tel"
@@ -435,7 +435,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="Phone (e.g. 03001234567) *"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                   />
                   <input
                     type="email"
@@ -443,7 +443,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="Email Address *"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs sm:col-span-2 focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2 focus:outline-none focus:border-[#25231F]"
                   />
                   <input
                     type="text"
@@ -451,7 +451,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                     placeholder="Street Address, House / Suite *"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs sm:col-span-2 focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2 focus:outline-none focus:border-[#25231F]"
                   />
                   <input
                     type="text"
@@ -459,35 +459,35 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                     value={shippingCity}
                     onChange={(e) => setShippingCity(e.target.value)}
                     placeholder="City *"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                   />
                   <input
                     type="text"
                     value={shippingPostalCode}
                     onChange={(e) => setShippingPostalCode(e.target.value)}
                     placeholder="Postal Code"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                   />
                   <input
                     type="text"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Ring size / engraving or delivery instructions (optional)"
-                    className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs sm:col-span-2 focus:outline-none focus:border-[#171717]"
+                    className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2 focus:outline-none focus:border-[#25231F]"
                   />
                 </div>
               </div>
 
-              <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 sm:p-8 space-y-4">
+              <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 sm:p-8 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[#171717]/75">
+                  <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[#25231F]/75">
                     02. Payment Method
                   </h2>
                   {user && (
                     <button
                       type="button"
                       onClick={() => onNavigate('/account')}
-                      className="text-[11px] text-[#C5A15A] hover:underline cursor-pointer"
+                      className="text-[11px] text-[#C6A15B] hover:underline cursor-pointer"
                     >
                       Manage saved methods
                     </button>
@@ -495,8 +495,8 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                 </div>
 
                 {savedPayments.length > 0 && (
-                  <div className="bg-[#F5F5F3]/75 rounded-2xl p-3 space-y-2">
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#171717]/60">
+                  <div className="bg-[#F8F6F1]/75 rounded-2xl p-3 space-y-2">
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#25231F]/60">
                       Quick-apply saved preference
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -505,7 +505,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                           key={pref.id}
                           type="button"
                           onClick={() => applySavedPreference(pref)}
-                          className="px-3 py-1.5 rounded-full bg-white border border-[#E8E8E5] text-[11px] hover:border-[#171717] transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-full bg-white border border-[#E4E0D8] text-[11px] hover:border-[#25231F] transition-colors cursor-pointer"
                         >
                           {pref.label}
                           {pref.accountHint ? ` · ${pref.accountHint}` : ''}
@@ -531,8 +531,8 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                         key={m.key}
                         className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-colors ${
                           active
-                            ? 'border-[#171717] bg-[#F5F5F3]/60'
-                            : 'border-[#E8E8E5] hover:border-[#171717]/40'
+                            ? 'border-[#25231F] bg-[#F8F6F1]/60'
+                            : 'border-[#E4E0D8] hover:border-[#25231F]/40'
                         }`}
                       >
                         <input
@@ -540,12 +540,12 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                           name="paymentMethod"
                           checked={active}
                           onChange={() => setSelectedOptionKey(m.key)}
-                          className="mt-1 accent-[#171717]"
+                          className="mt-1 accent-[#25231F]"
                         />
-                        <Icon className="w-4 h-4 mt-0.5 text-[#C5A15A] shrink-0" />
+                        <Icon className="w-4 h-4 mt-0.5 text-[#C6A15B] shrink-0" />
                         <div className="text-xs">
-                          <p className="font-medium text-[#171717]">{m.label}</p>
-                          <p className="text-[#171717]/60 mt-0.5">{m.subtitle}</p>
+                          <p className="font-medium text-[#25231F]">{m.label}</p>
+                          <p className="text-[#25231F]/60 mt-0.5">{m.subtitle}</p>
                         </div>
                       </label>
                     );
@@ -560,7 +560,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={walletNumber}
                       onChange={(e) => setWalletNumber(e.target.value)}
                       placeholder="Wallet Mobile (03XXXXXXXXX) *"
-                      className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                      className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                     />
                     <input
                       type="text"
@@ -568,7 +568,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={transferReference}
                       onChange={(e) => setTransferReference(e.target.value)}
                       placeholder="Transaction ID / TID *"
-                      className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                      className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                     />
                   </div>
                 )}
@@ -581,7 +581,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={transferReference}
                       onChange={(e) => setTransferReference(e.target.value)}
                       placeholder="IBFT / Bank Transfer Reference Number *"
-                      className="w-full h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                      className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                     />
                   </div>
                 )}
@@ -589,14 +589,14 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                 {paymentMethod === 'custom' && selectedCustomMethod && (
                   <div className="pt-2 space-y-3">
                     {(selectedCustomMethod.accountDetails || selectedCustomMethod.instructions) && (
-                      <div className="rounded-xl bg-[#F5F5F3] border border-[#E8E8E5] p-3.5 text-xs space-y-1">
+                      <div className="rounded-xl bg-[#F8F6F1] border border-[#E4E0D8] p-3.5 text-xs space-y-1">
                         {selectedCustomMethod.accountDetails && (
-                          <p className="font-mono text-[#171717]">
+                          <p className="font-mono text-[#25231F]">
                             {selectedCustomMethod.accountDetails}
                           </p>
                         )}
                         {selectedCustomMethod.instructions && (
-                          <p className="text-[#171717]/65">{selectedCustomMethod.instructions}</p>
+                          <p className="text-[#25231F]/65">{selectedCustomMethod.instructions}</p>
                         )}
                       </div>
                     )}
@@ -610,7 +610,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                           ? `${selectedCustomMethod.name} Transaction Reference *`
                           : `${selectedCustomMethod.name} Reference / Note (optional)`
                       }
-                      className="w-full h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs focus:outline-none focus:border-[#171717]"
+                      className="w-full h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs focus:outline-none focus:border-[#25231F]"
                     />
                   </div>
                 )}
@@ -623,7 +623,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={cardHolder}
                       onChange={(e) => setCardHolder(e.target.value)}
                       placeholder="Cardholder Name *"
-                      className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs sm:col-span-2 focus:outline-none focus:border-[#171717]"
+                      className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2 focus:outline-none focus:border-[#25231F]"
                     />
                     <input
                       type="text"
@@ -632,7 +632,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={cardNumber}
                       onChange={(e) => setCardNumber(e.target.value)}
                       placeholder="Card Number *"
-                      className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs sm:col-span-2 font-mono focus:outline-none focus:border-[#171717]"
+                      className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs sm:col-span-2 font-mono focus:outline-none focus:border-[#25231F]"
                     />
                     <input
                       type="text"
@@ -640,7 +640,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={cardExpiry}
                       onChange={(e) => setCardExpiry(e.target.value)}
                       placeholder="MM/YY *"
-                      className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs font-mono focus:outline-none focus:border-[#171717]"
+                      className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs font-mono focus:outline-none focus:border-[#25231F]"
                     />
                     <input
                       type="password"
@@ -649,7 +649,7 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                       value={cardCvc}
                       onChange={(e) => setCardCvc(e.target.value)}
                       placeholder="CVC *"
-                      className="h-10 px-4 rounded-xl border border-[#E8E8E5] text-xs font-mono focus:outline-none focus:border-[#171717]"
+                      className="h-10 px-4 rounded-xl border border-[#E4E0D8] text-xs font-mono focus:outline-none focus:border-[#25231F]"
                     />
                   </div>
                 )}
@@ -657,8 +657,8 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-[24px] border border-[#E8E8E5] p-6 sm:p-8 space-y-5 sticky top-24">
-                <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[#171717]/75">
+              <div className="bg-white rounded-[24px] border border-[#E4E0D8] p-6 sm:p-8 space-y-5 sticky top-24">
+                <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[#25231F]/75">
                   Order Summary
                 </h2>
 
@@ -672,13 +672,13 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                             src={item.product.images[0]}
                             alt={item.product.name}
                             referrerPolicy="no-referrer"
-                            className="w-11 h-11 rounded-lg object-cover bg-[#EAEAE6] shrink-0"
+                            className="w-11 h-11 rounded-lg object-cover bg-[#EFECE5] shrink-0"
                           />
                           <div className="min-w-0">
-                            <p className="font-medium text-[#171717] truncate">
+                            <p className="font-medium text-[#25231F] truncate">
                               {item.product.name}
                             </p>
-                            <p className="text-[#171717]/55 font-mono text-[11px]">
+                            <p className="text-[#25231F]/55 font-mono text-[11px]">
                               Qty {item.quantity} · {item.product.purity}
                             </p>
                           </div>
@@ -691,15 +691,15 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                   })}
                 </div>
 
-                <dl className="space-y-2 text-xs pt-4 border-t border-[#E8E8E5]">
+                <dl className="space-y-2 text-xs pt-4 border-t border-[#E4E0D8]">
                   <div className="flex justify-between">
-                    <dt className="text-[#171717]/60">Subtotal</dt>
+                    <dt className="text-[#25231F]/60">Subtotal</dt>
                     <dd className="font-mono tabular-nums">
                       {formatCurrency(subtotal, settings.currency)}
                     </dd>
                   </div>
                   {discountAmount > 0 && (
-                    <div className="flex justify-between text-[#C5A15A]">
+                    <div className="flex justify-between text-[#C6A15B]">
                       <dt>Coupon ({appliedCoupon?.code})</dt>
                       <dd className="font-mono tabular-nums">
                         -{formatCurrency(discountAmount, settings.currency)}
@@ -707,14 +707,14 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <dt className="text-[#171717]/60">Insured Delivery</dt>
+                    <dt className="text-[#25231F]/60">Insured Delivery</dt>
                     <dd className="font-mono tabular-nums">
                       {shippingFee === 0
                         ? 'Complimentary'
                         : formatCurrency(shippingFee, settings.currency)}
                     </dd>
                   </div>
-                  <div className="flex justify-between text-sm font-medium pt-3 border-t border-[#E8E8E5]">
+                  <div className="flex justify-between text-sm font-medium pt-3 border-t border-[#E4E0D8]">
                     <dt>Total Payable</dt>
                     <dd className="font-mono tabular-nums">
                       {formatCurrency(totalAmount, settings.currency)}
@@ -731,13 +731,13 @@ export function CheckoutPage({appliedCoupon, onOrderSuccess, onNavigate}: Checko
                 <button
                   type="submit"
                   disabled={submitting || !user || cart.length === 0}
-                  className="w-full h-11 rounded-full bg-[#171717] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C5A15A] disabled:opacity-45 transition-colors cursor-pointer"
+                  className="w-full h-11 rounded-full bg-[#25231F] text-white text-[11px] font-medium tracking-[0.16em] uppercase hover:bg-[#C6A15B] disabled:opacity-45 transition-colors cursor-pointer"
                 >
                   {submitting ? 'Verifying & Placing Order...' : 'Confirm & Place Order'}
                 </button>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-[#171717]/55">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#C5A15A]" />
+                <div className="flex items-center justify-center gap-2 text-[11px] text-[#25231F]/55">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#C6A15B]" />
                   Server-verified payment signature &amp; insured transit
                 </div>
               </div>

@@ -1,0 +1,367 @@
+# Ashraf Jewellers — Reference-Based UI/UX Recreation
+## Phase 1 Analysis + Design & Implementation Plan
+_Prepared before any code changes, as requested. No source files have been modified._
+
+---
+
+## 0. How this was produced (and what is verified vs. not)
+
+| Source | Method | Confidence |
+|---|---|---|
+| Hanif Jewellers homepage, collection pages, PDP | Live page retrieval of `hanifjewellers.com` (desktop content model) | **Verified**: content structure, section order, navigation groups, card anatomy, pricing display, CTA wording, delivery copy |
+| Hanif Jewellers interactions (hover timings, exact CSS, breakpoints, cart drawer motion) | Not directly inspectable from this environment (no browser session to the external site; outbound sandbox access is restricted to package registries/GitHub) | **Not verified** — I will not invent this. Section 12 below states exactly which interaction behaviours I will infer from observed structure vs. verify once you supply screenshots or I can inspect a browser session |
+| Your codebase | Full read of every component, page, context, type, rule, and server file | **Verified** |
+
+Where the reference could not be inspected directly, the plan uses **design principles that are objectively visible in the retrieved markup** (full-bleed editorial imagery, centred serif wordmark, hairline rules, minimal CTA language, asymmetric campaign blocks) and **does not claim** specific millisecond timings or undocumented hover states.
+
+---
+
+## 1. Reference analysis — what the Hanif experience actually is
+
+### 1.1 Composition model
+The reference is **not** a "product grid website". It is an **editorial magazine with a storefront attached**:
+
+1. Thin utility bar (phone, email, store locator) → transparent logo header → overlay navigation.
+2. A 100 vh campaign hero (desktop video, portrait image on mobile) with a single low-emphasis CTA.
+3. Alternating **full-bleed campaign bands** and **contained product rails**.
+4. Very generous vertical rhythm — sections are separated by 96–160 px of white space, not borders.
+5. Product cards are quiet: image first, small title, price, "Discover More". No badges, no star ratings clutter, no discount noise.
+6. Copy is short, poetic, and sparse (2–3 sentences per section maximum).
+
+### 1.2 Observed section sequence (homepage)
+| # | Block | Notes |
+|---|---|---|
+| 1 | Preloader / wordmark reveal | Brand mark fades, page reveals beneath |
+| 2 | Utility bar | `+92 307 0222666`, email, `Our Stores` |
+| 3 | Header | Wordmark, primary nav (`Collections`, `High End / Bespoke`, `Bridal`, `SEASONAL`, `Lifestyle`), search / account / wishlist / bag icons |
+| 4 | Mega-menu drawers | Large imagery + grouped links, not a flat strip |
+| 5 | Hero | Full-bleed campaign film/portrait, single `Discover More` |
+| 6 | Featured jewellery | Multi-image cards with in-card `Previous`/`Next`, `PKR 322,000`, `Discover More` |
+| 7 | Campaign banner slider | Full-width, minimal overlay type |
+| 8 | Bespoke Collection | Centred heading, 3-line poetic paragraph, named sub-collection tiles (`Hasht`, `Qaws`, `NAGAR`, `Gulposh`, `Tawoos`, `Gohar`) |
+| 9 | Brand feature blocks | Split image/copy, `Shop the collection` |
+| 10 | Footer | Multi-column: collections, client care, boutiques, contact, social |
+
+### 1.3 Collection page model (verified on `/collections/gehnawa`, `/collections/hasht`)
+- Full-bleed desktop banner + separate vertical mobile banner.
+- Story block: collection name in large serif, 1–2 paragraphs of narrative copy.
+- WhatsApp `Book an Appointment` CTA (not "Add to cart").
+- **Lookbook sliders**: "Look 1 … Look 6", multi-image carousels per look.
+- Sub-collection storytelling with alternating image left/right and repeated appointment CTA.
+
+→ Takeaway: collection pages are **campaign pages first, listings second**. Our current `/collections/:slug` is a filter toolbar + card grid. This is the single biggest structural gap.
+
+### 1.4 PDP model (verified on `/products/gold-ring-r279994`)
+- Two-up gallery (studio cutout + lifestyle) with thumbnails.
+- Title and SKU on the same baseline row.
+- "Main Features" short list: `Metal: 21k`, `Weight: 7.26g`.
+- Price `PKR 322,000` + explicit gold-rate fluctuation disclaimer.
+- Ring size selector (Asian sizing) + `View Size Chart` modal trigger.
+- Two CTAs only: `Buy Now` (solid) and `Talk to an Expert` (WhatsApp, secondary).
+- `Estimated delivery time is 14 to 15 business days`.
+- `You May Also Like` carousel.
+
+### 1.5 Design DNA to reproduce (principles, not assets)
+- **Whitespace as luxury signal** — the page breathes; jewellery is never crowded.
+- **Serif display + restrained sans body**; letterspaced micro-labels in uppercase.
+- **Photography dominates**: 4:5 portrait product crops, 3:4 collection tiles, 16:9 and 21:9 campaign bands.
+- **Near-square, low-radius geometry** — pills are reserved for chips/filters only.
+- **One primary action per viewport**, secondary as a hairline-outlined twin.
+- **Motion is slow and confident**: image scale 1.00 → 1.04 over ~900 ms, type fade-up over ~600 ms, no bounce.
+
+---
+
+## 2. Existing application audit
+
+### 2.1 Stack (verified)
+- React 19 + Vite 8 + TypeScript, Tailwind CSS v4 via `@tailwindcss/vite`.
+- `motion` v12 (`motion/react`), `lucide-react`, `firebase` v13.
+- Express 4 server (`tsx server.ts`) serving Vite middleware in dev + `/api/*` endpoints.
+- No component library, no CSS modules — a single `src/index.css` with `@theme` tokens.
+
+### 2.2 Current routes (`src/lib/router.ts`)
+`/` · `/collections` · `/collections/:slug` · `/product/:slug` · `/features` + `/services` · `/about` · `/contact` · `/account` · `/checkout` · `/admin`
+Custom History-API router, no dependency, `popstate` driven.
+
+### 2.3 Current visual language (verified)
+Floating white pill navbar (`rounded-full`, backdrop blur), `#F5F5F3` background, `#171717` ink, `#C5A15A` gold, all cards `rounded-[20–28px]` with `#E8E8E5` hairlines, mono numerals everywhere, three-column "Features" spec table.
+
+**Verdict:** competent and clean, but it reads as a *modern SaaS-luxe* layout, not a *jewellery maison*. The redesign must remove the "dashboard card" feel: kill pill containers and heavy rounding on editorial blocks, go full-bleed, enlarge the serif, and let photography carry the page.
+
+### 2.4 Firebase reality check (critical)
+| Area | Current implementation | Implication |
+|---|---|---|
+| Auth | Google sign-in, admin email allowlist in `src/lib/firebase.ts` | Keep untouched |
+| Firestore | Live real-time subscriptions in `StoreContext` (`settings/storeConfig`, `collections`, `products`, `orders`, `users/*`) | Keep untouched |
+| **Storage** | **Not used at all.** Admin image upload → canvas-compressed **base64 data URL** stored inside the Firestore document (960 px max, `compressImageFile` in `AdminPage.tsx`) | Cannot honestly claim "Firebase Storage integration"; new imagery must respect the ~1 MB/doc limit. Recommend a later optional migration, not part of this redesign |
+| Rules | Hardened `hasAll`/`hasOnly` field allowlists; `products.collectionSlug ∈ [gold, bridal, diamond]`, `category ∈ [rings, necklaces, bracelets, bangles, earrings, bridal-sets]`; `settings/storeConfig` has a closed key list | **Every new UI feature must map onto existing fields, or wait for a rules deployment** (see §4) |
+| Server validation | `/api/payments/verify` recomputes and HMAC-signs totals; `/api/gold-rates` caches live XAU/USD → PKR | Preserve verbatim; checkout UI changes must not alter the payload contract |
+| Reviews | Firestore transaction append with rule-level author/size checks | Preserve; restyle presentation only |
+
+### 2.5 Feature inventory vs. requested scope
+| Requirement | Status today |
+|---|---|
+| Announcement bar | ✗ missing |
+| Mega menu | ✗ missing (flat link row) |
+| Hero with 2 CTAs | ~ partial (3 metal chips + 2 CTAs, not editorial) |
+| Brand introduction | ✗ missing |
+| Signature collections (large editorial tiles) | ~ exists, card-style |
+| Featured products with quick view / wishlist / add to cart | ~ wishlist + cart ✓, **quick view ✗**, hover image swap ✗ |
+| Bridal campaign section | ✗ missing |
+| Bespoke section + design enquiry | ✗ missing |
+| Craftsmanship | ~ merged into "Features" |
+| Our Services (4) | ✓ exists (card grid) |
+| Store experience + Google Maps | ✗ missing on homepage (footer link only) |
+| Instagram gallery | ✗ missing |
+| Newsletter | ✗ missing |
+| Premium footer | ~ exists, functional but plain |
+| Search experience | ~ inline input on PLP only; **no global search overlay** |
+| PLP filters (purity, price, sort, pagination) | ~ category + availability + sort; **no purity/price filters, no pagination/skeletons** |
+| PDP zoom, size chart, sticky mobile CTA, delivery info | ~ zoom ✓, gallery ✓; **size selector, size chart, sticky bar ✗** |
+| Cart drawer | ✓ functional, needs visual rebuild |
+| Checkout / account / admin | ✓ functional, needs visual rebuild |
+| Custom design requests (form + admin tab) | ✗ **does not exist anywhere** (no code, no collection) |
+| Homepage banners admin | ~ image fields exist in `storeConfig` and collections |
+| Wishlist page | ~ `wishlistIds` + toggle exist; no dedicated `/wishlist` route |
+| Logo asset | ✗ **no logo file in the repository** (no SVG/PNG, no favicon) |
+
+---
+
+## 3. Brand & design system (Phase 2)
+
+### 3.1 Tokens — replacing the current palette
+| Token | Hex | Use |
+|---|---|---|
+| `--color-ivory` | `#F8F6F1` | Page canvas |
+| `--color-white` | `#FFFFFF` | Cards, header-on-scroll, panels |
+| `--color-champagne` | `#C6A15B` | Primary accent, active states, rules |
+| `--color-antique` | `#A9823F` | Hover/pressed gold, small caps accents |
+| `--color-charcoal` | `#25231F` | Ink, primary buttons |
+| `--color-softgrey` | `#89847D` | Secondary text, meta |
+| `--color-hairline` | `#E4E0D8` | 1 px dividers (warm, not cool grey) |
+
+Implementation: extend `@theme` in `src/index.css`, then replace the hard-coded `#F5F5F3` / `#171717` / `#C5A15A` / `#E8E8E5` utilities across the ~20 files with semantic classes (`bg-ivory`, `text-charcoal`, `border-hairline`, `text-champagne`). This is a mechanical, build-verified refactor done stage by stage so nothing is half-migrated.
+
+### 3.2 Typography
+- **Display / headlines**: Cormorant Garamond (already loaded) — weights 300/400, `letter-spacing: -0.02em`, optical sizing via `clamp()`.
+- **Body / UI**: Plus Jakarta Sans — 300/400/500, 15 px base, `line-height: 1.75`, `letter-spacing: 0.005em`.
+- **Micro-labels**: 10.5–11 px, `0.24em` tracking, uppercase.
+- **Numerals**: JetBrains Mono retained **only** for SKUs, gold rates, and price breakdowns (tabular). Prices on cards use the sans at 14–15 px medium — mono prices read as "tech", not "maison".
+- Scale: `display clamp(3.25rem, 8.2vw, 8.25rem)` · `h2 clamp(2.125rem, 4vw, 3.5rem)` · `h3 1.75rem` · `lead 1.0625rem/1.8` · `body 0.9375rem` · `meta 0.6875rem`.
+
+### 3.3 Geometry
+- Radius: `2px` on buttons and inputs, `0` on images/editorial panels, `999px` **only** on filter chips and icon buttons.
+- Hairlines: `1px` `#E4E0D8`, used as section separators and inside spec tables.
+- Container: `max-w-[1440px]`, gutters `24 / 40 / 64 px`; campaign sections break the container to full-bleed.
+- Buttons: height `48px` desktop / `46px` mobile; primary = charcoal fill → champagne on hover with `600ms` colour transition; secondary = 1 px charcoal outline → charcoal fill on hover. Uppercase 11 px, `0.18em`.
+
+### 3.4 Photography system
+Slot map (all original or AI-generated, **no reference imagery**):
+`hero` (16:9 desktop / 4:5 mobile) · `collection tile` (3:4) · `product studio` (4:5) · `product lifestyle` (4:5) · `campaign band` (21:9) · `bridal` (4:5 + 16:9) · `bespoke` (1:1 + 4:5) · `craft macro` (1:1) · `store` (4:3 ×2) · `instagram` (1:1 ×6).
+Today the repo holds **6 images**. The 14-section homepage needs ~18–22 distinct visuals. See §11 for the proposed sourcing plan.
+
+---
+
+## 4. Firestore compatibility contract (must-read before implementation)
+
+The deployed rules are the real gate — editing `firestore.rules` locally does **not** change production until you deploy. Therefore the redesign is designed to be **100 % write-compatible with today's deployed rules**, with every schema extension isolated behind an optional flag.
+
+| Feature | Safe approach under current rules |
+|---|---|
+| New collections: Signature, Heritage, Everyday Elegance, Bespoke | `collections` already allows **any** `^[a-z0-9-]+$` slug with the fixed field set → create documents with those slugs. Existing `gold` / `bridal` / `diamond` documents and IDs stay untouched. |
+| Product membership of new collections | `products.collectionSlug` is locked to `gold | bridal | diamond`. **Do not add fields.** Membership is *derived*: Signature → `isFeatured` gold pieces; Heritage → bridal with antique finish / high weight; Everyday → gold under a weight threshold; Diamond → 18K/diamond group. All of these attributes are already admin-editable, so curation stays possible from the dashboard. |
+| Editorial collection hero copy | Use existing `subtitle`, `description`, `imageUrl`, `startingPriceLabel`, `isFeatured`, `displayOrder`. |
+| Homepage banner slots | Derive from `collections` (`isFeatured` + `displayOrder`) and `storeConfig.heroImage` / `featureCraftImage` / `featureLifestyleImage` / `heroTagline` / `heroSubtitle` / `featureQuote`. No new keys. |
+| PDP extras (stone details, sizes, delivery) | Derived client-side: stones from `stoneCharge` + `description` + `craftsmanship` + `finish` + `hallmark`; ring sizes from a static size table in `src/lib/`, keyed by `category`. Original copy, no schema change. |
+| Custom design requests | Requires a **new** `designRequests` collection → needs a rules addition + deploy. Interim: form submits via prefilled WhatsApp deep link **and** attempts a Firestore write inside `try/catch`; the admin tab reads the collection when permitted and otherwise explains how to enable it. Nothing silently breaks. |
+| Newsletter | New Express endpoint `/api/newsletter` (validation + append-only log on the server). No Firebase dependency. |
+| Order totals | Unchanged: client sends line items, `/api/payments/verify` recomputes + HMAC-signs. UI change only. |
+
+Deliverable: `docs/firestore-rules-addendum.md` with an exact, copy-pasteable patch adding `designRequests` (and optional `newsletterSubscribers`), plus a note that it is **optional** and must be deployed by you.
+
+---
+
+## 5. Information architecture & route map
+
+New routes are additive; **every existing URL keeps working**.
+
+```
+/                          Home
+/collections               Collections index (editorial)
+/collections/:slug         Campaign page + listing (gold, bridal, diamond,
+                           signature, heritage, everyday, bespoke)
+/jewellery                 Jewellery landing (category grid + PLP)
+/jewellery/:category       PLP filtered by rings|bangles|necklaces|earrings|bracelets|bridal-sets
+/bridal                    Bridal campaign page
+/bespoke                   Bespoke landing + design enquiry form
+/services  (alias /features)  Four services, gold rates, process
+/about  /contact           Editorial + map/contact
+/search?q=                 Global search results
+/wishlist                  Dedicated wishlist
+/account  /checkout  /admin
+/product/:slug             PDP
+```
+Router additions map unknown legacy paths to the nearest new route (e.g. `/features` → `services`) so no link rots.
+
+---
+
+## 6. Header & navigation spec (Phase 3)
+
+**Three-layer header**
+1. **Announcement bar** — 36 px desktop / 32 px mobile, charcoal background, ivory text, rotating 3 messages every 5 s with a 400 ms cross-fade, dismissible (`localStorage`). Messages: insured nationwide delivery · atelier appointments · live gold rate.
+2. **Header** — desktop 84 px, shrinks to 64 px with solid ivory + hairline + shadow-lift after 24 px scroll (`useScrollTrigger`, rAF-throttled). On `/` it starts transparent with ivory text over the hero, then transitions. Mobile 60 px: menu button left, wordmark centre, bag right.
+3. **Mega menu** — full-width panel anchored under the header (`position: fixed`, top = header height): 12-column grid → left rail of grouped links (2 columns), centre two editorial tiles pulled from `collections`, right column contact card (address, phone, WhatsApp, opening hours, `Book an Appointment`). Opens on **hover after 160 ms intent delay**, on click, and via keyboard (Enter/Space); closes on `Escape`, outside click, or focus-out. Animated: panel `clip-path`/opacity 320 ms, links stagger 40 ms. `aria-expanded`, `role="dialog"` where modal, focus restoration.
+4. **Utilities** — Search (opens command-palette overlay), Account, Wishlist with count, Bag with count. Cart uses the existing drawer.
+5. **Mobile navigation** — full-screen ivory drawer, 100 vh, staggered serif links, accordion sub-nav with 3:4 collection thumbnails, bottom utility row + contact block. Body scroll locked, swipe/`Escape` to close, focus trapped.
+
+Nav taxonomy: **Jewellery** · **Collections** · **Bridal** · **Custom Design** · **Our Services** · **About Us** · **Contact** (+ utilities). Admin entry moves to the account menu and footer (no longer in the primary bar, which currently dilutes the luxury read).
+
+---
+
+## 7. Homepage blueprint (Phase 4) — 14 sections
+
+| # | Section | Layout spec | Motion |
+|---|---|---|---|
+| 1 | Announcement bar | 36 px, rotating, dismissible | 400 ms cross-fade |
+| 2 | Header | See §6 | shrink/recolour on scroll |
+| 3 | **Hero** | 100 vh desktop (`min 720px`) / 88 vh mobile. Full-bleed image, `object-position` per breakpoint, dual gradient scrim. Eyebrow, 2-line serif display, single subline, `Explore Collection` (solid) + `Shop Now` (outline), scroll cue, live 22K rate micro-line | image scale 1.06 → 1 over 1.6 s; headline fade-up 700 ms staggered 90 ms |
+| 4 | Brand introduction | Centred, max 640 px: eyebrow, serif headline, 3-line story, thin gold rule, signature | fade-up, viewport-once |
+| 5 | Signature collections | Asymmetric 3-up: 1 tall (3:4) + 2 stacked (4:3), or 3 equal 3:4 at `lg`. Name, subtitle, `Explore` under each (hairline underline on hover) | image zoom 1.04/900 ms + caption rise |
+| 6 | Featured products | 4-up desktop / 2-up mobile, 4:5 studio image, hover swap to second image, quick-view eye, wishlist heart, `Add to Bag` slide-up bar, name + purity + PKR. Uses existing cart/wishlist logic | hover crossfade 500 ms; card stagger 70 ms |
+| 7 | Bridal campaign | Full-bleed 21:9 (desktop) campaign image with inset ivory copy panel (or 50/50 split), `Discover Bridal` | parallax-free clip reveal (`clip-path` inset 6% → 0) |
+| 8 | Bespoke | Ivory panel, centred serif headline, 3-sentence story, 4 numbered process steps, `Start a Design Enquiry` (→ `/bespoke`) + WhatsApp secondary | steps stagger |
+| 9 | Craftsmanship | 2-col: macro image (1:1) + 3 numbered pillars with hairline separators | image reveal from 1.08 scale |
+| 10 | Our Services | 4 items, line icons (no filled cards), title + one-line description, arrow → `/services` | stagger |
+| 11 | Store experience | 2-col: store photo collage (2 images + map) | copy panel: address, hours, phone, `Visit Us` + `Get Directions`; embedded Google Maps iframe (`https://www.google.com/maps?q=...&output=embed`, lazy) | fade |
+| 12 | Instagram gallery | 6 tiles, square, hover overlay with handle and heart icon, links to Facebook (only verified social) | zoom 1.05 |
+| 13 | Newsletter | Ivory → charcoal band, serif line, inline email + `Subscribe`, consent microcopy, success/error states | subtle |
+| 14 | Premium footer | 4–5 columns on ivory: wordmark + tagline, Collections, Client Care, Maison, Contact + map link + payment marks; oversized watermark wordmark at 6 % opacity | — |
+
+Admin affordances currently embedded in the homepage (edit pencils) move behind the admin session state into a single unobtrusive "Edit page" control, so public users never see dashboard chrome.
+
+---
+
+## 8. Listing pages (Phase 6)
+
+**Campaign header** (per slug): full-bleed 21:9 banner (mobile 3:4), breadcrumb, serif title, narrative paragraph from `collection.description`, item count, optional WhatsApp appointment CTA.
+
+**Toolbar** (sticky under header): sort select, result count, filter toggle (mobile: bottom sheet, desktop: left rail 260 px).
+
+Filters: Collection · Category · Purity (24/22/21/18) · Price range (dual-handle slider, PKR, computed from `calculateProductPrice`) · Availability · "Clear all" chip row.
+
+Grid: 3-up ≥1024, 2-up ≥640, 2-up mobile with tighter gutters; 4:5 images; hover → second image + quick view; 24 per page with `Load more` + skeleton cards (no jarring pagination).
+
+**Quick view modal**: 2-col, gallery thumbs, name/SKU/price, purity & weight, size chips (rings), Add to Bag, `View full details`. Focus-trapped, `Escape`, background scroll lock.
+
+**Global search overlay**: `⌘K`/`Ctrl+K` or icon; fuzzy match on name, SKU, category, purity, collection; grouped results with thumbnails; recent searches; `Enter` opens results page.
+
+---
+
+## 9. PDP spec (Phase 6)
+
+- Sticky media column: 1 large image + thumbnail rail (desktop); mobile = snap carousel with dots. Hover/drag loupe zoom (retains existing `isZoomed`/`zoomOrigin` behaviour, upgraded), full-screen lightbox on click.
+- Right rail: collection eyebrow → serif name → SKU + rating → price (with `Price on Request` path) → expandable price breakdown (gold value, making, stones) → specs grid (purity, weight, making charge, stones, finish, hallmark) → availability → ring size chips + `View Size Chart` modal (only when `category === 'rings'`) → delivery estimate → `Add to Bag` · `Buy Now` · `WhatsApp Enquiry` → accordions (Description, Craftsmanship & Care, Delivery & Returns, Certification) → trust strip.
+- Sticky mobile action bar (appears after the main CTA scrolls out): price + Add to Bag.
+- Related products (3-up) and recently viewed.
+- Reviews block preserved, restyled as editorial quotes with stars.
+
+---
+
+## 10. Cart, checkout, account, admin (Phases 9–10)
+
+- **Cart drawer**: 480 px, ivory, square edges, serif header, free-shipping progress bar, line items with hairline separators, coupon field (logic untouched), totals, `Proceed to Checkout`, WhatsApp fallback retained. Slide-in 380 ms + scrim fade.
+- **Checkout**: 2-column (form 7 / summary 5), numbered steps, payment method radio cards, sticky summary, all validation and `/api/payments/verify` payloads untouched. Success screen with order number and tracking link.
+- **Account**: sidebar tabs (Profile, Orders + tracking timeline, Wishlist, Addresses, Saved Payments), existing handlers unchanged.
+- **Admin**: new shell — fixed left sidebar (icon + label, collapsible), top bar with store status and sign-out, ivory canvas, white cards with hairlines, sticky table headers, drawer-based forms. Tabs preserved: Products, Gold Rates & Shipping, Collections, Homepage & Images, Orders, Customers, Payments & Coupons. **Added:** Design Requests and Homepage Banners (both read existing/permitted data). No handler or write path is rewritten.
+
+---
+
+## 11. Assets — the one real blocker
+
+No logo file exists in the repo. The 14-section homepage also needs ~18–22 images versus the 6 present.
+
+**Proposed:** (a) I build an original typographic wordmark — Cormorant-derived `ASHRAF JEWELLERS` with a fine-ruled monogram `AJ` — used in header/footer, plus favicon/OG image; (b) I generate an original editorial image set matching the brand palette and palette-consistent photography direction, clearly isolated in `src/assets/images/editorial/` and swappable one-for-one from the admin dashboard. If you have the real logo and store/interior photography, drop them in and I will wire them instead.
+
+---
+
+## 12. Motion system (Phase 7)
+
+`src/lib/motion.ts` exports shared variants; a `<Reveal>` primitive wraps viewport-once fade-ups. `MotionConfig reducedMotion="user"` stays global, and CSS transitions gain a `@media (prefers-reduced-motion: reduce)` guard so nothing animates for those users.
+
+| Token | Value |
+|---|---|
+| Easing | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Micro (hover, chips) | 180–220 ms |
+| Reveal (fade-up 16 px) | 520 ms, stagger 60 ms |
+| Hero / campaign | 700–900 ms |
+| Image hover zoom | 1.00 → 1.04, 900 ms ease-out |
+| Page transition | 300 ms opacity + 8 px y |
+| Cart drawer | 380 ms slide + 250 ms scrim |
+
+No scroll-jacking, no parallax on touch, no animation on elements above the fold except the hero reveal; all transforms/opacity only (compositor-safe).
+
+---
+
+## 13. Mobile & responsive (Phase 8)
+
+Test widths: **390, 430, 768, 1024, 1280, 1536**. Requirements: zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth` asserted per route), 44 px minimum targets, `env(safe-area-inset-bottom)` on sticky bars, `clamp()` typography ramps, full-screen menu, 2-up grids, swipeable galleries, sticky PDP add-to-cart, and iOS-safe drawer scrolling.
+
+---
+
+## 14. Eight implementation stages
+
+Each stage ends with: `npx tsc --noEmit` · `npm run build` · route sweep on the dev server at 390/768/1440 · no regression in cart/wishlist/auth/admin flows. I will not proceed to the next stage on a red build.
+
+| Stage | Scope | Files |
+|---|---|---|
+| **1. Foundation + Header + Homepage** | Tokens, type scale, buttons, wordmark, announcement bar, header + mega menu, mobile drawer, all 14 home sections, footer, global search overlay | `index.css`, `index.html`, `App.tsx`, new `components/layout/*`, `components/home/*`, `lib/motion.ts` |
+| **2. Collections + PLPs** | Collection campaign pages, filters (collection/category/purity/price/availability), sort, load-more + skeletons, product card, quick view | `pages/CollectionsPage.tsx` split into `components/plp/*`, new `pages/JewelleryPage.tsx`, `BridalPage.tsx` |
+| **3. PDP** | Gallery + lightbox, zoom, size selector + chart, spec breakdown, accordions, sticky mobile bar, related | `pages/ProductDetailPage.tsx`, `components/pdp/*` |
+| **4. Cart & checkout** | Drawer rebuild, checkout 2-col, summary, success screen — logic untouched | `components/CartDrawer.tsx`, `pages/CheckoutPage.tsx` |
+| **5. Account & wishlist** | Account shell, order tracking, wishlist page + route | `pages/AccountPage.tsx`, new `pages/WishlistPage.tsx`, `router.ts` |
+| **6. Admin** | Admin shell, all 7 tabs restyled, Design Requests + Banners tabs, optional rules addendum | `pages/AdminPage.tsx` (modularised), `docs/firestore-rules-addendum.md` |
+| **7. Mobile + motion polish** | Breakpoint sweep, reduced-motion, skeletons, page transitions, overflow audit | cross-cutting |
+| **8. QA & performance** | Lighthouse-style audit, image lazy/decoding, bundle check, a11y pass (focus rings, labels, contrast), final regression | cross-cutting, `docs/qa-report.md` |
+
+**Testing honesty note:** I will verify build, types, routing, UI states, responsive behaviour, and read paths against your live Firestore. I will **not** place real orders or mutate production data while testing; order creation will be verified by code-trace + a guarded dry run rather than by writing to your live database.
+
+---
+
+## 15. Risks
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Logo + photography not supplied | Hero and header look unfinished | Original wordmark + generated editorial set, swappable in minutes |
+| Deployed rules vs. repo rules divergence | New admin features could fail in production | Everything ships compatible with today's deployed rules; extensions optional and documented |
+| Base64 images inside Firestore docs | Slow lists, ~1 MB/doc ceiling | Keep existing compression; lazy-load; recommend a Storage migration as separate future work |
+| Reference interactions unverified | Risk of "inventing" hover/timing behaviour | Stated explicitly; I reproduce observable structure and use a coherent premium motion system, and will match screenshots you provide |
+| Deep restyle of 20 files | Visual regressions | Token-first refactor, stage-by-stage build gates, per-stage route sweep |
+
+---
+
+## 16. Decisions I need from you
+
+1. **Logo** — do you have the official Ashraf Jewellers logo file, or should I create an original wordmark/monogram? (No logo asset exists in the repo today.)
+2. **Photography** — supply your own store/product shoots, or should I generate an original editorial set now and you swap later?
+3. **Design requests storage** — accept the interim WhatsApp + best-effort Firestore write (works today, no deploy), or should I also prepare the `designRequests` rules patch for you to deploy and get full admin inbox storage?
+4. **Go-ahead** — confirm and I start **Stage 1** (foundation + header + homepage) immediately, or adjust anything above first.
+
+---
+
+## Appendix A — Stage 1 delivery notes
+
+**Delivered**
+- Design token layer (`src/index.css`): ivory/white/champagne/antique/charcoal/soft-grey/hairline, house easing, editorial primitives (`.container-editorial`, `.eyebrow`, `.display-xl|lg|md`, `.btn`, `.chip`, `.field`, `.link-line`, skeletons, reduced-motion guard).
+- Brand layer: `src/lib/brand.ts` with automatic logo pickup from `src/assets/brand/`, announcement copy, and business constants.
+- Image layer: `src/lib/images.ts` — 10 original editorial photographs plus a resolver that keeps legacy `/src/assets/...` Firestore paths working in production.
+- Header system: announcement bar (rotating, dismissible, collapses on scroll), sticky header (transparent over hero → solid ivory), hover-intent mega menu with editorial tiles + contact card, full-screen mobile drawer with accordions, global search overlay (`⌘K` / `Ctrl+K`) with recents.
+- Homepage: hero, live gold-rate strip, brand introduction, signature collections, featured products (hover image swap, quick view, wishlist, add-to-bag), bridal campaign, bespoke commission story, craftsmanship, services, store experience with Google Maps, social gallery, newsletter, premium footer.
+- Newsletter endpoint `POST /api/newsletter` (validated, append-only log in `data/`, git-ignored).
+- Palette harmonisation of transitional screens (collections, PDP, cart, checkout, account, admin) so nothing looks off-brand while their stage lands.
+- `?q=` deep links from global search into the catalogue; Vite `allowedHosts` fixed so the preview host loads.
+
+**Known follow-ups (by stage)**
+- Stage 2: `/jewellery`, `/bespoke` routes; campaign collection pages; purity/price filters; skeletons; wishlist route.
+- Stage 3: PDP gallery/lightbox, size selector + chart, sticky mobile CTA.
+- Stage 4–6: cart/checkout/account/admin shells.
+- Social tiles currently reuse the editorial set (image-generation limit reached this turn).

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""make_gallery.py — gather ALL case pictures into ONE self-contained HTML file.
+
+Scans:
+  aligner_plan/renders/*.png   — splat renders of the 4 STLs
+  aligner_plan/previews/*.png  — plan previews (as they get regenerated)
+
+Output: aligner_plan/ANAS_HAFIZUDIN_all_pics.html  (base64-embedded, offline)
+"""
+import base64
+import os
+import re
+
+ROOT = "/home/user/bin-suleman"
+PLAN = os.path.join(ROOT, "aligner_plan")
+OUT = os.path.join(PLAN, "ANAS_HAFIZUDIN_all_pics.html")
+
+MESH_ORDER = ["upper", "lower", "bite1", "bite2"]
+MESH_TITLES = {
+    "upper": "Upper jaw scan (maxilla)",
+    "lower": "Lower jaw scan (mandible)",
+    "bite1": "Bite record 1 — BiteScan",
+    "bite2": "Bite record 2 — BiteScan2",
+}
+VIEW_ORDER = ["occDn", "occUp", "front", "latL", "latR"]
+VIEW_TITLES = {
+    "occDn": "Occlusal — from below (−y)",
+    "occUp": "Occlusal — from above (+y)",
+    "front": "Front / anterior (+z)",
+    "latL": "Patient's left (+x)",
+    "latR": "Patient's right (−x)",
+}
+
+def b64(path):
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+def collect():
+    """-> list of (group_title, [ (caption, b64, filename) ])"""
+    groups = []
+    renders = os.path.join(PLAN, "renders")
+    files = sorted(os.listdir(renders)) if os.path.isdir(renders) else []
+    by_mesh = {}
+    for fn in files:
+        if not fn.endswith(".png"):
+            continue
+        m = re.match(r"(upper|lower|bite1|bite2)_(\w+)\.png$", fn)
+        if not m:
+            continue
+        by_mesh.setdefault(m.group(1), {})[m.group(2)] = fn
+    for mesh in MESH_ORDER:
+        if mesh not in by_mesh:
+            continue
+        items = []
+        for view in VIEW_ORDER:
+            if view in by_mesh[mesh]:
+                fn = by_mesh[mesh][view]
+                items.append((VIEW_TITLES.get(view, view),
+                              b64(os.path.join(renders, fn)), fn))
+        # any extra views not in the standard order
+        for view, fn in sorted(by_mesh[mesh].items()):
+            if view not in VIEW_ORDER:
+                items.append((view, b64(os.path.join(renders, fn)), fn))
+        groups.append((MESH_TITLES.get(mesh, mesh), items))
+    # plan previews (regenerated later) — one group, natural filename order
+    prev = os.path.join(PLAN, "previews")
+    if os.path.isdir(prev):
+        items = [(os.path.splitext(fn)[0].replace("_", " "),
+                  b64(os.path.join(prev, fn)), fn)
+                 for fn in sorted(os.listdir(prev)) if fn.endswith(".png")]
+        if items:
+            groups.append(("Plan previews", items))
+    return groups
+
+def main():
+    groups = collect()
+    n = sum(len(g[1]) for g in groups)
+    secs = []
+    nav = []
+    for gi, (title, items) in enumerate(groups):
+        anchor = f"g{gi}"
+        nav.append(f'<a href="#{anchor}">{title} ({len(items)})</a>')
+        cards = "\n".join(
+            f'<figure><img src="data:image/png;base64,{b}" alt="{cap}">'
+            f'<figcaption>{cap}<br><span class="fn">{fn}</span></figcaption></figure>'
+            for cap, b, fn in items)
+        secs.append(f'<section id="{anchor}"><h2>{title}</h2><div class="grid">{cards}</div></section>')
+    html = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANAS HAFIZUDIN — all case pictures</title>
+<style>
+ body{{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#111418;color:#e8eaed}}
+ header{{position:sticky;top:0;background:#1a1f26;border-bottom:1px solid #2c333d;
+        padding:14px 22px;z-index:5}}
+ h1{{margin:0 0 4px;font-size:19px}} .sub{{color:#9aa4b2;font-size:12.5px}}
+ nav{{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}}
+ nav a{{color:#8ab4f8;text-decoration:none;font-size:13px}}
+ nav a:hover{{text-decoration:underline}}
+ section{{padding:18px 22px 6px}}
+ h2{{font-size:16px;color:#f1f3f4;border-left:4px solid #8ab4f8;padding-left:10px}}
+ .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}}
+ figure{{margin:0;background:#1b2129;border:1px solid #2c333d;border-radius:10px;
+        padding:10px;transition:transform .12s}}
+ figure:hover{{transform:scale(1.015);border-color:#8ab4f8}}
+ figure img{{width:100%;border-radius:6px;background:#fff;display:block}}
+ figcaption{{font-size:13px;padding:8px 4px 2px;color:#d2d7de}}
+ .fn{{color:#7d8794;font-size:11px}}
+ footer{{padding:18px 22px;color:#7d8794;font-size:12px;border-top:1px solid #2c333d;margin-top:14px}}
+</style></head><body>
+<header><h1>ANAS HAFIZUDIN — aligner case: all pictures in one file</h1>
+<div class="sub">{n} images · 4 intraoral STL scans (Google Drive → teet folder) ·
+renders generated locally · self-contained (works offline)</div>
+<nav>{''.join(nav)}</nav></header>
+{chr(10).join(secs)}
+<footer>Source scans: ANAS HAFIZUDIN ALIGNER {{UpperJaw, LowerJaw, Bite, Bite2}}Scan.stl ·
+generated by aligner_plan/scripts/render_scans.py + make_gallery.py</footer>
+</body></html>"""
+    with open(OUT, "w") as f:
+        f.write(html)
+    print(f"wrote {OUT}  ({os.path.getsize(OUT)/1e6:.2f} MB, {n} images)")
+
+if __name__ == "__main__":
+    main()

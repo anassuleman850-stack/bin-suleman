@@ -1,1 +1,1 @@
-page1 ids 1-85 downloaded (last name: Screenshot_20240719-122247). Resume at line 86 of work/ids.txt, then list page 2 with fields=files(id),nextPageToken order_by=name.
+page1 (ids 1-100 of work/ids.txt) FULLY downloaded, last name Screenshot_20240720-150245. Next: list page 2+ with order_by=name fields=files(id),nextPageToken and append ids, then download.

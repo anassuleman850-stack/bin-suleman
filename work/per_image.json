@@ -9532,5 +9532,1930 @@
   "tab_row": true,
   "file": "Screenshot_20240720-150245_Power Apps.jpg",
   "size": 288856
+ },
+ {
+  "record_id": "PCPKLA20240718000109",
+  "fields": {
+   "contact_name": {
+    "v": "syed arif mehmood sh...",
+    "conf": 0.983,
+    "label_y": 897,
+    "value_y": [
+     905
+    ],
+    "cropped": false,
+    "truncated": true
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3344068972",
+    "conf": 1.0,
+    "label_y": 1161,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "3078754638",
+    "conf": 0.999,
+    "label_y": 1292,
+    "value_y": [
+     1297
+    ],
+    "cropped": false
+   },
+   "detailed_address": {
+    "v": "jamia asrsfia near baba kulfi wala punjab college frezpur road muslimtown moor lahore",
+    "conf": 0.99,
+    "label_y": 1411,
+    "value_y": [
+     1412,
+     1468,
+     1523,
+     1577
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.993,
+    "label_y": 1690,
+    "value_y": [
+     1694
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "18-07-2024 11:04 AM",
+    "conf": 0.952,
+    "label_y": 1872,
+    "value_y": [
+     1828,
+     1928
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "18-07-2024",
+     "date_raw": "7/18/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "11:04 AM",
+     "time_raw": "11:04 AM",
+     "time_conf": 0.952
+    },
+    "date": "18-07-2024",
+    "time": "11:04 AM"
+   },
+   "appointment": {
+    "v": "18-07-2024",
+    "conf": 1.0,
+    "label_y": 2101,
+    "value_y": [
+     2056
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "18-07-2024",
+     "date_raw": "7/18/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D"
+    },
+    "date": "18-07-2024",
+    "time": ""
+   }
+  },
+  "n_boxes": 37,
+  "w": 1080,
+  "h": 2280,
+  "issues": [
+   "contact_name truncated on screen: 'syed arif mehmood sh...'"
+  ],
+  "tab_row": true,
+  "file": "Screenshot_20240720-151528_Power Apps.jpg",
+  "size": 310078
+ },
+ {
+  "record_id": "PCPKKA20240713000195",
+  "fields": {
+   "contact_name": {
+    "v": "awais",
+    "conf": 0.943,
+    "label_y": 898,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3102931357",
+    "conf": 0.999,
+    "label_y": 1160,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "r 1 lahore city",
+    "conf": 0.954,
+    "label_y": 1410,
+    "value_y": [
+     1412
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.988,
+    "label_y": 1635,
+    "value_y": [
+     1639
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 11:47 AM",
+    "conf": 0.977,
+    "label_y": 1817,
+    "value_y": [
+     1773,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "11:47 AM",
+     "time_raw": "11:47 AM",
+     "time_conf": 0.977
+    },
+    "date": "20-07-2024",
+    "time": "11:47 AM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 32,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-151751_Power Apps.jpg",
+  "size": 265561
+ },
+ {
+  "record_id": "PCPKLA20240720000044",
+  "fields": {
+   "contact_name": {
+    "v": "MUHAMMAD AHMAD",
+    "conf": 0.988,
+    "label_y": 898,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3224602751",
+    "conf": 0.999,
+    "label_y": 1160,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "SHALAMAR BAGH GOVT GIRLS COLLAGE LAHORE",
+    "conf": 0.992,
+    "label_y": 1410,
+    "value_y": [
+     1411,
+     1466
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.988,
+    "label_y": 1635,
+    "value_y": [
+     1639
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 02:23 PM",
+    "conf": 0.992,
+    "label_y": 1817,
+    "value_y": [
+     1773,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "02:23 PM",
+     "time_raw": "2:23 PM",
+     "time_conf": 0.992
+    },
+    "date": "20-07-2024",
+    "time": "02:23 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-152824_Power Apps.jpg",
+  "size": 295374
+ },
+ {
+  "record_id": "PCPKLA20240718000428",
+  "fields": {
+   "contact_name": {
+    "v": "Muhammad Hafeez",
+    "conf": 0.985,
+    "label_y": 898,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3334450803",
+    "conf": 0.999,
+    "label_y": 1160,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "tcsir feroze;pur road lahore",
+    "conf": 0.978,
+    "label_y": 1410,
+    "value_y": [
+     1414,
+     1465
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.99,
+    "label_y": 1635,
+    "value_y": [
+     1639
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "18-07-2024 04:03 PM",
+    "conf": 0.966,
+    "label_y": 1817,
+    "value_y": [
+     1771,
+     1872
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "18-07-2024",
+     "date_raw": "7/18/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "04:03 PM",
+     "time_raw": "4:03 PM",
+     "time_conf": 0.966
+    },
+    "date": "18-07-2024",
+    "time": "04:03 PM"
+   },
+   "appointment": {
+    "v": "19-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "19-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-153054_Power Apps.jpg",
+  "size": 281927
+ },
+ {
+  "record_id": "PCPKLB20240719000046",
+  "fields": {
+   "contact_name": {
+    "v": "Muhammad Usman K...",
+    "conf": 0.959,
+    "label_y": 897,
+    "value_y": [
+     902
+    ],
+    "cropped": false,
+    "truncated": true
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3225503607",
+    "conf": 0.999,
+    "label_y": 1161,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "3344223089",
+    "conf": 0.999,
+    "label_y": 1291,
+    "value_y": [
+     1296
+    ],
+    "cropped": false
+   },
+   "detailed_address": {
+    "v": "children hospital lahore 3rd floor nursery walt unit 1 hod office",
+    "conf": 0.972,
+    "label_y": 1410,
+    "value_y": [
+     1412,
+     1466,
+     1521
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.988,
+    "label_y": 1635,
+    "value_y": [
+     1639
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "19-07-2024 07:10 PM",
+    "conf": 0.996,
+    "label_y": 1817,
+    "value_y": [
+     1773,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "07:10 PM",
+     "time_raw": "7:10 PM",
+     "time_conf": 0.996
+    },
+    "date": "19-07-2024",
+    "time": "07:10 PM"
+   },
+   "appointment": {
+    "v": "20-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "20-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 35,
+  "w": 1080,
+  "h": 2280,
+  "issues": [
+   "contact_name truncated on screen: 'Muhammad Usman K...'"
+  ],
+  "tab_row": true,
+  "file": "Screenshot_20240720-153147_Power Apps.jpg",
+  "size": 303897
+ },
+ {
+  "record_id": "PK20240719000191",
+  "fields": {
+   "contact_name": {
+    "v": "Shahzad Rafeeq",
+    "conf": 0.965,
+    "label_y": 898,
+    "value_y": [
+     903
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3214244140",
+    "conf": 1.0,
+    "label_y": 1160,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "15/A queen&rsquo;s road opp Uk visa center",
+    "conf": 0.983,
+    "label_y": 1410,
+    "value_y": [
+     1414,
+     1468
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.998,
+    "label_y": 1635,
+    "value_y": [
+     1638
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "19-07-2024 11:00 AM",
+    "conf": 0.966,
+    "label_y": 1817,
+    "value_y": [
+     1773,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "11:00 AM",
+     "time_raw": "11:00 AM",
+     "time_conf": 0.966
+    },
+    "date": "19-07-2024",
+    "time": "11:00 AM"
+   },
+   "appointment": {
+    "v": "20-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "20-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-153219_Power Apps.jpg",
+  "size": 281060
+ },
+ {
+  "record_id": "PCPKLA20240720000130",
+  "fields": {
+   "contact_name": {
+    "v": "yousaf ali",
+    "conf": 0.968,
+    "label_y": 897,
+    "value_y": [
+     904
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3248411899",
+    "conf": 0.999,
+    "label_y": 1161,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "house no 14 saddiqi akbar road link wahdat road abpara chawk near bata shoes muslim town lahore",
+    "conf": 0.95,
+    "label_y": 1411,
+    "value_y": [
+     1412,
+     1466,
+     1523,
+     1575
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.989,
+    "label_y": 1690,
+    "value_y": [
+     1693
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 03:13 PM",
+    "conf": 0.977,
+    "label_y": 1872,
+    "value_y": [
+     1828,
+     1928
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "03:13 PM",
+     "time_raw": "3:13 PM",
+     "time_conf": 0.977
+    },
+    "date": "20-07-2024",
+    "time": "03:13 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024",
+    "conf": 1.0,
+    "label_y": 2101,
+    "value_y": [
+     2056
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D"
+    },
+    "date": "21-07-2024",
+    "time": ""
+   }
+  },
+  "n_boxes": 36,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-154229_Power Apps.jpg",
+  "size": 299769
+ },
+ {
+  "record_id": "PCPKLA20240720000054",
+  "fields": {
+   "contact_name": {
+    "v": "M fayyaz",
+    "conf": 0.943,
+    "label_y": 897,
+    "value_y": [
+     905
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3234818456",
+    "conf": 0.999,
+    "label_y": 1160,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "jhangir park ayoub road main farooz por lahore",
+    "conf": 0.997,
+    "label_y": 1410,
+    "value_y": [
+     1414,
+     1469
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.982,
+    "label_y": 1635,
+    "value_y": [
+     1638
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 02:47 PM",
+    "conf": 0.995,
+    "label_y": 1817,
+    "value_y": [
+     1773,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "02:47 PM",
+     "time_raw": "2:47 PM",
+     "time_conf": 0.995
+    },
+    "date": "20-07-2024",
+    "time": "02:47 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-154253_Power Apps.jpg",
+  "size": 282740
+ },
+ {
+  "record_id": "PCPKLA20240720000035",
+  "fields": {
+   "contact_name": {
+    "v": "Muhammad Rizwan",
+    "conf": 0.972,
+    "label_y": 898,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3204729808",
+    "conf": 0.999,
+    "label_y": 1161,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "3204729808",
+    "conf": 0.999,
+    "label_y": 1291,
+    "value_y": [
+     1297
+    ],
+    "cropped": false
+   },
+   "detailed_address": {
+    "v": "rehman pura colony quater#a10 ichara Ihr",
+    "conf": 0.976,
+    "label_y": 1410,
+    "value_y": [
+     1413,
+     1467
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.98,
+    "label_y": 1635,
+    "value_y": [
+     1638
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 02:20 PM",
+    "conf": 0.984,
+    "label_y": 1817,
+    "value_y": [
+     1771,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "02:20 PM",
+     "time_raw": "2:20 PM",
+     "time_conf": 0.984
+    },
+    "date": "20-07-2024",
+    "time": "02:20 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 34,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-154317_Power Apps.jpg",
+  "size": 294172
+ },
+ {
+  "record_id": "PCPKLA20240720000030",
+  "fields": {
+   "contact_name": {
+    "v": "Fiasal",
+    "conf": 0.999,
+    "label_y": 898,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3316753686",
+    "conf": 0.999,
+    "label_y": 1160,
+    "value_y": [
+     1166
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "sadiq street",
+    "conf": 1.0,
+    "label_y": 1410,
+    "value_y": [
+     1414
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.991,
+    "label_y": 1635,
+    "value_y": [
+     1639
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 01:00 PM",
+    "conf": 0.927,
+    "label_y": 1817,
+    "value_y": [
+     1773,
+     1873
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "01:00 PM",
+     "time_raw": "1:00 PM",
+     "time_conf": 0.927
+    },
+    "date": "20-07-2024",
+    "time": "01:00 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.98,
+    "label_y": 2047,
+    "value_y": [
+     2000,
+     2102
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.98
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 32,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-154333_Power Apps.jpg",
+  "size": 267525
+ },
+ {
+  "record_id": "PCPKLA20240720000509",
+  "fields": {
+   "contact_name": {
+    "v": "SAMIA",
+    "conf": 0.913,
+    "label_y": 895,
+    "value_y": [
+     900
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3154565848",
+    "conf": 0.999,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "h#66 karnal street al sadiq block nasirabad Ihr",
+    "conf": 0.975,
+    "label_y": 1407,
+    "value_y": [
+     1408,
+     1462
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.966,
+    "label_y": 1628,
+    "value_y": [
+     1632
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 05:57 PM",
+    "conf": 0.992,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "05:57 PM",
+     "time_raw": "5:57 PM",
+     "time_conf": 0.992
+    },
+    "date": "20-07-2024",
+    "time": "05:57 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.947,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.947
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-180400_Power Apps.jpg",
+  "size": 302313
+ },
+ {
+  "record_id": "PCPKLA20240718000513",
+  "fields": {
+   "contact_name": {
+    "v": "usman",
+    "conf": 0.998,
+    "label_y": 895,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3200840845",
+    "conf": 1.0,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "3200840845",
+    "conf": 1.0,
+    "label_y": 1287,
+    "value_y": [
+     1293
+    ],
+    "cropped": false
+   },
+   "detailed_address": {
+    "v": "ichra lahore",
+    "conf": 0.999,
+    "label_y": 1407,
+    "value_y": [
+     1407
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.966,
+    "label_y": 1629,
+    "value_y": [
+     1634
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "18-07-2024 04:39 PM",
+    "conf": 0.988,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "18-07-2024",
+     "date_raw": "7/18/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "04:39 PM",
+     "time_raw": "4:39 PM",
+     "time_conf": 0.988
+    },
+    "date": "18-07-2024",
+    "time": "04:39 PM"
+   },
+   "appointment": {
+    "v": "19-07-2024 08:00 AM",
+    "conf": 0.939,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.939
+    },
+    "date": "19-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 34,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-182741_Power Apps.jpg",
+  "size": 272741
+ },
+ {
+  "record_id": "PCPKLB20240719000046",
+  "fields": {
+   "contact_name": {
+    "v": "Muhammad Usman K...",
+    "conf": 0.981,
+    "label_y": 895,
+    "value_y": [
+     902
+    ],
+    "cropped": false,
+    "truncated": true
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3225503607",
+    "conf": 0.999,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "3344223089",
+    "conf": 0.999,
+    "label_y": 1287,
+    "value_y": [
+     1293
+    ],
+    "cropped": false
+   },
+   "detailed_address": {
+    "v": "children hospital lahore 3rd floor nursery walt unit 1 hod office",
+    "conf": 0.977,
+    "label_y": 1407,
+    "value_y": [
+     1408,
+     1464,
+     1517
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.967,
+    "label_y": 1628,
+    "value_y": [
+     1632
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "19-07-2024 07:10 PM",
+    "conf": 0.995,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "07:10 PM",
+     "time_raw": "7:10 PM",
+     "time_conf": 0.995
+    },
+    "date": "19-07-2024",
+    "time": "07:10 PM"
+   },
+   "appointment": {
+    "v": "20-07-2024 08:00 AM",
+    "conf": 0.947,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.947
+    },
+    "date": "20-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 36,
+  "w": 1080,
+  "h": 2280,
+  "issues": [
+   "contact_name truncated on screen: 'Muhammad Usman K...'"
+  ],
+  "tab_row": true,
+  "file": "Screenshot_20240720-182805_Power Apps.jpg",
+  "size": 308371
+ },
+ {
+  "record_id": "PCPKLA20240720000030",
+  "fields": {
+   "contact_name": {
+    "v": "Fiasal",
+    "conf": 0.917,
+    "label_y": 895,
+    "value_y": [
+     900
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3316753686",
+    "conf": 0.999,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "sadiq street",
+    "conf": 1.0,
+    "label_y": 1407,
+    "value_y": [
+     1410
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.998,
+    "label_y": 1628,
+    "value_y": [
+     1633
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 01:00 PM",
+    "conf": 0.996,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "01:00 PM",
+     "time_raw": "1:00 PM",
+     "time_conf": 0.996
+    },
+    "date": "20-07-2024",
+    "time": "01:00 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.939,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.939
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-182851_Power Apps.jpg",
+  "size": 268722
+ },
+ {
+  "record_id": "PCPKLA20240719000319",
+  "fields": {
+   "contact_name": {
+    "v": "TANVEER AHMAD",
+    "conf": 0.991,
+    "label_y": 895,
+    "value_y": [
+     900
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3004701084",
+    "conf": 1.0,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "H NO 143 zafar ali road gulberg no 5 lahore",
+    "conf": 0.957,
+    "label_y": 1407,
+    "value_y": [
+     1408,
+     1463
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.971,
+    "label_y": 1628,
+    "value_y": [
+     1633
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "19-07-2024 04:37 PM",
+    "conf": 0.994,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "04:37 PM",
+     "time_raw": "4:37 PM",
+     "time_conf": 0.994
+    },
+    "date": "19-07-2024",
+    "time": "04:37 PM"
+   },
+   "appointment": {
+    "v": "19-07-2024 11:30 PM",
+    "conf": 0.967,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "11:30 PM",
+     "time_raw": "11:30 PM",
+     "time_conf": 0.967
+    },
+    "date": "19-07-2024",
+    "time": "11:30 PM"
+   }
+  },
+  "n_boxes": 30,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-182929_Power Apps.jpg",
+  "size": 277643
+ },
+ {
+  "record_id": "PCPKLA20240719000303",
+  "fields": {
+   "contact_name": {
+    "v": "haroon mr",
+    "conf": 0.949,
+    "label_y": 895,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3218437082",
+    "conf": 1.0,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "3218437082",
+    "conf": 1.0,
+    "label_y": 1287,
+    "value_y": [
+     1293
+    ],
+    "cropped": false
+   },
+   "detailed_address": {
+    "v": "106 sahdman colony 1 lahore",
+    "conf": 0.998,
+    "label_y": 1407,
+    "value_y": [
+     1409,
+     1462
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.999,
+    "label_y": 1628,
+    "value_y": [
+     1633
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "19-07-2024 04:17 PM",
+    "conf": 0.998,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "04:17 PM",
+     "time_raw": "4:17 PM",
+     "time_conf": 0.998
+    },
+    "date": "19-07-2024",
+    "time": "04:17 PM"
+   },
+   "appointment": {
+    "v": "19-07-2024 11:30 PM",
+    "conf": 0.991,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "11:30 PM",
+     "time_raw": "11:30 PM",
+     "time_conf": 0.991
+    },
+    "date": "19-07-2024",
+    "time": "11:30 PM"
+   }
+  },
+  "n_boxes": 35,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-182953_Power Apps.jpg",
+  "size": 282686
+ },
+ {
+  "record_id": "PK20240719000191",
+  "fields": {
+   "contact_name": {
+    "v": "Shahzad Rafeeq",
+    "conf": 0.929,
+    "label_y": 895,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3214244140",
+    "conf": 1.0,
+    "label_y": 1156,
+    "value_y": [
+     1162
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "15/A queen&rsquo;s road opp Uk visa center",
+    "conf": 0.973,
+    "label_y": 1407,
+    "value_y": [
+     1409,
+     1463
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.985,
+    "label_y": 1628,
+    "value_y": [
+     1633
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "19-07-2024 11:00 AM",
+    "conf": 0.988,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1864
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "19-07-2024",
+     "date_raw": "7/19/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "11:00 AM",
+     "time_raw": "11:00 AM",
+     "time_conf": 0.988
+    },
+    "date": "19-07-2024",
+    "time": "11:00 AM"
+   },
+   "appointment": {
+    "v": "20-07-2024 08:00 AM",
+    "conf": 0.939,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.939
+    },
+    "date": "20-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 33,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-184542_Power Apps.jpg",
+  "size": 282483
+ },
+ {
+  "record_id": "PCPKLA20240720000333",
+  "fields": {
+   "contact_name": {
+    "v": "ayesha",
+    "conf": 0.957,
+    "label_y": 895,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3424075559",
+    "conf": 0.999,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "mental hospital qasray fatima hostel",
+    "conf": 0.983,
+    "label_y": 1407,
+    "value_y": [
+     1409,
+     1463
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.999,
+    "label_y": 1628,
+    "value_y": [
+     1633
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 06:30 PM",
+    "conf": 0.964,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "06:30 PM",
+     "time_raw": "6:30 PM",
+     "time_conf": 0.964
+    },
+    "date": "20-07-2024",
+    "time": "06:30 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.939,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.939
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 34,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240720-193146_Power Apps.jpg",
+  "size": 278590
+ },
+ {
+  "record_id": "",
+  "fields": {},
+  "n_boxes": 21,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": false,
+  "file": "Screenshot_20240720-205005_Phone.jpg",
+  "size": 199592
+ },
+ {
+  "record_id": "PCPKLA20240720000333",
+  "fields": {
+   "contact_name": {
+    "v": "ayesha",
+    "conf": 0.957,
+    "label_y": 895,
+    "value_y": [
+     902
+    ],
+    "cropped": false
+   },
+   "is_project_asset": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "mobile_phone": {
+    "v": "3424075559",
+    "conf": 0.999,
+    "label_y": 1156,
+    "value_y": [
+     1161
+    ],
+    "cropped": false
+   },
+   "alternative_phone": {
+    "v": "",
+    "state": "label-seen-value-empty"
+   },
+   "detailed_address": {
+    "v": "mental hospital qasray fatima hostel",
+    "conf": 0.983,
+    "label_y": 1407,
+    "value_y": [
+     1409,
+     1463
+    ],
+    "cropped": false
+   },
+   "account_type": {
+    "v": "Household user",
+    "conf": 0.999,
+    "label_y": 1628,
+    "value_y": [
+     1633
+    ],
+    "cropped": false
+   },
+   "first_dispatched": {
+    "v": "20-07-2024 06:30 PM",
+    "conf": 0.964,
+    "label_y": 1809,
+    "value_y": [
+     1765,
+     1865
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "20-07-2024",
+     "date_raw": "7/20/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "06:30 PM",
+     "time_raw": "6:30 PM",
+     "time_conf": 0.964
+    },
+    "date": "20-07-2024",
+    "time": "06:30 PM"
+   },
+   "appointment": {
+    "v": "21-07-2024 08:00 AM",
+    "conf": 0.939,
+    "label_y": 2038,
+    "value_y": [
+     1993,
+     2093
+    ],
+    "cropped": false,
+    "pair": {
+     "date": "21-07-2024",
+     "date_raw": "7/21/2024",
+     "date_conf": 1.0,
+     "date_order": "M/D",
+     "time": "08:00 AM",
+     "time_raw": "8:00 AM",
+     "time_conf": 0.939
+    },
+    "date": "21-07-2024",
+    "time": "08:00 AM"
+   }
+  },
+  "n_boxes": 34,
+  "w": 1080,
+  "h": 2280,
+  "issues": [],
+  "tab_row": true,
+  "file": "Screenshot_20240721-103921_Power Apps.jpg",
+  "size": 279884
  }
 ]

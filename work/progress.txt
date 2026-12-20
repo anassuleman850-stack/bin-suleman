@@ -1,1 +1,1 @@
-page1 (ids 1-100 of work/ids.txt) FULLY downloaded, last name Screenshot_20240720-150245. Next: list page 2+ with order_by=name fields=files(id),nextPageToken and append ids, then download.
+work/ids.txt now has 201 ids (Drive name order). Downloaded so far: ids 1-121. Next to download: line 102 onward. next_token.txt holds the token for ids 202-301 (q and order_by must match: name order).

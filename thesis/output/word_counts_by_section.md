@@ -20,12 +20,12 @@
 | 4.2 R₀: Basic reproduction number calculation | 577 | 610 | OK |
 | 4.3 Stability: Local and Global stability analysis | 619 | 627 | OK |
 | 4.4 Sensitivity: Influence of parameters on R₀ | 657 | 665 | OK |
-| 5.1 Estimation: Using clinical data | 563 | 569 | OK |
-| 5.2 Schemes: NSFD or Runge-Kutta implementation | 557 | 564 | OK |
+| 5.1 Estimation: Using clinical data | 616 | 622 | OK |
+| 5.2 Schemes: NSFD or Runge-Kutta implementation | 559 | 566 | OK |
 | 5.3 Control: Optimal control using Pontryagin's Principle | 560 | 568 | OK |
-| 5.4 Discussion: Result interpretation | 665 | 677 | OK |
+| 5.4 Discussion: Result interpretation | 670 | 682 | OK |
 | 6.1 Findings: Summary of the DM impact on TB | 583 | 593 | OK |
 | 6.2 Recommendations: Policy and healthcare suggestions | 556 | 563 | OK |
 | 6.3 Future Work: Model extensions | 559 | 565 | OK |
 
-Sections: 25 &nbsp;|&nbsp; Total prose words: 14414
+Sections: 25 &nbsp;|&nbsp; Total prose words: 14474

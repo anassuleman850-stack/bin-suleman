@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540" font-family="DejaVu Sans, sans-serif">
 <rect width="100%" height="100%" fill="white"/>
-<text x="460.0" y="30" text-anchor="middle" font-size="20" font-weight="bold">Active TB prevalence (I + I_D) per 100,000, 25 years</text>
+<text x="460.0" y="30" text-anchor="middle" font-size="20" font-weight="bold">Active TB prevalence (I + I_D) per 100,000, 25 years (Pakistan)</text>
 <line x1="90" y1="55" x2="90" y2="460" stroke="#e5e7eb"/>
 <text x="90" y="484" text-anchor="middle" font-size="13">0</text>
 <line x1="250" y1="55" x2="250" y2="460" stroke="#e5e7eb"/>
@@ -16,17 +16,17 @@
 <line x1="90" y1="460" x2="890" y2="460" stroke="#e5e7eb"/>
 <text x="80" y="464" text-anchor="end" font-size="13">0</text>
 <line x1="90" y1="359" x2="890" y2="359" stroke="#e5e7eb"/>
-<text x="80" y="363" text-anchor="end" font-size="13">73</text>
+<text x="80" y="363" text-anchor="end" font-size="13">50</text>
 <line x1="90" y1="258" x2="890" y2="258" stroke="#e5e7eb"/>
-<text x="80" y="262" text-anchor="end" font-size="13">145</text>
+<text x="80" y="262" text-anchor="end" font-size="13">99</text>
 <line x1="90" y1="156" x2="890" y2="156" stroke="#e5e7eb"/>
-<text x="80" y="160" text-anchor="end" font-size="13">218</text>
+<text x="80" y="160" text-anchor="end" font-size="13">149</text>
 <line x1="90" y1="55" x2="890" y2="55" stroke="#e5e7eb"/>
-<text x="80" y="59" text-anchor="end" font-size="13">290</text>
+<text x="80" y="59" text-anchor="end" font-size="13">199</text>
 <text x="490" y="522" text-anchor="middle" font-size="15">Years</text>
 <text x="24" y="258" text-anchor="middle" font-size="15" transform="rotate(-90 24 258)">Cases per 100,000 population</text>
-<polyline fill="none" stroke="#b42318" stroke-width="3" points="90.0,361.9 122.0,365.3 154.0,360.0 186.0,353.7 218.0,347.2 250.0,340.5 282.0,333.4 314.0,326.0 346.0,318.1 378.0,309.8 410.0,301.1 442.0,291.9 474.0,282.3 506.0,272.1 538.0,261.5 570.0,250.3 602.0,238.7 634.0,226.4 666.0,213.6 698.0,200.3 730.0,186.3 762.0,171.8 794.0,156.7 826.0,141.0 858.0,124.7 890.0,107.8"/>
-<polyline fill="none" stroke="#175cd3" stroke-width="3" points="90.0,363.7 122.0,418.2 154.0,422.5 186.0,423.5 218.0,424.3 250.0,425.0 282.0,425.8 314.0,426.4 346.0,427.1 378.0,427.7 410.0,428.4 442.0,429.0 474.0,429.5 506.0,430.1 538.0,430.7 570.0,431.2 602.0,431.7 634.0,432.2 666.0,432.7 698.0,433.2 730.0,433.7 762.0,434.2 794.0,434.6 826.0,435.1 858.0,435.5 890.0,435.9"/>
+<polyline fill="none" stroke="#b42318" stroke-width="3" points="90.0,115.1 122.0,114.7 154.0,114.4 186.0,114.1 218.0,113.8 250.0,113.5 282.0,113.2 314.0,112.9 346.0,112.5 378.0,112.2 410.0,111.9 442.0,111.7 474.0,111.4 506.0,111.1 538.0,110.8 570.0,110.5 602.0,110.2 634.0,109.9 666.0,109.7 698.0,109.4 730.0,109.1 762.0,108.9 794.0,108.6 826.0,108.3 858.0,108.1 890.0,107.8"/>
+<polyline fill="none" stroke="#175cd3" stroke-width="3" points="90.0,115.1 122.0,299.9 154.0,318.0 186.0,323.4 218.0,327.6 250.0,331.5 282.0,335.3 314.0,339.0 346.0,342.6 378.0,346.0 410.0,349.3 442.0,352.5 474.0,355.7 506.0,358.7 538.0,361.6 570.0,364.5 602.0,367.2 634.0,369.9 666.0,372.5 698.0,375.0 730.0,377.4 762.0,379.7 794.0,382.0 826.0,384.2 858.0,386.4 890.0,388.5"/>
 <line x1="106" y1="73" x2="142" y2="73" stroke="#b42318" stroke-width="3"/>
 <text x="150" y="78" font-size="14">Baseline (no added intervention)</text>
 <line x1="106" y1="99" x2="142" y2="99" stroke="#175cd3" stroke-width="3"/>

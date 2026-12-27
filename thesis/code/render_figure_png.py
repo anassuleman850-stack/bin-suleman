@@ -3,11 +3,12 @@
 as figure_5_1.svg. Requires Pillow:  pip install pillow"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from simulate_baseline import P, intervention_params, run
+from simulate_pakistan import P, intervention_params, run, equilibrium
 
 def main():
     from PIL import Image, ImageDraw, ImageFont
-    base, _ = run(P); inter, _ = run(intervention_params())
+    y0 = equilibrium(P, years=300, h=0.05)['state']
+    base, _ = run(P, y0=y0); inter, _ = run(intervention_params(), y0=y0)
     W, H, L, Rr, T, B = 1840, 1080, 180, 60, 110, 160
     ymax = max(v for _, v in base) * 1.15
     def X(t): return L + t / 25 * (W - L - Rr)
@@ -16,7 +17,7 @@ def main():
     FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
     f_title = ImageFont.truetype(FB, 40); f = ImageFont.truetype(F, 28); f_ax = ImageFont.truetype(F, 30)
     img = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(img)
-    title = 'Active TB prevalence (I + I_D) per 100,000, 25 years'
+    title = 'Active TB prevalence (I + I_D) per 100,000, 25 years (Pakistan)'
     d.text(((W - d.textlength(title, font=f_title)) / 2, 36), title, fill='black', font=f_title)
     for i in range(6):
         x = X(i * 5)

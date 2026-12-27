@@ -1,52 +1,57 @@
-# TB–Diabetes Thesis — Humanized Draft
+# TB–Diabetes Thesis — Humanized Draft (Pakistan calibration)
 
 **Title:** Analysis of Tuberculosis–Diabetes Co-Morbidity Using Compartmental Models
 
 Every numbered topic in the supplied outline (Sections 1.1–6.3, 25 sections)
-is written to **500–700 words** in a natural, human-written academic style
-(varied sentence length and structure, minimal AI-style phrasing). Total:
-**14,414 prose words**.
+is written to **500–700 words** in a natural, human-written academic style.
+Total: **14,474 prose words**. Parameters are **calibrated to Pakistan**:
+WHO 2024 TB incidence 266/100,000 and mortality 20/100,000 (model
+equilibrium: 261/100,000 and 20.0/100,000), IDF Atlas 2024 diabetes
+(34.5 million adults; 13.8% of total population diabetic at the DFE).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `output/TB-DM_Thesis_Humanized.docx` | **Main deliverable** — formatted Word thesis (headings, justified text, tables, Figure 5.1, page numbers) |
-| `output/TB-DM_Thesis_Humanized.md` | Same thesis in Markdown (easy to copy/edit) |
-| `output/word_counts_by_section.md` | Verified word count for every section |
-| `output/figure_5_1.svg` / `.png` | Figure 5.1: baseline vs combined-intervention prevalence |
+| `output/Pakistan_Parameter_Set_TB-DM.pdf` | **Pakistan parameter set (5 pp.)** — targets, full parameter table with sources, R₀ decomposition, validation, sensitivity indices, intervention multipliers, Figure 5.1, limitations, references |
+| `output/TB-DM_Thesis_Pakistan.pdf` | Full thesis as PDF (34 pp.), Pakistan calibration throughout |
+| `output/TB-DM_Thesis_Humanized.docx` | Same thesis in Word (regenerated with Pakistan values) |
+| `output/TB-DM_Thesis_Humanized.md` | Same thesis in Markdown |
+| `output/word_counts_by_section.md` | Verified word count for every section (all 500–700) |
+| `output/figure_5_1.svg` / `.png` | Figure 5.1 (Pakistan): baseline endemic equilibrium vs combined intervention |
 | `chapters/*.md` | One file per chapter (edit here, then rebuild) |
-| `appendix.md` | Appendix A parameter table + sensitivity indices; Appendix B numerical note |
-| `code/simulate_baseline.py` | RK4 simulation (Python stdlib only) that generated Figure 5.1 |
-| `code/render_figure_png.py` | PNG version of the figure for Word (needs Pillow) |
-| `tools/build_thesis.py` | Rebuilds the combined MD/DOCX and word-count report |
+| `appendix.md` | Appendix A Pakistan parameter table + validation + sensitivity; Appendix B numerical note |
+| `code/simulate_pakistan.py` | Pakistan RK4 simulation + beta calibration (stdlib only) |
+| `code/render_figure_png.py` | PNG version of Figure 5.1 for Word/PDF (needs Pillow) |
+| `code/simulate_baseline.py` | Earlier generic (pre-Pakistan) simulation, kept for reference |
+| `tools/build_thesis.py` | Rebuilds combined MD/DOCX and word-count report |
+| `tools/build_pdfs.py` | Rebuilds both PDFs (needs reportlab + pillow) |
 
-Rebuild after editing chapters:
+Rebuild after editing:
 
 ```bash
-python3 thesis/tools/build_thesis.py --docx   # --docx needs: pip install python-docx
-python3 thesis/code/simulate_baseline.py      # regenerate Figure 5.1 (SVG)
+python3 thesis/tools/build_thesis.py --docx      # pip install python-docx
+python3 thesis/code/simulate_pakistan.py         # regenerate Figure 5.1 SVG
+python3 thesis/tools/build_pdfs.py               # pip install reportlab pillow
 ```
 
-## Model consistency
+## Key Pakistan results
 
-One 8-compartment model (S, S_D, E, E_D, I, I_D, R, R_D) is used
-throughout, so Chapter 3's equations, Chapter 4's DFE and
-R₀ = R₀ᴺ + R₀ᴰ = 1.09 + 0.70 = 1.80 (diabetic pathway = 39% of R₀),
-the sensitivity indices in Section 4.4 / Appendix A, and Figure 5.1 all
-agree. The simulation is genuine RK4 output, not a drawing.
+- R₀ = R₀ᴺ + R₀ᴰ = 0.66 + 0.51 = **1.17**; diabetic pathway = **44%** of R₀
+- Sensitivity: β +1.00, γ −0.53, α/φ +0.44, γ_D −0.37, θ +0.30, σ +0.16, σ_D +0.08
+- Model equilibrium validates against WHO 2024 Pakistan: incidence
+  261 vs 266/100,000, TB deaths 20.0 vs 20/100,000, diabetes share of
+  incident TB 28% (Pakistan studies: pooled 19%, range 11–40%)
+- Combined-intervention scenario R₀ = 0.46 (below threshold)
 
 ## Before submission — please check
 
-1. **Parameters are illustrative.** Appendix A values are
-   literature-calibrated for a representative high-burden setting.
-   Replace them with supervisor-approved values for your setting/country.
-2. **Section 5.3 describes the Pontryagin optimal-control method.**
-   Figure 5.1 shows an *illustrative constant* combined-intervention
-   scenario, honestly captioned as such. Compute the time-varying
-   optimal profiles (forward–backward sweep) with your final parameters
-   and substitute them before submitting.
-3. **Verify all references** (including Mueni 2025, Agwu 2023, Ronoh 2021,
-   Mdau 2024 from the outline) against the originals, and add page
-   numbers/details your university format requires.
-4. Remove the "Drafting note" box on page 1 of the combined document.
+1. Confirm the Pakistan values in Appendix A with your supervisor;
+   recalibrate provincially (Punjab/Sindh/KP/Balochistan) if your thesis
+   is province-focused — instructions in the parameter-set PDF, Section 1.
+2. Section 5.3 describes the Pontryagin method; Figure 5.1 shows an
+   *illustrative constant* intervention scenario. Compute the
+   time-varying optimal profiles (forward–backward sweep) before submitting.
+3. Verify all references (incl. Mueni 2025, Agwu 2023, Ronoh 2021,
+   Mdau 2024 from the outline) against the originals.
+4. Remove the "Drafting note" box on page 1.

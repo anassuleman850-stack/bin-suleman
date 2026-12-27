@@ -46,12 +46,11 @@ def build_md():
 ### Thesis draft — all sections written in natural, humanized academic wording
 
 > Drafting note (remove before submission): each numbered section below is
-> written to 500-700 words. Parameter values in Appendix A are
-> literature-calibrated and illustrative for a representative high-burden
-> setting; replace them with supervisor-approved, setting-specific values,
-> compute the time-varying optimal-control profiles of Section 5.3 with the
-> forward-backward sweep, and verify every reference against the original
-> source before submission.
+> written to 500-700 words. Parameter values in Appendix A are calibrated
+> to Pakistan (WHO 2024 TB estimates; IDF Diabetes Atlas 2024); confirm
+> them with your supervisor, compute the time-varying optimal-control
+> profiles of Section 5.3 with the forward-backward sweep, and verify
+> every reference against the original source before submission.
 
 ## Contents
 

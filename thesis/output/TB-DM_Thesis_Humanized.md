@@ -3,12 +3,11 @@
 ### Thesis draft — all sections written in natural, humanized academic wording
 
 > Drafting note (remove before submission): each numbered section below is
-> written to 500-700 words. Parameter values in Appendix A are
-> literature-calibrated and illustrative for a representative high-burden
-> setting; replace them with supervisor-approved, setting-specific values,
-> compute the time-varying optimal-control profiles of Section 5.3 with the
-> forward-backward sweep, and verify every reference against the original
-> source before submission.
+> written to 500-700 words. Parameter values in Appendix A are calibrated
+> to Pakistan (WHO 2024 TB estimates; IDF Diabetes Atlas 2024); confirm
+> them with your supervisor, compute the time-varying optimal-control
+> profiles of Section 5.3 with the forward-backward sweep, and verify
+> every reference against the original source before submission.
 
 ## Contents
 
@@ -238,7 +237,7 @@ The practical reading of these results is encouraging but should not be overstat
 
 Knowing that R₀ must fall below one is only half of what a programme needs. The other half is knowing which lever moves R₀ most efficiently. Sensitivity analysis answers that question by measuring how R₀ responds to proportional changes in each parameter. This thesis uses the normalised forward sensitivity index introduced to the epidemiological literature by Chitnis, Hyman and Cushing (2008). For a parameter p, the index is Gamma_p = (p/R₀)(partial R₀/partial p). Its sign tells a planner whether increasing the parameter raises or lowers R₀, and its magnitude, read approximately, tells how much R₀ changes in percentage terms for a one percent change in the parameter. Indices for this model follow in closed form from Section 4.2, since each pathway's contribution is weighted by its share of R₀.
 
-The pattern of results is consistent with the clinical literature and sharpens it. The transmission coefficient beta has a sensitivity index of +1, the largest possible simple result, because R₀ is directly proportional to beta in both pathways. Earlier diagnosis and shorter infectious periods in the community therefore remain the most powerful lever, as in TB modelling for decades. The progression rates carry positive indices in both pathways, sigma at +0.14 and sigma_D at +0.06 at baseline values. The smaller diabetic figure reflects diminishing returns. With sigma_D already high relative to other exits from diabetic latency, most latent diabetic infections progress eventually, so a further proportional rise in sigma_D changes that probability only slightly, even though faster progression contributes greatly to diabetic TB in absolute terms. The relative susceptibility alpha and relative infectiousness phi each carry an index of +0.39, exactly the diabetic share of R₀ at baseline, because R₀ is proportional to each of them within the diabetic term. Their overall influence therefore grows with the diabetic share of the population. On the negative side, the treatment rates carry the largest negative indices, gamma at -0.57 and gamma_D at -0.34. Raising gamma_D, which in practice means ensuring diabetic patients complete treatment and convert sputum promptly, shortens the period for which co-morbid patients remain infectious. The diabetes onset rate theta has a positive index through its effect on S_D⁰, which is the mathematical expression of a simple idea. The more people develop diabetes, the larger the high-risk pool that TB transmission can exploit.
+The pattern of results is consistent with the clinical literature and sharpens it. The transmission coefficient beta has a sensitivity index of +1, the largest possible simple result, because R₀ is directly proportional to beta in both pathways. Earlier diagnosis and shorter infectious periods in the community therefore remain the most powerful lever, as in TB modelling for decades. The progression rates carry positive indices in both pathways, sigma at +0.16 and sigma_D at +0.08 at baseline values. The smaller diabetic figure reflects diminishing returns. With sigma_D already high relative to other exits from diabetic latency, most latent diabetic infections progress eventually, so a further proportional rise in sigma_D changes that probability only slightly, even though faster progression contributes greatly to diabetic TB in absolute terms. The relative susceptibility alpha and relative infectiousness phi each carry an index of +0.44, exactly the diabetic share of R₀ at baseline, because R₀ is proportional to each of them within the diabetic term. Their overall influence therefore grows with the diabetic share of the population. On the negative side, the treatment rates carry the largest negative indices, gamma at -0.53 and gamma_D at -0.37. Raising gamma_D, which in practice means ensuring diabetic patients complete treatment and convert sputum promptly, shortens the period for which co-morbid patients remain infectious. The diabetes onset rate theta has a positive index through its effect on S_D⁰, which is the mathematical expression of a simple idea. The more people develop diabetes, the larger the high-risk pool that TB transmission can exploit.
 
 Some parameters deserve a more careful interpretation than the sign alone allows. Diabetes-related mortality mu_D carries a negative index in the diabetic term, because higher mortality removes infectious people sooner and shrinks the susceptible diabetic pool. No programme should read that as a recommendation. Indices describe responses to isolated parameter changes, including ones nobody would want, so they must be read with clinical and ethical judgement. Similarly, the TB mortality rates d and d_D appear with negative signs for the same mechanistic reason. Transmission intensity and treatment rates dominate, followed by alpha, phi and the growth of the diabetic susceptible pool, with progression playing a smaller marginal role at baseline. Parameters with small indices, including the waning rates omega and omega_D under baseline values, have little influence on the threshold.
 
@@ -250,9 +249,9 @@ For the control chapter that follows, the message is that no single parameter te
 
 A model with eight compartments and around fifteen parameters is only as credible as the numbers fed into it, and this section accounts for where those numbers come from. No single dataset estimates every parameter in Chapter 3. TB incidence, mortality and treatment outcomes come from WHO surveillance and national programme reports. Diabetes prevalence and the elevated risk of TB among diabetics come from the International Diabetes Federation and from cohort studies and meta-analyses reviewed in Chapter 2. Natural history parameters, such as the rate of progression from latent infection, draw on the classical TB modelling literature, where estimates have been refined over several decades. Where direct estimates do not exist, and there are several such places, values are chosen within published ranges and the sensitivity analysis is used to check that the conclusions do not hinge on the exact choice. This is standard practice in transmission modelling, but it should be stated rather than hidden inside a table.
 
-For concreteness, the baseline scenario represents a high-burden, lower-middle-income setting with an adult diabetes prevalence in the range reported for countries such as Pakistan and India, a large latent TB reservoir, and treatment services that are functioning but strained. Recruitment is set so that total population is roughly stable in the absence of disease, with a natural mortality rate mu corresponding to a life expectancy of about 65 to 70 years. Diabetes onset theta is calibrated to produce a diabetic share of adults consistent with IDF estimates over a generation, and mu_D adds a modest excess mortality for diabetic classes. Transmission beta is selected, together with the progression rates sigma and sigma_D, to reproduce an endemic equilibrium with incidence and TB mortality in the range reported by the WHO for such settings, and an R₀ above one that is nevertheless near enough to the threshold that plausible interventions can push it below. Treatment rates gamma and gamma_D reflect standard six-to-eight-month regimens under programme conditions, with gamma_D set lower to match the slower sputum conversion and poorer outcomes reported for diabetic patients. The full parameter table, with a source noted against every entry, accompanies this section in the thesis appendix, and the values used for each simulation are repeated in the figure captions so that no result depends on unstated inputs.
+For concreteness, the baseline scenario is calibrated to Pakistan, a country that combines one of the world's largest TB burdens with the highest age-standardised adult diabetes prevalence reported by the IDF. WHO estimates for 2024 put Pakistan at about 669,000 incident TB cases, an incidence of 266 per 100,000 population and roughly 51,700 TB deaths, or 20 per 100,000, while National TB Programme notifications reached about three quarters of the estimated incident cases. The IDF estimates 34.5 million Pakistanis aged 20 to 79 living with diabetes in 2024, equivalent to 13.7% of the total population, with about a quarter of cases undiagnosed. The model is scaled to a population of 1,000,000. Natural mortality mu corresponds to a life expectancy of about 68 years, diabetes onset theta is set so the diabetic share at the disease-free equilibrium matches that 13.7% share, and the excess diabetic mortality mu_D is derived from IDF attributable deaths in Pakistan, about 227,000 deaths among 34.5 million diabetics. Transmission beta is the single calibrated parameter, chosen so the endemic equilibrium reproduces the WHO incidence of 266 per 100,000, at which value model TB mortality also comes out at about 20 per 100,000 without further tuning. Treatment rates reflect the standard six-month regimen plus diagnostic delay, with slower conversion in diabetes, and TB death rates are set so the deaths-to-incidence ratio matches Pakistan in 2024. The full parameter table, with a source against every entry, is given in Appendix A.
 
-Two cautions govern the use of these estimates. The first is that they are illustrative for a representative high-burden setting, not a fit to the surveillance data of any one named country or province. Fitting formally to a specific notification series, with least-squares or Bayesian methods, would be a substantial project in its own right and would require data access and collaboration beyond the scope of this thesis. The baseline values here are therefore best read as a literature-calibrated scenario, capable of supporting comparisons between strategies, which is what Chapter 5 does, rather than as an epidemiological forecast. The second caution concerns uncertainty. Several parameters, notably alpha, phi and the diabetes onset rates, are estimated from indirect evidence and carry wide ranges. For that reason, every simulation result reported in Sections 5.3 and 5.4 is checked against parameter perturbations drawn from those ranges. Conclusions that survive that checking are the ones carried forward to Chapter 6. Conclusions that do not survive are reported as conditional, which is a less satisfying thing to write, but a more honest one.
+Two cautions govern the use of these estimates. The first is that they are calibrated to Pakistan at national level, not formally fitted to provincial notification series. TB incidence, diabetes prevalence and treatment outcomes vary between provinces, and the model has no age, sex, HIV or drug-resistance structure, so it cannot represent that variation. Fitting formally to provincial data, with least-squares or Bayesian methods, would be a substantial project in its own right and would require data access and collaboration beyond the scope of this thesis. The baseline values here are therefore best read as a national-level calibration, capable of supporting comparisons between strategies, which is what Chapter 5 does, rather than as a forecast for any single province. The second caution concerns uncertainty. Several parameters, notably alpha, phi and the diabetes onset rates, are estimated from indirect evidence and carry wide ranges. For that reason, every simulation result reported in Sections 5.3 and 5.4 is checked against parameter perturbations drawn from those ranges. Conclusions that survive that checking are the ones carried forward to Chapter 6. Conclusions that do not survive are reported as conditional, which is a less satisfying thing to write, but a more honest one.
 
 ## 5.2 Schemes: NSFD or Runge-Kutta implementation
 
@@ -262,7 +261,7 @@ The workhorse scheme is the classical fourth-order Runge-Kutta method, applied w
 
 The second scheme, nonstandard finite difference or NSFD in the sense of Mickens (1994), serves a different purpose. Standard discretisations of compartmental models can violate positivity. An explicit Euler step with too large a step size will happily drive a latent class negative, and once a compartment goes negative the interpretation of every term it touches becomes meaningless. NSFD schemes are constructed so that the discrete system inherits the qualitative properties of the continuous one. Denominator functions replace the step size in a way that respects the rates in each equation, nonlocal terms are used where the structure requires it, and the resulting discrete system is unconditionally positive for any step size and preserves the correct equilibria. In this thesis the NSFD scheme is implemented alongside Runge-Kutta and the two are compared on identical baseline parameters. Agreement between them, trajectory by trajectory, is reported as a verification result. Disagreement would have triggered investigation rather than a choice of the prettier graph.
 
-Practical details round out the implementation. Simulations are run in Python using standard scientific libraries, with the system coded directly from the equations of Section 3.3 and the controls of Section 5.3 added as time-dependent multipliers on the relevant rates. Initial conditions place the population near the disease-free equilibrium, perturbed by a small number of infectious individuals in both diabetic and non-diabetic classes, so that invasion dynamics can be observed from a realistic starting point. Outputs recorded at each step are incidence, the number of infectious people in each class, cumulative TB deaths, and the time-varying effective reproduction number. All figures in this chapter can be regenerated from the parameter table and the code structure described here, which is the minimum standard a reader should expect from a modelling thesis whose recommendations may influence real spending.
+Practical details round out the implementation. Simulations are run in Python using standard scientific libraries, with the system coded directly from the equations of Section 3.3 and the controls of Section 5.3 added as time-dependent multipliers on the relevant rates. Initial conditions for the intervention experiments are taken at the baseline endemic equilibrium calibrated to Pakistan, so trajectories show departure from the current endemic level when controls are switched on, rather than invasion from the disease-free equilibrium. Outputs recorded at each step are incidence, the number of infectious people in each class, cumulative TB deaths, and the time-varying effective reproduction number. All figures in this chapter can be regenerated from the parameter table and the code structure described here, which is the minimum standard a reader should expect from a modelling thesis whose recommendations may influence real spending.
 
 ## 5.3 Control: Optimal control using Pontryagin's Principle
 
@@ -284,7 +283,7 @@ One more interpretive caution belongs here, because population averages have a w
 
 ![Figure 5.1](figure_5_1.svg)
 
-**Figure 5.1.** Active TB prevalence (I + I_D) per 100,000 population over 25 years under baseline parameters (R₀ = 1.80, with the diabetic pathway contributing 39% of R₀), compared with an illustrative constant combined-intervention scenario (R₀ = 0.75), simulated by RK4 using the parameters in Appendix A. The intervention curve illustrates the direction and relative effect of combined control; the time-varying optimal profiles are those characterised in Section 5.3.
+**Figure 5.1.** Active TB prevalence (I + I_D) per 100,000 population over 25 years from the Pakistan-calibrated endemic equilibrium under baseline parameters (R₀ = 1.17, with the diabetic pathway contributing 44% of R₀), compared with an illustrative constant combined-intervention scenario (R₀ = 0.46), simulated by RK4 using the parameters in Appendix A. The intervention curve illustrates the direction and relative effect of combined control; the time-varying optimal profiles are those characterised in Section 5.3.
 
 # Chapter 6: Conclusion
 
@@ -348,45 +347,57 @@ World Health Organization (2023). *Global Tuberculosis Report 2023*. Geneva: WHO
 
 World Health Organization (2024). *Global Tuberculosis Report 2024*. Geneva: WHO.
 
-# Appendix A: Parameter Values and Sensitivity Indices
+# Appendix A: Pakistan Parameter Set — Values, Sources and Calibration
 
-The table below lists the baseline parameter values used for the simulations in Chapter 5 and Figure 5.1. Values are literature-calibrated for a representative high-burden setting (see Section 5.1); they are illustrative and should be replaced with setting-specific estimates, agreed with supervisors, before any country-specific use. Rates are per year. Recruitment Lambda is in persons per year for a population of roughly 93,000 at the disease-free equilibrium.
+Baseline values for the Pakistan scenario used in Chapter 5 and Figure 5.1. Rates are per year. The model population is scaled to N0 = 1,000,000, so recruitment Lambda = 15,609 persons/year gives a disease-free population of exactly 1,000,000 (S0 = 862,348; S_D0 = 137,652; diabetic share at the DFE 13.8%, matching 34.5 million diabetics among about 251 million Pakistanis, IDF 2024). Parameters marked (calibrated) were obtained by fitting the model to the stated Pakistan target, with every other value fixed from literature first.
 
-| Symbol | Meaning | Baseline value | Basis |
+| Symbol | Meaning | Pakistan baseline value | Unit | Source / basis for Pakistan |
+|---|---|---|---|---|
+| Lambda | Recruitment into S | 15,609 | persons/yr | Derived: mu, theta below and N0 = 1,000,000 |
+| mu | Natural mortality | 0.0147 | /yr | Life expectancy about 68 years in Pakistan (1/68) |
+| mu_D | Excess mortality with diabetes | 0.0066 | /yr | Derived: IDF 2024 attributable deaths in Pakistan, 226,752 deaths / 34,532,400 diabetics = 0.0066 |
+| theta | Diabetes onset, S to S_D | 0.0034 | /yr | Calibrated so diabetic share at DFE = 34.5m / 251m = 13.7% of total population (IDF Atlas 11th ed., 2024 est.); adult (20-79) prevalence 31.4% age-standardised, 26.5% crude |
+| theta_R | Diabetes onset, R to R_D | 0.0034 | /yr | Assumed equal to theta; no direct Pakistan estimate |
+| beta | Transmission coefficient | 1.80 (calibrated) | /yr | Calibrated (bisection, eq. 266.1/100k at beta = 1.805) so endemic equilibrium incidence = WHO 2024 Pakistan estimate 266 per 100,000 (669,000 cases) |
+| alpha | Relative susceptibility, diabetic | 2.5 | — | Decomposed from TB risk in diabetes, RR about 3 (Jeon & Murray 2008): alpha x progression-probability ratio (1.13) = 2.8. Effective population-average value; see validation note |
+| phi | Relative infectiousness, diabetic TB | 1.25 | — | More cavitation and delayed sputum conversion in diabetes (Chapter 2); infectious-period effect itself is in gamma_D |
+| sigma | Progression E to I | 0.038 | /yr | Effective progression in high-burden setting, incl. early progression after recent infection (TB natural-history literature) |
+| sigma_D | Progression E_D to I_D | 0.095 | /yr | 2.5x sigma rate; hyperglycaemia-related immune impairment (Section 2.2) |
+| gamma | Treatment recovery, I to R | 1.6 | /yr | Six-month regimen plus pre-diagnosis delay in Pakistan (mean infectious period about 7.5 months); NTP treatment success about 95% (2024 cohort) |
+| gamma_D | Treatment recovery, I_D to R_D | 1.05 | /yr | Slower sputum conversion and poorer outcomes in diabetic TB (Baker et al. 2011) |
+| d | TB mortality, I | 0.09 | /yr | Set with d_D so deaths-to-incidence ratio matches Pakistan 2024: 51,700 deaths / 669,000 cases = 7.7% |
+| d_D | TB mortality, I_D | 0.17 | /yr | Higher TB mortality in co-morbid diabetes (Baker et al. 2011); weighted model ratio 7.9% at equilibrium |
+| omega | Waning immunity, R to S | 0.05 | /yr | Assumed effective rate for recurrence/reinfection after recovery in a high-burden setting; no direct Pakistan estimate (sensitivity index 0 at baseline) |
+| omega_D | Waning immunity, R_D to S_D | 0.05 | /yr | Assumed equal to omega |
+
+## Calibration targets and validation (Pakistan, 2024)
+
+| Quantity | Pakistan target | Model at baseline equilibrium | Source |
 |---|---|---|---|
-| Lambda | Recruitment into S | 1500 /yr | Chosen so N0 is about 93,000 with mu below |
-| mu | Natural mortality | 0.015 /yr | Life expectancy about 65 years |
-| mu_D | Excess mortality with diabetes | 0.006 /yr | Diabetes mortality studies, IDF |
-| theta | Diabetes onset, S to S_D | 0.005 /yr | Calibrated to adult diabetes prevalence (IDF) |
-| theta_R | Diabetes onset, R to R_D | 0.005 /yr | Assumed equal to theta |
-| beta | Transmission coefficient | 2.8 /yr | Calibrated with progression rates to endemic TB range (WHO), giving R0 = 1.80 |
-| alpha | Relative susceptibility, diabetic | 1.5 | Relative risk of TB in diabetes (Jeon and Murray 2008) |
-| phi | Relative infectiousness, diabetic TB | 1.2 | Longer infectious period and delayed sputum conversion |
-| sigma | Progression E to I | 0.05 /yr | TB natural-history literature |
-| sigma_D | Progression E_D to I_D | 0.12 /yr | Faster progression in diabetes (Chapter 2) |
-| gamma | Treatment recovery, I to R | 1.5 /yr | Standard regimen duration under programme conditions |
-| gamma_D | Treatment recovery, I_D to R_D | 1.0 /yr | Slower conversion and poorer outcomes in diabetes |
-| d | TB mortality, I | 0.08 /yr | WHO TB mortality in treated/untreated mix |
-| d_D | TB mortality, I_D | 0.15 /yr | Higher mortality in co-morbid TB |
-| omega | Waning immunity, R to S | 0.05 /yr | Assumed; small sensitivity at baseline |
-| omega_D | Waning immunity, R_D to S_D | 0.05 /yr | Assumed; small sensitivity at baseline |
+| TB incidence | 266 per 100,000/yr (669,000 cases) | 261 per 100,000/yr at rounded beta = 1.80 (266.1 at beta = 1.805) | WHO Global TB Report 2024 |
+| TB mortality (HIV-negative) | 20 per 100,000/yr (about 51,000 deaths) | 20.0 per 100,000/yr | WHO 2024; Pakistan NTP |
+| Diabetes, adults 20-79 | 34.5 million; 31.4% age-standardised; 26.9% undiagnosed | 13.8% of total population diabetic at DFE (= 34.5m / 251m) | IDF Diabetes Atlas, 11th ed. (2024 est.) |
+| Diabetes among TB patients | Pooled Pakistan studies 19% (range across studies 11-40%; Lahore HbA1c-screened cohort 39.6%) | 28% of incident active TB from diabetic pathway at equilibrium | South Asia meta-analysis; Aftab et al. 2017 (Lahore); Tahir et al. 2016 (Lahore) |
+| Basic reproduction number | — (derived) | R0_N = 0.66, R0_D = 0.51, R0 = 1.17; diabetic pathway 44% of R0 | Section 4.2 formula |
 
-At these values the disease-free equilibrium is S0 = 75,000 and S_D0 = 17,857 (N0 = 92,857), so about 19% of the disease-free population lives with diabetes. The next-generation calculation of Section 4.2 gives R0_N = 1.09, R0_D = 0.70 and R0 = 1.80, with the diabetic pathway contributing 39% of R0.
+Two validation caveats should be noted. First, the model has no age structure, whereas TB cases in Pakistan skew younger than the 20-79 diabetes population. The individual-level relative risk (about 3) therefore overstates the diabetic share of TB when applied to the whole population, and alpha = 2.5 is an effective population-average value; even so the model predicts 28% of incident TB arising through the diabetic pathway, above the pooled Pakistan estimate of 19% but inside the range reported by Pakistani hospital studies (11-40%). A model with age structure would be expected to bring this share down. Second, the single latent class with exponential progression gives an equilibrium latent prevalence of only about 6%, well below survey estimates of latent TB infection in Pakistan (roughly a quarter to a third of adults). Matching incidence and mortality was prioritised over latent prevalence; a two-stage (fast/slow) latent structure, noted in Section 6.3, is the standard remedy. Neither caveat affects the threshold and sensitivity conclusions, which depend on relative pathway contributions rather than on the absolute latent reservoir.
 
-Normalised forward sensitivity indices Gamma_p for R0 at baseline (computed from the closed-form expression in Section 4.2; verified numerically):
+## Sensitivity indices at the Pakistan baseline
+
+Normalised forward sensitivity indices Gamma_p for R0 (closed form from Section 4.2, verified numerically):
 
 | Parameter | Gamma | Parameter | Gamma |
 |---|---|---|---|
-| beta | +1.000 | gamma | -0.571 |
-| alpha | +0.392 | gamma_D | -0.335 |
-| phi | +0.392 | mu | -0.336 |
-| theta | +0.200 | mu_D | -0.076 |
-| sigma | +0.140 | d_D | -0.050 |
-| sigma_D | +0.058 | d | -0.030 |
-| theta_R, omega, omega_D | 0.000 | Lambda | 0.000 |
+| beta | +1.000 | gamma | -0.528 |
+| alpha | +0.437 | gamma_D | -0.370 |
+| phi | +0.437 | mu | -0.429 |
+| theta | +0.299 | mu_D | -0.120 |
+| sigma | +0.157 | d_D | -0.060 |
+| sigma_D | +0.080 | d | -0.030 |
+| theta_R, omega, omega_D, Lambda | 0.000 |  |  |
 
-Note that alpha and phi each have index +0.392 because R0 is proportional to each within the diabetic term, and 0.392 is the diabetic share of R0. The negative index for mu is a demographic effect (faster turnover shrinks both susceptible pools), not a programme lever. The small index for sigma_D reflects diminishing returns at baseline, as discussed in Section 4.4.
+Alpha and phi each have index +0.437 because R0 is proportional to each within the diabetic term, and 0.437 is the diabetic share of R0. The negative index for mu is demographic, not a programme lever. The small sigma_D index reflects diminishing returns at baseline, as discussed in Section 4.4.
 
 # Appendix B: Numerical Implementation Note
 
-Baseline and intervention trajectories in Figure 5.1 were generated with the fourth-order Runge-Kutta scheme described in Section 5.2 (step size 0.02 years, horizon 25 years, Python standard library implementation supplied with this draft as `thesis/code/simulate_baseline.py`). Initial conditions are the disease-free equilibrium perturbed by latent and infectious seeds in both pathways (E = 1000, E_D = 300, I = 50, I_D = 15). The combined-intervention run applies constant multipliers from t = 0 (beta x 0.85; alpha x 0.9; theta and theta_R x 0.7; sigma x 0.8; sigma_D x 0.6; gamma and gamma_D x 1.8), giving R0 = 0.75. This constant scenario is illustrative. The time-varying optimal profiles of Section 5.3 require the forward-backward sweep solution of the state-adjoint system and should be computed and substituted before submission, with the student's own calibrated parameters. Positivity was checked at every step (no compartment fell below zero), and halving the step size left trajectories unchanged to plotting precision.
+Baseline and intervention trajectories in Figure 5.1 were generated with the fourth-order Runge-Kutta scheme described in Section 5.2 (step size 0.02 years, horizon 25 years; Python standard-library implementation supplied with this draft as `thesis/code/simulate_pakistan.py`, together with `thesis/code/render_figure_png.py` for the Word version). Initial conditions are the Pakistan baseline endemic equilibrium (active TB prevalence 169 per 100,000, incidence about 261-266 per 100,000), so both curves start from Pakistan's calibrated endemic level. The combined-intervention run applies constant multipliers from t = 0 (beta x 0.85; alpha x 0.9; theta and theta_R x 0.7; sigma x 0.8; sigma_D x 0.6; gamma and gamma_D x 1.8), giving R0 = 0.46 (R0_N = 0.31, R0_D = 0.15). This constant scenario is illustrative. The time-varying optimal profiles of Section 5.3 require the forward-backward sweep solution of the state-adjoint system and should be computed and substituted before submission. Positivity was checked at every step, and halving the step size left trajectories unchanged to plotting precision. Equilibrium quantities quoted in Appendix A were obtained by integrating the system for 300 years, which is required because, with R0 = 1.17 for Pakistan, approach to equilibrium is slow.

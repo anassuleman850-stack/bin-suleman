@@ -3,8 +3,11 @@
 **Title:** Analysis of Tuberculosis–Diabetes Co-Morbidity Using Compartmental Models
 
 Every numbered topic in the supplied outline (Sections 1.1–6.3, 25 sections)
-is written to **500–700 words** in a natural, human-written academic style.
-Total: **14,474 prose words**. Parameters are **calibrated to Pakistan**:
+is written topic-wise in a natural, human-written academic style, expanded
+so that **every chapter runs to at least 20 pages** in the double-spaced
+PDF (Ch1 22 pp., Ch2 22 pp., Ch3 21 pp., Ch4 21 pp., Ch5 22 pp., Ch6 21 pp.;
+138 pages total). Total: **36,300 prose words** (1,060–1,998 per section).
+Parameters are **calibrated to Pakistan**:
 WHO 2024 TB incidence 266/100,000 and mortality 20/100,000 (model
 equilibrium: 261/100,000 and 20.0/100,000), IDF Atlas 2024 diabetes
 (34.5 million adults; 13.8% of total population diabetic at the DFE).
@@ -14,10 +17,10 @@ equilibrium: 261/100,000 and 20.0/100,000), IDF Atlas 2024 diabetes
 | File | What it is |
 |---|---|
 | `output/Pakistan_Parameter_Set_TB-DM.pdf` | **Pakistan parameter set (5 pp.)** — targets, full parameter table with sources, R₀ decomposition, validation, sensitivity indices, intervention multipliers, Figure 5.1, limitations, references |
-| `output/TB-DM_Thesis_Pakistan.pdf` | Full thesis as PDF (34 pp.), Pakistan calibration throughout |
+| `output/TB-DM_Thesis_Pakistan.pdf` | Full thesis as PDF (138 pp., double-spaced; every chapter 21–22 pp.), Pakistan calibration throughout |
 | `output/TB-DM_Thesis_Humanized.docx` | Same thesis in Word (regenerated with Pakistan values) |
 | `output/TB-DM_Thesis_Humanized.md` | Same thesis in Markdown |
-| `output/word_counts_by_section.md` | Verified word count for every section (all 500–700) |
+| `output/word_counts_by_section.md` | Verified word count for every section (1,060–1,998 words each) |
 | `output/figure_5_1.svg` / `.png` | Figure 5.1 (Pakistan): baseline endemic equilibrium vs combined intervention |
 | `chapters/*.md` | One file per chapter (edit here, then rebuild) |
 | `appendix.md` | Appendix A Pakistan parameter table + validation + sensitivity; Appendix B numerical note |

@@ -43,6 +43,8 @@ def st(name, **kw):
 
 BODY = st('Body')
 BODY_SM = st('BodySm', fontSize=9.5, leading=13.5)
+# Thesis manuscript style: 12pt double-spaced (standard thesis format)
+BODY_T = st('BodyT', fontSize=12, leading=24, spaceAfter=0)
 H1 = st('H1', fontName='Sans-Bold', fontSize=16, leading=20, textColor=NAVY,
         alignment=0, spaceBefore=10, spaceAfter=8)
 H2 = st('H2', fontName='Sans-Bold', fontSize=13, leading=17, textColor=NAVY,
@@ -93,17 +95,18 @@ def make_table(rows, widths, header=True, fontsize=None):
     t.setStyle(TableStyle(style))
     return t
 
-def doc_with_footer(path, footer_text):
-    doc = BaseDocTemplate(path, pagesize=A4, leftMargin=15*mm, rightMargin=15*mm,
-                          topMargin=16*mm, bottomMargin=16*mm,
+def doc_with_footer(path, footer_text, margin_mm=15):
+    m = margin_mm * mm
+    doc = BaseDocTemplate(path, pagesize=A4, leftMargin=m, rightMargin=m,
+                          topMargin=m, bottomMargin=m,
                           title=footer_text, author='TB-Diabetes thesis')
     def on_page(canv, d):
         canv.saveState()
         canv.setStrokeColor(RULE); canv.setLineWidth(0.6)
-        canv.line(15*mm, 12*mm, A4[0]-15*mm, 12*mm)
+        canv.line(m, 12*mm, A4[0]-m, 12*mm)
         canv.setFont('Sans', 8); canv.setFillColor(colors.HexColor('#475467'))
-        canv.drawString(15*mm, 8*mm, footer_text)
-        canv.drawRightString(A4[0]-15*mm, 8*mm, f'Page {canv.getPageNumber()}')
+        canv.drawString(m, 8*mm, footer_text)
+        canv.drawRightString(A4[0]-m, 8*mm, f'Page {canv.getPageNumber()}')
         canv.restoreState()
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id='f')
     doc.addPageTemplates([PageTemplate(id='all', frames=[frame], onPage=on_page)])
@@ -316,7 +319,7 @@ def build_thesis_pdf(md_path, outpath, png_path):
             if all(set(c) <= set('-: ') for c in cells): continue
             rows.append(cells)
         if rows:
-            n = len(rows[0]); w = 180*mm/n
+            n = len(rows[0]); w = 160*mm/n
             story.append(make_table(rows, [w]*n))
             story.append(Spacer(1, 3*mm))
         table_buf = []
@@ -324,7 +327,7 @@ def build_thesis_pdf(md_path, outpath, png_path):
         nonlocal code_buf
         if not code_buf: return
         inner = Preformatted('\n'.join(code_buf), MONO)
-        t = Table([[inner]], colWidths=[180*mm])
+        t = Table([[inner]], colWidths=[160*mm])
         t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), GREYBG),
                                 ('BOX', (0, 0), (-1, -1), 0.4, RULE),
                                 ('LEFTPADDING', (0, 0), (-1, -1), 6),
@@ -337,7 +340,7 @@ def build_thesis_pdf(md_path, outpath, png_path):
         p = Paragraph(inline(' '.join(quote_buf)),
                       st('Quote', fontSize=9.5, leading=13.5, leftIndent=8, rightIndent=8,
                          textColor=colors.HexColor('#344054')))
-        t = Table([[p]], colWidths=[180*mm])
+        t = Table([[p]], colWidths=[160*mm])
         t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), LIGHT),
                                 ('BOX', (0, 0), (-1, -1), 0.5, NAVY),
                                 ('LEFTPADDING', (0, 0), (-1, -1), 8),
@@ -383,12 +386,13 @@ def build_thesis_pdf(md_path, outpath, png_path):
             quote_buf.append(s[2:]); continue
         flush_quote()
         if s.startswith('- ') or s.startswith('* '):
-            story.append(Paragraph(inline(s[2:]), st('Bul', leftIndent=14, firstLineIndent=0, bulletIndent=4),
+            story.append(Paragraph(inline(s[2:]), st('Bul', fontSize=12, leading=24, spaceAfter=0, leftIndent=14, firstLineIndent=0, bulletIndent=4),
                                    bulletText='•'))
         else:
-            story.append(Paragraph(inline(s), BODY))
+            story.append(Paragraph(inline(s), BODY_T))
     flush_table(); flush_code(); flush_quote()
-    doc = doc_with_footer(outpath, 'Analysis of Tuberculosis–Diabetes Co-Morbidity Using Compartmental Models')
+    doc = doc_with_footer(outpath, 'Analysis of Tuberculosis–Diabetes Co-Morbidity Using Compartmental Models',
+                          margin_mm=25)
     doc.build(story)
     return outpath
 

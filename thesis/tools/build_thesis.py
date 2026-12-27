@@ -45,8 +45,9 @@ def build_md():
 
 ### Thesis draft — all sections written in natural, humanized academic wording
 
-> Drafting note (remove before submission): each numbered section below is
-> written to 500-700 words. Parameter values in Appendix A are calibrated
+> Drafting note (remove before submission): each chapter below runs to at
+> least 20 double-spaced pages, written topic-wise. Parameter values in
+> Appendix A are calibrated
 > to Pakistan (WHO 2024 TB estimates; IDF Diabetes Atlas 2024); confirm
 > them with your supervisor, compute the time-varying optimal-control
 > profiles of Section 5.3 with the forward-backward sweep, and verify
@@ -67,12 +68,12 @@ def build_md():
 
 def write_report(md):
     rows = word_counts(md)
-    lines = ['# Word counts by section (target: 500-700 words each)', '',
+    lines = ['# Word counts by section (expanded thesis: each chapter at least 20 pages double-spaced)', '',
              '| Section | Prose words | Incl. heading/code | Status |',
              '|---|---:|---:|---|']
     tot = 0
     for t, wp, wa in rows:
-        ok = 500 <= wp <= 700 and 500 <= wa <= 700
+        ok = 1000 <= wp <= 2500
         lines.append(f'| {t} | {wp} | {wa} | {"OK" if ok else "CHECK"} |')
         tot += wp
     lines.append('')
@@ -86,7 +87,8 @@ def build_docx(md, png):
     from docx.shared import Pt, Inches, RGBColor
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     doc = Document()
-    st = doc.styles['Normal']; st.font.name = 'Cambria'; st.font.size = Pt(11)
+    st = doc.styles['Normal']; st.font.name = 'Cambria'; st.font.size = Pt(12)
+    st.paragraph_format.line_spacing = 2.0; st.paragraph_format.space_after = Pt(0)
     for nm, sz in [('Heading 1', 16), ('Heading 2', 13), ('Heading 3', 12)]:
         s = doc.styles[nm]; s.font.name = 'Calibri'; s.font.size = Pt(sz)
         s.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
@@ -176,7 +178,7 @@ if __name__ == '__main__':
     print('wrote', mdpath)
     rpath, rows = write_report(md)
     print('wrote', rpath)
-    bad = [r for r in rows if not (500 <= r[1] <= 700)]
+    bad = [r for r in rows if not (1000 <= r[1] <= 2500)]
     print(f'sections={len(rows)} total_prose={sum(r[1] for r in rows)} out_of_range={[r[0] for r in bad]}')
     if '--docx' in sys.argv:
         svg = os.path.join(OUT, 'figure_5_1.svg'); png = os.path.join(OUT, 'figure_5_1.png')

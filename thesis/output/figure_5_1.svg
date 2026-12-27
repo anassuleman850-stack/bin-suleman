@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540" font-family="DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-size="20" font-weight="bold">Active TB prevalence (I + I_D) per 100,000, 25 years</text>
+<line x1="90" y1="55" x2="90" y2="460" stroke="#e5e7eb"/>
+<text x="90" y="484" text-anchor="middle" font-size="13">0</text>
+<line x1="250" y1="55" x2="250" y2="460" stroke="#e5e7eb"/>
+<text x="250" y="484" text-anchor="middle" font-size="13">5</text>
+<line x1="410" y1="55" x2="410" y2="460" stroke="#e5e7eb"/>
+<text x="410" y="484" text-anchor="middle" font-size="13">10</text>
+<line x1="570" y1="55" x2="570" y2="460" stroke="#e5e7eb"/>
+<text x="570" y="484" text-anchor="middle" font-size="13">15</text>
+<line x1="730" y1="55" x2="730" y2="460" stroke="#e5e7eb"/>
+<text x="730" y="484" text-anchor="middle" font-size="13">20</text>
+<line x1="890" y1="55" x2="890" y2="460" stroke="#e5e7eb"/>
+<text x="890" y="484" text-anchor="middle" font-size="13">25</text>
+<line x1="90" y1="460" x2="890" y2="460" stroke="#e5e7eb"/>
+<text x="80" y="464" text-anchor="end" font-size="13">0</text>
+<line x1="90" y1="359" x2="890" y2="359" stroke="#e5e7eb"/>
+<text x="80" y="363" text-anchor="end" font-size="13">73</text>
+<line x1="90" y1="258" x2="890" y2="258" stroke="#e5e7eb"/>
+<text x="80" y="262" text-anchor="end" font-size="13">145</text>
+<line x1="90" y1="156" x2="890" y2="156" stroke="#e5e7eb"/>
+<text x="80" y="160" text-anchor="end" font-size="13">218</text>
+<line x1="90" y1="55" x2="890" y2="55" stroke="#e5e7eb"/>
+<text x="80" y="59" text-anchor="end" font-size="13">290</text>
+<text x="490" y="522" text-anchor="middle" font-size="15">Years</text>
+<text x="24" y="258" text-anchor="middle" font-size="15" transform="rotate(-90 24 258)">Cases per 100,000 population</text>
+<polyline fill="none" stroke="#b42318" stroke-width="3" points="90.0,361.9 122.0,365.3 154.0,360.0 186.0,353.7 218.0,347.2 250.0,340.5 282.0,333.4 314.0,326.0 346.0,318.1 378.0,309.8 410.0,301.1 442.0,291.9 474.0,282.3 506.0,272.1 538.0,261.5 570.0,250.3 602.0,238.7 634.0,226.4 666.0,213.6 698.0,200.3 730.0,186.3 762.0,171.8 794.0,156.7 826.0,141.0 858.0,124.7 890.0,107.8"/>
+<polyline fill="none" stroke="#175cd3" stroke-width="3" points="90.0,363.7 122.0,418.2 154.0,422.5 186.0,423.5 218.0,424.3 250.0,425.0 282.0,425.8 314.0,426.4 346.0,427.1 378.0,427.7 410.0,428.4 442.0,429.0 474.0,429.5 506.0,430.1 538.0,430.7 570.0,431.2 602.0,431.7 634.0,432.2 666.0,432.7 698.0,433.2 730.0,433.7 762.0,434.2 794.0,434.6 826.0,435.1 858.0,435.5 890.0,435.9"/>
+<line x1="106" y1="73" x2="142" y2="73" stroke="#b42318" stroke-width="3"/>
+<text x="150" y="78" font-size="14">Baseline (no added intervention)</text>
+<line x1="106" y1="99" x2="142" y2="99" stroke="#175cd3" stroke-width="3"/>
+<text x="150" y="104" font-size="14">Combined intervention scenario (constant)</text>
+</svg>
